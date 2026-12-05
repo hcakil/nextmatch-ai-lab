@@ -5,22 +5,22 @@ Toplam süre: ~10–11 saat.
 
 ## Çarşamba 25 Kas — Kurulum (1,5 saat)
 - [x] Python sürümünü kontrol et (`python3 --version`, 3.11+ hedef); `uv` kur ve `learning/` altında bir sanal ortam aç
-- [ ] `git init`, `.gitignore` (.env, .venv, __pycache__, .DS_Store), `.env.example`
+- [x] `git init`, `.gitignore` (.env, .venv, __pycache__, .DS_Store), `.env.example`
 - [x] Hugging Face hesabı aç, HF Agents Course'a kaydol, Unit 0'ı oku
 - [x] Hangi LLM API'sini kullanacağımıza karar ver (NextMatchAI zaten Gemini kullanıyor; HF kursu kendi seçeneklerini veriyor) ve anahtarı `.env`'e koy
 
 ## Perşembe 26 Kas — Python (2 saat)
 - [ ] Python tutorial: veri yapıları, sınıflar, dataclass / pydantic, typing, `async`/`await`
-- [ ] `learning/python-basics/` altında küçük bir FastAPI servisi: `/health` ve `/echo`
-- [ ] pytest ile iki küçük test
+- [x] `learning/python-basics/` altında küçük bir FastAPI servisi: `/health` ve `/echo`
+- [x] pytest ile iki küçük test
 
 ## Cuma 27 Kas — HF Unit 1, birinci yarı (2 saat)
 - [x] Agent nedir, LLM'in rolü, araçlar (tools), Thought → Action → Observation döngüsü
-- [ ] Notlarını `learning/hf-agents-course/unit1-notes.md` dosyasına yaz
+- [x] Notlarını `learning/hf-agents-course/unit1-notes.md` dosyasına yaz
 
 ## Cumartesi 28 Kas — HF Unit 1, ikinci yarı (3 saat)
 - [x] Unit 1 pratik kısmı ve quiz → temel sertifika
-- [ ] Sertifika linkini `PROGRESS.md`'ye ekle
+- [x] Sertifikayı kaydet (`unit1-certificate.webp`) ve `PROGRESS.md`'ye not düş
 
 ## Pazar 29 Kas — Eval harness spec'i (2–3 saat)
 - [ ] OpenSpec ile `evals/` için spec: ne ölçülecek (grounding, kişiselleştirme, uzunluk/ton, maliyet, gecikme), örnek veri formatı, başarı kriterleri
