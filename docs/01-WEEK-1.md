@@ -24,8 +24,8 @@ Toplam süre: ~10–11 saat.
 
 ## Pazar 29 Kas — Eval harness spec'i (2–3 saat)
 - [x] OpenSpec ile `evals/` için spec: ne ölçülecek (grounding, kişiselleştirme, uzunluk/ton, maliyet, gecikme), örnek veri formatı, başarı kriterleri
-- [ ] 5 adet hayali örnek kayıt yaz (aday + fakülte + PubMed benzeri özet + beklenen özellikler)
+- [x] 5 adet hayali örnek kayıt yaz (aday + fakülte + PubMed benzeri özet + beklenen özellikler)
 
 ## Hafta sonu kontrolü
-- [ ] `PROGRESS.md` güncel
+- [x] `PROGRESS.md` güncel
 - [ ] Hafta 2 dosyasını (`01-WEEK-2.md`) birlikte oluştur

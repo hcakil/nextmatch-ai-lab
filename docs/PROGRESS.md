@@ -27,3 +27,8 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Known limit recorded: grounding checks citations only, not claims about findings.
 - Still open for Week 1: Python tutorial reading check, 5 synthetic records, Week 2 file.
 - Next: write the 5 synthetic records, then `/opsx:apply` for the harness code.
+- Wrote `rec-001` in `data/synthetic/records.jsonl` (fictional candidate, faculty and publications; ids prefixed `SYN-`). Synthetic on purpose: no real researchers in a public repo, and ground truth stays known and stable for CI. Production uses real PubMed; the harness only needs PubMed-shaped input.
+- Open question noted in `design.md`: citation form "your YYYY trial with ..." versus the author-year pattern.
+- Next: write `rec-002` to `rec-005` (different specialties and citation styles), then Week 2 file.
+- Wrote `rec-002` to `rec-005` (Pediatrics, Surgery, Neurology, Psychiatry). Citation styles covered: identifier (`SYN-0003`), "Surname et al., Year", no citations, "Surname (Year)". All drafts are 141-154 words and cite only listed publications. Note: `tasks.md` 5.1 is therefore already done in data terms; the loader and checks are still to be written.
+- Next: Week 2 file, then `/opsx:apply` for the harness code.

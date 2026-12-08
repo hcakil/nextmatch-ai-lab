@@ -35,3 +35,7 @@ See proposal.md for motivation. The repo is a public portfolio; all data is synt
 - [Regex misses an unusual citation format and lets a fake one through] → Unit tests cover each supported pattern; unsupported formats are listed in the README.
 - [Word-range and phrase lists are guesses] → Reported only, not CI-failing, until tuned.
 - [Synthetic data is too clean to be a strong test] → Start with 5 records, add harder cases (near-miss names, missing years) over time.
+
+## Open Questions
+
+- Citation forms such as "your 2022 trial with Okoye and Brandt" do not follow the author-year pattern. Decide during implementation whether to support a "<year> + authors" form or document it as an unsupported form. `rec-001` in `data/synthetic/records.jsonl` contains this form on purpose and should drive the decision. Either answer changes only the extraction patterns, not the spec requirements.
