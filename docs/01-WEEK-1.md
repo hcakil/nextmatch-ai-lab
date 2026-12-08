@@ -28,4 +28,4 @@ Toplam süre: ~10–11 saat.
 
 ## Hafta sonu kontrolü
 - [x] `PROGRESS.md` güncel
-- [ ] Hafta 2 dosyasını (`01-WEEK-2.md`) birlikte oluştur
+- [x] Hafta 2 dosyasını (`01-WEEK-2.md`) birlikte oluştur
