@@ -11,9 +11,9 @@
 
 ## 3. Checks
 
-- [ ] 3.1 Define the check result model (name, status, reason)
-- [ ] 3.2 Implement citation extraction (author-year patterns and identifier) with tests per pattern
-- [ ] 3.3 Implement the grounding check and test it with matching, fabricated, and no-citation drafts (fixtures built in pytest)
+- [x] 3.1 Define the check result model (name, status, reason)
+- [x] 3.2 Implement citation extraction (author-year patterns and identifier) with tests per pattern
+- [x] 3.3 Implement the grounding check and test it with matching, fabricated, and no-citation drafts (fixtures built in pytest)
 - [ ] 3.4 Implement the length check and its tests (within range, too short, too long)
 - [ ] 3.5 Implement the greeting and banned-phrase checks and their tests
 
