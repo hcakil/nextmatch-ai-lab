@@ -35,3 +35,42 @@ def check_grounding(record: Record) -> CheckResult:
             reason=f"cited publication not in record: {quoted}",
         )
     return CheckResult(check="grounding", status="pass")
+
+
+def check_length(record: Record) -> CheckResult:
+    """Fail if the draft's word count is outside the record's expected range."""
+    words = len(record.draft.split())
+    low, high = record.expected.min_words, record.expected.max_words
+    if low <= words <= high:
+        return CheckResult(check="length", status="pass")
+    return CheckResult(
+        check="length",
+        status="fail",
+        reason=f"{words} words, allowed {low}-{high}",
+    )
+
+
+def check_greeting(record: Record) -> CheckResult:
+    """Fail if the draft does not begin with the expected greeting."""
+    greeting = record.expected.greeting
+    if record.draft.lstrip().startswith(greeting):
+        return CheckResult(check="greeting", status="pass")
+    return CheckResult(
+        check="greeting",
+        status="fail",
+        reason=f'draft does not start with "{greeting}"',
+    )
+
+
+def check_banned_phrases(record: Record) -> CheckResult:
+    """Fail if the draft contains any banned phrase (case-insensitive)."""
+    draft = record.draft.lower()
+    found = [phrase for phrase in record.expected.banned_phrases if phrase.lower() in draft]
+    if found:
+        quoted = ", ".join(f'"{phrase}"' for phrase in found)
+        return CheckResult(
+            check="banned_phrases",
+            status="fail",
+            reason=f"banned phrase found: {quoted}",
+        )
+    return CheckResult(check="banned_phrases", status="pass")

@@ -36,3 +36,5 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Week 1 now only has the Python tutorial reading check open (done on paper by Hazim).
 - Harness progress (`add-eval-harness`): `evals/` has its own uv project (pydantic, pytest); `models.py` (Candidate, Faculty, Publication, Expected, Record), `loader.py` (line-numbered errors, duplicate-id detection), 8 tests passing. Tasks 1.1-1.2 and 2.1-2.3 done.
 - Next: checks (task group 3), starting with citation extraction and grounding.
+- Checks done (`add-eval-harness` group 3): `results.py`, `citations.py`, `checks.py` (grounding, length, greeting, banned phrases); fabricated-citation cases built in pytest, not in the dataset. 46 tests passing. Open question about "your YYYY trial" citation form is still undecided; `rec-001` pins the current behaviour (not extracted) in a test.
+- Next: runner (group 4): terminal report, JSON results file, exit-code policy.
