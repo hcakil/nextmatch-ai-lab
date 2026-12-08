@@ -1,0 +1,47 @@
+schema: spec-driven
+
+context: |
+  Public portfolio repo: Applied AI evidence for an Applied AI / Forward Deployed Engineer role.
+  Stack: Python 3.12 (uv), pydantic, pytest. LLM: Gemini via LiteLLM.
+  Code, comments, docs and commits are in English.
+  All data is synthetic. Never include real user data, faculty emails,
+  campaign data, API keys, or copied production code.
+  Domain: outreach email drafts from international medical graduates to
+  program faculty; quality = grounding, personalization, length/tone.
+
+rules:
+  proposal:
+    - Include a Non-goals section
+  tasks:
+    - Break tasks into chunks of max 2 hours
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

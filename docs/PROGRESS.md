@@ -19,3 +19,11 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Unit 1 notes stay on paper (not in repo).
 - Still open for Week 1: Python tutorial reading (dataclass, typing), OpenSpec spec for `evals/` + 5 synthetic records, Week 2 file.
 - Next: `openspec init`, then the `evals/` spec.
+
+## 2026-12-08
+- OpenSpec initialised (`openspec/`, `.claude/` skills and commands) with project context in `openspec/config.yaml`.
+- Change `add-eval-harness` written and validated (`openspec validate --strict`): proposal, 3 specs (`eval-records`, `eval-checks`, `eval-runner`), design, tasks.
+- Decisions: harness only scores ready-made drafts; v1 checks are rule-based (grounding of citations, length/tone); grounding failure exits with code 1, length/tone only reported; personalization (LLM-as-judge), cost and latency deferred; offline regression eval, not a live guardrail.
+- Known limit recorded: grounding checks citations only, not claims about findings.
+- Still open for Week 1: Python tutorial reading check, 5 synthetic records, Week 2 file.
+- Next: write the 5 synthetic records, then `/opsx:apply` for the harness code.

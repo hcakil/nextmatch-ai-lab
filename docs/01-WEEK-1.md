@@ -23,7 +23,7 @@ Toplam süre: ~10–11 saat.
 - [x] Sertifikayı kaydet (`unit1-certificate.webp`) ve `PROGRESS.md`'ye not düş
 
 ## Pazar 29 Kas — Eval harness spec'i (2–3 saat)
-- [ ] OpenSpec ile `evals/` için spec: ne ölçülecek (grounding, kişiselleştirme, uzunluk/ton, maliyet, gecikme), örnek veri formatı, başarı kriterleri
+- [x] OpenSpec ile `evals/` için spec: ne ölçülecek (grounding, kişiselleştirme, uzunluk/ton, maliyet, gecikme), örnek veri formatı, başarı kriterleri
 - [ ] 5 adet hayali örnek kayıt yaz (aday + fakülte + PubMed benzeri özet + beklenen özellikler)
 
 ## Hafta sonu kontrolü
