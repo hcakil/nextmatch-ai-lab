@@ -1,13 +1,13 @@
 ## 1. Project setup
 
-- [ ] 1.1 Create the `evals/` package skeleton and a test directory; confirm `pytest` runs from `evals/`
-- [ ] 1.2 Decide where dependencies live (reuse `learning/` environment or a new `evals/pyproject.toml`) and document it in `evals/README.md`
+- [x] 1.1 Create the `evals/` package skeleton and a test directory; confirm `pytest` runs from `evals/`
+- [x] 1.2 Decide where dependencies live (reuse `learning/` environment or a new `evals/pyproject.toml`) and document it in `evals/README.md`
 
 ## 2. Record format
 
-- [ ] 2.1 Write the pydantic models for candidate, faculty, publication, draft, expected properties, and record
-- [ ] 2.2 Write the JSONL loader with line-numbered, field-named errors and duplicate-id detection
-- [ ] 2.3 Write tests for a valid record, a missing field, a wrong type, and a duplicate id
+- [x] 2.1 Write the pydantic models for candidate, faculty, publication, draft, expected properties, and record
+- [x] 2.2 Write the JSONL loader with line-numbered, field-named errors and duplicate-id detection
+- [x] 2.3 Write tests for a valid record, a missing field, a wrong type, and a duplicate id
 
 ## 3. Checks
 

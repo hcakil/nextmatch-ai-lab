@@ -34,3 +34,5 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Next: Week 2 file, then `/opsx:apply` for the harness code.
 - Week 2 file created (`docs/01-WEEK-2.md`), written as if on the planned dates (1-7 Dec); real progress is tracked here. It maps the `add-eval-harness` tasks onto days and adds HF Unit 2 (LangGraph).
 - Week 1 now only has the Python tutorial reading check open (done on paper by Hazim).
+- Harness progress (`add-eval-harness`): `evals/` has its own uv project (pydantic, pytest); `models.py` (Candidate, Faculty, Publication, Expected, Record), `loader.py` (line-numbered errors, duplicate-id detection), 8 tests passing. Tasks 1.1-1.2 and 2.1-2.3 done.
+- Next: checks (task group 3), starting with citation extraction and grounding.
