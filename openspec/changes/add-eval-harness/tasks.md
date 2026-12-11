@@ -31,5 +31,5 @@
 
 ## 6. Wrap-up
 
-- [ ] 6.1 Write `evals/README.md`: what is measured, how to run, known limits (citation-only grounding)
+- [x] 6.1 Write `evals/README.md`: what is measured, how to run, known limits (citation-only grounding)
 - [ ] 6.2 Add a CI workflow that runs pytest and the harness on the synthetic dataset
