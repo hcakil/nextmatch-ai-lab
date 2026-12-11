@@ -45,3 +45,5 @@ After every session: date · what was done · where we got stuck · next step.
 - Decision: free-form citation forms such as "your 2022 trial with ..." stay unsupported in v1 (documented known limit, pinned by a test); a partial year-match check or an LLM judge can be a later change.
 - `add-eval-harness` archived as `2026-12-11-add-eval-harness`; the three specs now live in `openspec/specs/` (`eval-records`, `eval-checks`, `eval-runner`).
 - Next: first GitHub push after a privacy check (`docs/00-PLAN.md` has personal job-search details), then HF Unit 2-3 (Hazim), then the `agent/` spec.
+- First push: private GitHub repo `hcakil/nextmatch-ai-lab` (branch renamed `master` -> `main`). Privacy scan before the push: no keys, no real emails, no `.env` tracked, commit author is the GitHub noreply address. First CI run succeeded (uv sync, pytest, harness on the synthetic dataset, artifact upload), so the pinned action versions work.
+- Before making the repo public: decide what to do with `docs/00-PLAN.md` (personal job-search details) and `learning/` (course exercises, certificate image showing only "P" as the name).
