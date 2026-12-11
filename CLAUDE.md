@@ -10,6 +10,7 @@ This folder is Hazim's workspace for the transition to AI Engineer / Applied AI.
 ## How we work
 - Language: talk to Hazim in Turkish. Everything written into the repo is in English: code, comments, docs, README and commit messages (interviewers abroad will read them).
 - Teaching mode: Hazim writes the code where possible. Short explanation first, then Hazim writes, then you review. When you have to write all of it, say so explicitly. Hazim may also ask you to write the code step by step while they read it.
+- Stay in scope: do only what Hazim asked. If you notice something else (a bug, a fix, a dependency, a refactor), report it and ask first; never change files, dependencies or config without permission. A question like "should I fix it?" needs an answer before acting. Unrequested fixes take away Hazim's chance to learn.
 - Spec-first: before starting a new part, write a short spec with OpenSpec (Hazim prefers OpenSpec; BMAD is too long).
 - At the end of every session, add the date, what was done, where we got stuck and the next step to `docs/PROGRESS.md`.
 - When suggesting something, cite sources; do not state uncertain things as fact.
