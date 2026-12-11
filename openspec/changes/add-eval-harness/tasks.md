@@ -22,12 +22,12 @@
 - [x] 4.1 Implement the runner that loads a dataset and runs all checks per record
 - [x] 4.2 Implement the terminal report (one line per record plus summary)
 - [x] 4.3 Implement the JSON results file with a configurable output path
-- [ ] 4.4 Implement the exit-code policy (1 on grounding failure, 0 otherwise, distinct code for usage errors) and test all three cases
+- [x] 4.4 Implement the exit-code policy (1 on grounding failure, 0 otherwise, distinct code for usage errors) and test all three cases
 
 ## 5. Synthetic data
 
-- [ ] 5.1 Write 5 fictional records in `data/synthetic/` (candidate, faculty, publication abstracts, draft, expected properties)
-- [ ] 5.2 Run the harness on the dataset and confirm it exits 0 with all records passing
+- [x] 5.1 Write 5 fictional records in `data/synthetic/` (candidate, faculty, publication abstracts, draft, expected properties)
+- [x] 5.2 Run the harness on the dataset and confirm it exits 0 with all records passing
 
 ## 6. Wrap-up
 

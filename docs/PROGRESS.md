@@ -38,3 +38,5 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Next: checks (task group 3), starting with citation extraction and grounding.
 - Checks done (`add-eval-harness` group 3): `results.py`, `citations.py`, `checks.py` (grounding, length, greeting, banned phrases); fabricated-citation cases built in pytest, not in the dataset. 46 tests passing. Open question about "your YYYY trial" citation form is still undecided; `rec-001` pins the current behaviour (not extracted) in a test.
 - Next: runner (group 4): terminal report, JSON results file, exit-code policy.
+- Harness CLI done (`add-eval-harness` group 4): `cli.py`, `__main__.py`, exit codes 0 / 1 (grounding failure) / 2 (usage error), `--output` JSON. 63 tests passing; `python -m evals data/synthetic/records.jsonl` exits 0. Groups 1-5 complete; remaining: README (6.1) and CI (6.2).
+- Big picture agreed: finish harness, then HF Unit 2-3, then spec and build the Program Fit Agent, then extend the harness to score agent output, then MCP.
