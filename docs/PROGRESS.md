@@ -47,3 +47,11 @@ After every session: date · what was done · where we got stuck · next step.
 - Next: first GitHub push after a privacy check (`docs/00-PLAN.md` has personal job-search details), then HF Unit 2-3 (Hazim), then the `agent/` spec.
 - First push: private GitHub repo `hcakil/nextmatch-ai-lab` (branch renamed `master` -> `main`). Privacy scan before the push: no keys, no real emails, no `.env` tracked, commit author is the GitHub noreply address. First CI run succeeded (uv sync, pytest, harness on the synthetic dataset, artifact upload), so the pinned action versions work.
 - Before making the repo public: decide what to do with `docs/00-PLAN.md` (personal job-search details) and `learning/` (course exercises, certificate image showing only "P" as the name).
+
+## 2026-12-11 (session 2)
+- HF Agents Course Unit 2.3, first LangGraph example: `learning/hf-agents-course/langgraph-email/email_workflow.py` (Alfred's email workflow, Steps 1-5), ported from OpenAI to Gemini (`langchain-google-genai`, `response.text` instead of `response.content`).
+- Bug found: legitimate emails were sometimes marked as spam (7 of 15 runs on the same email). Cause: the course parses free text with `"spam" in text and "not spam" not in text`, which misfires on phrases like "no spam indicators" or "isn't spam". Fix: `model.with_structured_output(Classification)` with a pydantic schema (`is_spam`, `spam_reason`, `category`). After the fix: 0 of 15 false positives.
+- Step 6 done: Langfuse tracing (`CallbackHandler` passed through `config={"callbacks": [...]}`, `flush()` at the end). Keys live in `learning/.env`; `.env.example` has the empty template. Traces, latency and cost are visible in Langfuse Cloud. Only synthetic emails are sent there; real data must never be traced to the cloud.
+- `visualize_graph.py` prints the graph as Mermaid text (`draw_mermaid()`), because `draw_mermaid_png()` only shows an image in a notebook.
+- Process rule added to `CLAUDE.md`: do only what was asked; report anything else and ask first.
+- Next: Unit 2.3 "Document Analysis Graph" (vision + tools, `ToolNode`, `tools_condition`), then Unit 3 and the `agent/` spec.
