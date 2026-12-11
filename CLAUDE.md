@@ -1,35 +1,34 @@
 # CLAUDE.md — nextmatch-ai-lab
 
-Bu klasör Hazim'in AI Engineer / Applied AI geçiş çalışma alanı. Her yeni sohbette önce bu dosyayı, sonra `docs/00-PLAN.md`, `docs/PROGRESS.md` ve içinde bulunulan haftanın dosyasını oku.
+This folder is Hazim's workspace for the transition to AI Engineer / Applied AI. In every new chat, read this file first, then `docs/00-PLAN.md`, `docs/PROGRESS.md` and the file for the current week.
 
-## Kim, neden
-- Hazim: 9+ yıl yazılım, 6,5+ yıl production Flutter/Dart; TypeScript/Node, Firebase, API tasarımı, test, incident yönetimi.
-- Hedef rol: Applied AI / Forward Deployed Engineer, yanında AI Product Engineer. Klasik ML engineer hedef değil.
-- Kanıt: sertifika değil, tek bir çalışan public proje — NextMatchAI AI katmanı (eval harness + Program Fit Agent + MCP).
-- Zayıf noktalar: Python temel seviyede; RAG, eval ve agent için public kanıt yok.
+## Who and why
+- Hazim: 9+ years of software engineering, 6.5+ years of production Flutter/Dart; TypeScript/Node, Firebase, API design, testing, incident management.
+- Target role: Applied AI / Forward Deployed Engineer, alongside AI Product Engineer. Classic ML engineer is not the goal.
+- Proof: not certificates but one working public project: the NextMatchAI AI layer (eval harness + Program Fit Agent + MCP).
 
-## Çalışma şekli
-- Dil: Türkçe konuş. Kod, yorumlar, README ve commit mesajları İngilizce (yurtdışı mülakatçıları okuyacak).
-- Öğretme modu: Hazim'in kendisinin yazmasını öncelikle. Önce kısa açıklama, sonra Hazim yazar, sen review edersin. Tamamını senin yazman gereken yerde açıkça söyle.
-- Spec-first: yeni bir parçaya başlamadan önce OpenSpec ile kısa bir spec (Hazim OpenSpec'i tercih ediyor; BMAD fazla uzun).
-- Her oturum sonunda `docs/PROGRESS.md`'ye tarih, yapılanlar, takılınan yerler ve bir sonraki adım ekle.
-- Öneri getirirken kaynak göster; emin olmadığın şeyi kesin gibi söyleme.
+## How we work
+- Language: talk to Hazim in Turkish. Everything written into the repo is in English: code, comments, docs, README and commit messages (interviewers abroad will read them).
+- Teaching mode: Hazim writes the code where possible. Short explanation first, then Hazim writes, then you review. When you have to write all of it, say so explicitly. Hazim may also ask you to write the code step by step while they read it.
+- Spec-first: before starting a new part, write a short spec with OpenSpec (Hazim prefers OpenSpec; BMAD is too long).
+- At the end of every session, add the date, what was done, where we got stuck and the next step to `docs/PROGRESS.md`.
+- When suggesting something, cite sources; do not state uncertain things as fact.
 
-## Kesin kurallar
-- NextMatchAI production kodu özel: `the private app repository` ve `the private functions repository` repolarından bu klasöre kod kopyalama. Sadece kavramları ve arayüzleri referans al.
-- Gerçek kullanıcı verisi, fakülte e-postaları, kampanya verisi, API anahtarları bu klasöre ve public repoya asla girmez. Tüm örnek veri hayali (synthetic) olacak.
-- `.env` dosyaları git'e girmez; `.env.example` kullanılır.
-- Azure hesabı gerektiren kurulumlarla uğraşma (Microsoft kursu için Foundry Local veya okuma yeterli).
+## Hard rules
+- NextMatchAI production code is private: do not copy code into this folder from `the private app repository` or `the private functions repository`. Use only concepts and interfaces as reference.
+- Real user data, faculty emails, campaign data and API keys never go into this folder or the public repo. All example data is synthetic.
+- `.env` files never go into git; use `.env.example`.
+- Do not spend time on setups that need an Azure account (for the Microsoft course, Foundry Local or reading is enough).
 
-## Klasör yapısı (hedef)
+## Folder structure (target)
 ```
 nextmatch-ai-lab/
   CLAUDE.md
   README.md
-  docs/            plan, haftalık dosyalar, spec, kaynaklar, ilerleme
-  learning/        kurs alıştırmaları (python-basics, hf-agents-course, ...)
-  evals/           Python eval harness (public repo'nun çekirdeği)
+  docs/            plan, weekly files, spec, resources, progress
+  learning/        course exercises (python-basics, hf-agents-course, ...)
+  evals/           Python eval harness (core of the public repo)
   agent/           Program Fit Agent
-  mcp/             MCP sunucusu
-  data/synthetic/  hayali örnek veri
+  mcp/             MCP server
+  data/synthetic/  synthetic example data
 ```

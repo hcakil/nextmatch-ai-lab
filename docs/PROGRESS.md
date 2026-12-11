@@ -1,17 +1,17 @@
-# İlerleme Günlüğü
+# Progress Log
 
-Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
+After every session: date · what was done · where we got stuck · next step.
 
 ## 2026-11-25
-- Plan oluşturuldu; klasör ve dokümanlar hazırlandı.
-- Sonraki adım: Hafta 1, Çarşamba — kurulum (`docs/01-WEEK-1.md`).
+- Plan created; folders and documents prepared.
+- Next step: Week 1, Wednesday — setup (`docs/01-WEEK-1.md`).
 
 ## 2026-11-27
-- Kurulum: `learning/` altında uv ortamı (Python 3.12), `.gitignore`, `.env.example` (Gemini).
-- HF Agents Course Unit 1 tamamlandı → **temel sertifika alındı**.
-- İlk agent: `learning/hf-agents-course/first-agent/` — smolagents CodeAgent, kurs şablonundaki ücretli HF modeli yerine LiteLLM üzerinden Gemini; araçlar: zaman dilimi, web arama, sayfa ziyareti.
-- Eksik kalanlar: `git init` yapılmadı; Python temel tekrarı + FastAPI servisi (Perşembe görevi) görünmüyor; Unit 1 notları yazılmadı.
-- Sonraki adım: `git init` + ilk commit; ardından `evals/` için OpenSpec spec'i ve 5 hayali örnek kayıt (Hafta 1 Pazar görevi, öne çekildi).
+- Setup: uv environment under `learning/` (Python 3.12), `.gitignore`, `.env.example` (Gemini).
+- HF Agents Course Unit 1 completed → **basic certificate earned**.
+- First agent: `learning/hf-agents-course/first-agent/` — smolagents CodeAgent, Gemini through LiteLLM instead of the paid HF model in the course template; tools: time zone, web search, page visit.
+- Left open: `git init` not done; Python basics review + FastAPI service (Thursday task) not visible; Unit 1 notes not written.
+- Next step: `git init` + first commit; then the OpenSpec spec for `evals/` and 5 synthetic example records (Week 1 Sunday task, brought forward).
 
 ## 2026-12-03
 - Unit 1 certificate saved: `learning/hf-agents-course/unit1-certificate.webp` (Fundamentals of Agents, dated 2026-11-27). The name field reads only "P" — fix the display name in the HF profile if the certificate is going to be shown publicly.
@@ -40,3 +40,4 @@ Her oturum sonunda: tarih · yapılanlar · takılınan yer · sonraki adım.
 - Next: runner (group 4): terminal report, JSON results file, exit-code policy.
 - Harness CLI done (`add-eval-harness` group 4): `cli.py`, `__main__.py`, exit codes 0 / 1 (grounding failure) / 2 (usage error), `--output` JSON. 63 tests passing; `python -m evals data/synthetic/records.jsonl` exits 0. Groups 1-5 complete; remaining: README (6.1) and CI (6.2).
 - Big picture agreed: finish harness, then HF Unit 2-3, then spec and build the Program Fit Agent, then extend the harness to score agent output, then MCP.
+- Language decision: chat with Hazim stays in Turkish; everything in the repo is English. All `docs/*`, `README.md` and `CLAUDE.md` translated to English.

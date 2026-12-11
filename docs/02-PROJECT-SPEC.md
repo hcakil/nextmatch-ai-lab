@@ -1,40 +1,40 @@
-# Proje: NextMatchAI AI Katmanı (taslak kapsam)
+# Project: NextMatchAI AI Layer (draft scope)
 
-Bu dosya kapsamı tanımlar; her parça başlamadan önce OpenSpec ile ayrıntılı spec yazılacak.
+This file defines the scope; before each part starts, a detailed spec is written with OpenSpec.
 
-## Bağlam
-NextMatchAI: Uluslararası tıp mezunlarının (IMG) program araştırması, iletişim bulma ve outreach taslağı yazmasını tek akışa toplayan Flutter web + Firebase + TypeScript Cloud Functions ürünü. Case study: https://hcakil.github.io/nextmatchai-case-study/
+## Context
+NextMatchAI: a Flutter web + Firebase + TypeScript Cloud Functions product that brings international medical graduates' (IMG) program research, contact discovery and outreach drafting into a single flow. Case study: https://hcakil.github.io/nextmatchai-case-study/
 
-## Bugünkü AI durumu (25 Kas 2026, production kodu okunarak)
-- Gemini (`gemini-2.5-flash`) ile tek seferlik prompt çağrıları: outreach taslakları (V1–V3), follow-up, CV ayrıştırma, interview prep
-- PubMed entegrasyonu ve research fit brief
-- Interview prep'te deterministik, kelime tabanlı grounding kontrolü
-- Program önerileri kurallara dayanıyor (tier + vize filtresi)
-- Yok: eval seti, araç kullanan agent, vektör arama
-- Interview prep özelliği kapsam dışı (Hazim beğenmiyor, kaldırılacak)
+## Current AI state (25 Nov 2026, from reading the production code)
+- One-shot prompt calls with Gemini (`gemini-2.5-flash`): outreach drafts (V1–V3), follow-up, CV parsing, interview prep
+- PubMed integration and research fit brief
+- A deterministic, word-based grounding check in interview prep
+- Program recommendations are rule-based (tier + visa filter)
+- Missing: an eval set, a tool-using agent, vector search
+- The interview prep feature is out of scope (Hazim does not like it; it will be removed)
 
-## Public repo'da yapılacaklar
+## To do in the public repo
 1. **Eval harness (Python)** — `evals/`
-   - Girdi: hayali aday profili + hedef fakülte + PubMed benzeri yayın özetleri
-   - Ölçülenler: grounding (uydurma makale/iddia var mı), kişiselleştirme, uzunluk ve ton, maliyet, gecikme
-   - Yöntem: kural kontrolleri + LLM-as-judge; sonuçlar tablo olarak; CI'da regresyon
+   - Input: synthetic candidate profile + target faculty + PubMed-like publication abstracts
+   - Measured: grounding (is there a made-up paper or claim), personalization, length and tone, cost, latency
+   - Method: rule checks + LLM-as-judge; results as a table; regression in CI
 2. **Program Fit Agent** — `agent/`
-   - Araçlar: hayali program kataloğunda arama, yayın arama, ayrıştırılmış CV
-   - Çıktı: sıralanmış programlar + kaynak gösteren gerekçeler
-   - Kalite 1. maddedeki eval ile ölçülür
-3. **MCP sunucusu** — `mcp/`
-   - Program arama ve taslak üretme araçlarını Claude veya başka bir istemciden kullanılabilir yapar
-4. **Flutter entegrasyonu** (production tarafında, ayrı iş)
-   - Agent sonuçlarını NextMatchAI arayüzüne bağlamak
+   - Tools: search in a synthetic program catalog, publication search, parsed CV
+   - Output: ranked programs + rationales that cite sources
+   - Quality is measured with the eval from item 1
+3. **MCP server** — `mcp/`
+   - Makes program search and draft generation tools usable from Claude or another client
+4. **Flutter integration** (on the production side, separate work)
+   - Connect the agent results to the NextMatchAI UI
 
-## Gizlilik kuralları
-- Production kodu kopyalanmaz; sadece kavramlar referans alınır.
-- Gerçek kullanıcı verisi, fakülte e-postaları ve kampanya verisi public'e çıkmaz. Tüm veri hayali.
-- Anahtarlar yalnızca `.env`'de; `.env.example` repoda.
+## Privacy rules
+- Production code is not copied; only concepts are used as reference.
+- Real user data, faculty emails and campaign data never go public. All data is synthetic.
+- Keys live only in `.env`; `.env.example` is in the repo.
 
-## README'de olması gerekenler
-- Problem ve kapsam (1 paragraf)
-- Mimari diyagram
-- Eval sonuç tablosu (model/prompt sürümüne göre)
-- Bilinen hatalar ve sınırlar
-- Sonraki adımlar
+## What the README needs
+- Problem and scope (1 paragraph)
+- Architecture diagram
+- Eval results table (by model/prompt version)
+- Known errors and limits
+- Next steps

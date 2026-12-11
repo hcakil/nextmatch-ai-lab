@@ -1,44 +1,44 @@
-# Hafta 2 — 1–7 Aralık 2026
+# Week 2 — 1–7 December 2026
 
-Hedef: HF Unit 2'de LangGraph bölümünü bitirmek; eval harness v1'i (`add-eval-harness` change'i) çalışır hale getirmek.
-Toplam süre: ~14–16 saat (günde ~2–3 saat). Takvim tarihleri plana göre yazıldı; gerçek ilerleme `PROGRESS.md`'de tutulur.
+Goal: finish the LangGraph part of HF Unit 2; get the eval harness v1 (the `add-eval-harness` change) working.
+Total time: ~14–16 hours (about 2–3 hours per day). Calendar dates follow the original plan; real progress is tracked in `PROGRESS.md`.
 
-Önkoşullar (Hafta 1'den): `openspec/changes/add-eval-harness/` hazır, `data/synthetic/records.jsonl` içinde 5 kayıt var.
+Prerequisites (from Week 1): `openspec/changes/add-eval-harness/` is ready, `data/synthetic/records.jsonl` holds 5 records.
 
-## Salı 1 Ara — Unit 2'ye giriş + proje kurulumu (2 saat)
-- [ ] HF Agents Course Unit 2 girişi: framework'lerin (smolagents, LlamaIndex, LangGraph) karşılaştırması; neden LangGraph? (https://huggingface.co/learn/agents-course/unit2/introduction — linki aç ve doğrula)
-- [ ] Harness iskeleti: `tasks.md` grup 1 — `evals/` paket ve test klasörü, `pytest` çalışıyor mu; bağımlılıklar nerede duracak karar ver ve `evals/README.md`'ye yaz
+## Tuesday 1 Dec — Unit 2 intro + project setup (2 hours)
+- [ ] HF Agents Course Unit 2 intro: comparison of the frameworks (smolagents, LlamaIndex, LangGraph); why LangGraph? (https://huggingface.co/learn/agents-course/unit2/introduction — open the link and verify)
+- [ ] Harness skeleton: `tasks.md` group 1 — `evals/` package and test folder, check that `pytest` runs; decide where dependencies live and write it in `evals/README.md`
 
-## Çarşamba 2 Ara — LangGraph temelleri (2,5 saat)
-- [ ] Unit 2 LangGraph bölümü: state, node, edge, conditional edge
-- [ ] Kısa notlar (kağıt veya `learning/hf-agents-course/unit2-notes.md`)
-- [ ] Bir örnek graph'ı kendi ortamında çalıştır (Gemini, LiteLLM veya LangChain Gemini bağlayıcısı); `learning/hf-agents-course/` altında
+## Wednesday 2 Dec — LangGraph basics (2.5 hours)
+- [ ] Unit 2 LangGraph section: state, node, edge, conditional edge
+- [ ] Short notes (paper or `learning/hf-agents-course/unit2-notes.md`)
+- [ ] Run an example graph in your own environment (Gemini, via LiteLLM or the LangChain Gemini connector) under `learning/hf-agents-course/`
 
-## Perşembe 3 Ara — Kayıt modeli (3 saat)
-- [ ] `tasks.md` grup 2: pydantic modelleri (candidate, faculty, publication, draft, expected, record)
-- [ ] JSONL yükleyici: satır numarası ve alan adıyla hata, tekrar eden id kontrolü
-- [ ] Testler: geçerli kayıt, eksik alan, yanlış tip, tekrar eden id
-- [ ] `data/synthetic/records.jsonl` yükleyiciyle yüklenir mi?
+## Thursday 3 Dec — Record model (3 hours)
+- [ ] `tasks.md` group 2: pydantic models (candidate, faculty, publication, draft, expected, record)
+- [ ] JSONL loader: errors with line number and field name, duplicate id check
+- [ ] Tests: valid record, missing field, wrong type, duplicate id
+- [ ] Does `data/synthetic/records.jsonl` load with the loader?
 
-## Cuma 4 Ara — Kontroller 1: grounding (3 saat)
-- [ ] `tasks.md` 3.1–3.3: sonuç modeli, atıf çıkarma (yazar-yıl, `Yazar (Yıl)`, tanımlayıcı), grounding kontrolü
-- [ ] Hatalı örnekleri (uydurma atıf) pytest içinde üret; veri setine koyma
-- [ ] Açık soru kararı: "your 2022 trial with..." biçimi (rec-001) desteklenecek mi, yoksa bilinen sınır mı? Kararı `design.md`'ye yaz
+## Friday 4 Dec — Checks 1: grounding (3 hours)
+- [ ] `tasks.md` 3.1–3.3: result model, citation extraction (author-year, `Surname (Year)`, identifier), grounding check
+- [ ] Build the faulty examples (fabricated citations) inside pytest; do not put them in the dataset
+- [ ] Decide the open question: will the "your 2022 trial with..." form (rec-001) be supported, or is it a known limit? Write the decision in `design.md`
 
-## Cumartesi 5 Ara — Kontroller 2 + runner (3 saat)
-- [ ] `tasks.md` 3.4–3.5: uzunluk, selamlama, yasak kalıp kontrolleri ve testleri
-- [ ] `tasks.md` grup 4: runner, terminal raporu, JSON sonuç dosyası, çıkış kodu politikası (grounding → 1, kullanım hatası farklı kod)
+## Saturday 5 Dec — Checks 2 + runner (3 hours)
+- [ ] `tasks.md` 3.4–3.5: length, greeting and banned-phrase checks and their tests
+- [ ] `tasks.md` group 4: runner, terminal report, JSON results file, exit-code policy (grounding → 1, usage error → a different code)
 
-## Pazar 6 Ara — Birleştir ve HF Unit 2 devamı (3 saat)
-- [ ] Harness'i `data/synthetic/records.jsonl` üzerinde çalıştır: 5 kaydın hepsi geçmeli, çıkış kodu 0
-- [ ] `tasks.md` 6.1–6.2: `evals/README.md` (ne ölçüyor, nasıl çalışır, bilinen sınırlar) ve CI iş akışı (pytest + harness)
-- [ ] HF Unit 2'nin kalan kısmı (ya da quiz); sertifika/ilerleme kaydı
+## Sunday 6 Dec — Put it together + HF Unit 2 continued (3 hours)
+- [ ] Run the harness on `data/synthetic/records.jsonl`: all 5 records should pass, exit code 0
+- [ ] `tasks.md` 6.1–6.2: `evals/README.md` (what it measures, how it works, known limits) and the CI workflow (pytest + harness)
+- [ ] The rest of HF Unit 2 (or the quiz); record certificate/progress
 
-## Pazartesi 7 Ara — Kapanış (1 saat)
-- [ ] `openspec validate add-eval-harness --strict`; görevler bitince `/opsx:archive`
-- [ ] `PROGRESS.md` güncel
-- [ ] Hafta 3 dosyasını (`01-WEEK-3.md`) birlikte oluştur (HF Unit 3 agentic RAG + Program Fit Agent v1)
+## Monday 7 Dec — Wrap-up (1 hour)
+- [ ] `openspec validate add-eval-harness --strict`; when the tasks are done, `/opsx:archive`
+- [ ] `PROGRESS.md` is up to date
+- [ ] Create the Week 3 file (`01-WEEK-3.md`) together (HF Unit 3 agentic RAG + Program Fit Agent v1)
 
-## Çalışma şekli
-- Öğretme modu: önce kısa açıklama, kodu sen yaz, ben review ederim. İstediğin parçayı ben yazarım, açıkça söylerim.
-- Her görev grubunda commit; mesajlar İngilizce.
+## How we work
+- Teaching mode: short explanation first, you write the code, I review. Anything you want me to write, I write and say so explicitly.
+- Commit after each task group; messages in English.

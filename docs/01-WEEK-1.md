@@ -1,31 +1,31 @@
-# Hafta 1 — 25–30 Kasım 2026
+# Week 1 — 25–30 November 2026
 
-Hedef: çalışan Python ortamı, HF temel sertifikası, eval harness için ilk spec.
-Toplam süre: ~10–11 saat.
+Goal: a working Python environment, the HF basic certificate, the first spec for the eval harness.
+Total time: ~10–11 hours.
 
-## Çarşamba 25 Kas — Kurulum (1,5 saat)
-- [x] Python sürümünü kontrol et (`python3 --version`, 3.11+ hedef); `uv` kur ve `learning/` altında bir sanal ortam aç
+## Wednesday 25 Nov — Setup (1.5 hours)
+- [x] Check the Python version (`python3 --version`, 3.11+ targeted); install `uv` and create a virtual environment under `learning/`
 - [x] `git init`, `.gitignore` (.env, .venv, __pycache__, .DS_Store), `.env.example`
-- [x] Hugging Face hesabı aç, HF Agents Course'a kaydol, Unit 0'ı oku
-- [x] Hangi LLM API'sini kullanacağımıza karar ver (NextMatchAI zaten Gemini kullanıyor; HF kursu kendi seçeneklerini veriyor) ve anahtarı `.env`'e koy
+- [x] Create a Hugging Face account, enroll in the HF Agents Course, read Unit 0
+- [x] Decide which LLM API to use (NextMatchAI already uses Gemini; the HF course offers its own options) and put the key in `.env`
 
-## Perşembe 26 Kas — Python (2 saat)
-- [ ] Python tutorial: veri yapıları, sınıflar, dataclass / pydantic, typing, `async`/`await`
-- [x] `learning/python-basics/` altında küçük bir FastAPI servisi: `/health` ve `/echo`
-- [x] pytest ile iki küçük test
+## Thursday 26 Nov — Python (2 hours)
+- [ ] Python tutorial: data structures, classes, dataclass / pydantic, typing, `async`/`await`
+- [x] A small FastAPI service under `learning/python-basics/`: `/health` and `/echo`
+- [x] Two small tests with pytest
 
-## Cuma 27 Kas — HF Unit 1, birinci yarı (2 saat)
-- [x] Agent nedir, LLM'in rolü, araçlar (tools), Thought → Action → Observation döngüsü
-- [x] Notlarını `learning/hf-agents-course/unit1-notes.md` dosyasına yaz
+## Friday 27 Nov — HF Unit 1, first half (2 hours)
+- [x] What an agent is, the role of the LLM, tools, the Thought → Action → Observation loop
+- [x] Notes on Unit 1 (kept on paper, not in the repo)
 
-## Cumartesi 28 Kas — HF Unit 1, ikinci yarı (3 saat)
-- [x] Unit 1 pratik kısmı ve quiz → temel sertifika
-- [x] Sertifikayı kaydet (`unit1-certificate.webp`) ve `PROGRESS.md`'ye not düş
+## Saturday 28 Nov — HF Unit 1, second half (3 hours)
+- [x] Unit 1 practice and quiz → basic certificate
+- [x] Save the certificate (`unit1-certificate.webp`) and add a note to `PROGRESS.md`
 
-## Pazar 29 Kas — Eval harness spec'i (2–3 saat)
-- [x] OpenSpec ile `evals/` için spec: ne ölçülecek (grounding, kişiselleştirme, uzunluk/ton, maliyet, gecikme), örnek veri formatı, başarı kriterleri
-- [x] 5 adet hayali örnek kayıt yaz (aday + fakülte + PubMed benzeri özet + beklenen özellikler)
+## Sunday 29 Nov — Eval harness spec (2–3 hours)
+- [x] Write a spec for `evals/` with OpenSpec: what is measured (grounding, personalization, length/tone, cost, latency), example data format, success criteria
+- [x] Write 5 synthetic example records (candidate + faculty + PubMed-like abstract + expected properties)
 
-## Hafta sonu kontrolü
-- [x] `PROGRESS.md` güncel
-- [x] Hafta 2 dosyasını (`01-WEEK-2.md`) birlikte oluştur
+## Weekend check
+- [x] `PROGRESS.md` is up to date
+- [x] Create the Week 2 file (`01-WEEK-2.md`) together
