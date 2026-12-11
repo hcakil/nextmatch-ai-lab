@@ -35,6 +35,6 @@ Note on sources: Unit 3 pages were checked on 11 Dec. The intro, "Agentic RAG", 
 - [ ] `PROGRESS.md` up to date; create `01-WEEK-4.md` together (HF bonus on observability/eval, connect the agent to the eval, README results table)
 
 ## How we work
-- Teaching mode: short explanation first, you write the code, I review. Anything you want me to write, I write and say so explicitly.
+- Review mode: I write the code in small steps after a short explanation, you read and review. Anything you want to write yourself, you write and I review.
 - Spec before code: no `agent/` code before the spec is validated.
 - Commit after each task group; messages in English.

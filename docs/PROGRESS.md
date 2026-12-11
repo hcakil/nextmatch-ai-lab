@@ -64,3 +64,13 @@ After every session: date · what was done · where we got stuck · next step.
 - Certificates: Unit 2 has no certificate or required quiz (fundamentals needs Unit 1; completion needs Unit 1, a use-case assignment and the final challenge, per the course's Unit 0 page). Units 2.1 (smolagents) and 2.2 (LlamaIndex) were skipped on purpose; 2.2 Workflows and the smolagents Retrieval Agents are the most relevant if RAG proof is needed later.
 - Stuck: VS Code froze while downloading the image; the file on disk was intact.
 - Next: Unit 3, then the `agent/` spec with OpenSpec.
+
+## 2026-12-11 (session 3, part 2)
+- Week 3 file created (`docs/01-WEEK-3.md`). Working mode changed in `CLAUDE.md`: from "Hazim writes, Claude reviews" to "Claude writes in small steps after a short explanation, Hazim reviews" (time is short).
+- HF Unit 3 (agentic RAG), guest-info tool: `learning/hf-agents-course/unit3-gala/retriever.py` (dataset `agents-course/unit3-invitees`, `BM25Retriever`, `guest_info_tool`). Retrieval checked without an LLM.
+- Finding: `BM25Retriever` returns the top k documents even when their score is 0 (measured: query "Tesla" gives Tesla 0.67, the other two guests 0.0, all three returned), so the "No matching guest information found." branch never runs. This is a gap in the course code; for the Program Fit Agent catalog, filter zero-score results or use a score threshold. Not changed in the exercise.
+- `langchain-community` prints a deprecation warning (being sunset); fine for the course, prefer a standalone BM25 or embeddings for the agent.
+- `learning/hf-agents-course/unit3-gala/app.py` written (LangGraph + Gemini + `guest_info_tool`) but NOT run yet.
+- Dependencies added to `learning/pyproject.toml`: `datasets`, `langchain-community`, `rank-bm25` (`ddgs` was already there).
+- Where we stopped: Hazim was tired. Still open in Unit 3: run `app.py`, then `tools.py` (web search with DuckDuckGo, dummy weather, Hub stats) and add all tools to the agent. Optional exercise: conversation starters for guests (suggested: system prompt, not the tool).
+- Next: run `app.py` and check the tool call; write `tools.py`; then the `add-program-fit-agent` spec (OpenSpec).
