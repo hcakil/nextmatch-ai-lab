@@ -36,6 +36,6 @@ See proposal.md for motivation. The repo is a public portfolio; all data is synt
 - [Word-range and phrase lists are guesses] → Reported only, not CI-failing, until tuned.
 - [Synthetic data is too clean to be a strong test] → Start with 5 records, add harder cases (near-miss names, missing years) over time.
 
-## Open Questions
+## Decisions (resolved after implementation)
 
-- Citation forms such as "your 2022 trial with Okoye and Brandt" do not follow the author-year pattern. Decide during implementation whether to support a "<year> + authors" form or document it as an unsupported form. `rec-001` in `data/synthetic/records.jsonl` contains this form on purpose and should drive the decision. Either answer changes only the extraction patterns, not the spec requirements.
+**Free-form citation forms are not supported in v1.** A phrase such as "your 2022 trial with Okoye and Brandt" (in `rec-001`) carries a year but no first-author surname, so it cannot be matched to a publication by the rule used for author-year citations. Supporting it would need broader patterns and would raise the false-positive risk (for example "your 2020 visit"). It stays a documented known limit (see `evals/README.md`) and `tests/test_citations.py` pins the current behaviour. A cheap partial check (match the year against the record's publications) or claim-level checking with an LLM judge can be proposed as a separate change.

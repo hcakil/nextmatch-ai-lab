@@ -107,4 +107,4 @@ Fabricated-citation cases are built inside the tests, not in the dataset, so the
 - Scoring output from the Program Fit Agent (`agent/`) with the same grounding idea.
 - A larger synthetic dataset with harder cases (near-miss names, missing years).
 
-The spec for this harness lives in `openspec/changes/add-eval-harness/`.
+The specs for this harness live in `openspec/specs/` (`eval-records`, `eval-checks`, `eval-runner`); the change history is in `openspec/changes/archive/`.

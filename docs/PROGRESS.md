@@ -42,3 +42,6 @@ After every session: date · what was done · where we got stuck · next step.
 - Big picture agreed: finish harness, then HF Unit 2-3, then spec and build the Program Fit Agent, then extend the harness to score agent output, then MCP.
 - Language decision: chat with Hazim stays in Turkish; everything in the repo is English. All `docs/*`, `README.md` and `CLAUDE.md` translated to English.
 - Harness README written (`evals/README.md`) and GitHub Actions workflow added (`.github/workflows/ci.yml`: `uv sync --locked`, pytest, harness on the synthetic dataset, results uploaded as an artifact). The workflow has not run yet: nothing is pushed to GitHub. All `add-eval-harness` tasks are done; remaining: archive the change.
+- Decision: free-form citation forms such as "your 2022 trial with ..." stay unsupported in v1 (documented known limit, pinned by a test); a partial year-match check or an LLM judge can be a later change.
+- `add-eval-harness` archived as `2026-12-11-add-eval-harness`; the three specs now live in `openspec/specs/` (`eval-records`, `eval-checks`, `eval-runner`).
+- Next: first GitHub push after a privacy check (`docs/00-PLAN.md` has personal job-search details), then HF Unit 2-3 (Hazim), then the `agent/` spec.
