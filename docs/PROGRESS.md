@@ -55,3 +55,12 @@ After every session: date · what was done · where we got stuck · next step.
 - `visualize_graph.py` prints the graph as Mermaid text (`draw_mermaid()`), because `draw_mermaid_png()` only shows an image in a notebook.
 - Process rule added to `CLAUDE.md`: do only what was asked; report anything else and ask first.
 - Next: Unit 2.3 "Document Analysis Graph" (vision + tools, `ToolNode`, `tools_condition`), then Unit 3 and the `agent/` spec.
+
+## 2026-12-11 (session 3)
+- HF Agents Course Unit 2.3 "Document Analysis Graph" done: `learning/hf-agents-course/langgraph-email/document_agent.py` (ReAct loop with `ToolNode` and `tools_condition`; tools `divide` and `extract_text`), ported from OpenAI to Gemini. Example 1 (`divide`) and Example 2 (vision: dinner shopping list from `Batman_training_and_meals.png`) both give the expected answers.
+- Differences from the course: `parallel_tool_calls=False` removed (OpenAI-only, Gemini rejects it); image path built from `Path(__file__).parent` so the script runs from any cwd; Mermaid text printed instead of `display(Image(...))`.
+- Gemini returns `content` as a list of blocks, so `pretty_print()` shows the raw list; `m.text` would give plain text (not changed).
+- The course image is not committed (`.gitignore`); download it from `https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit2/LangGraph/Batman_training_and_meals.png`.
+- Certificates: Unit 2 has no certificate or required quiz (fundamentals needs Unit 1; completion needs Unit 1, a use-case assignment and the final challenge, per the course's Unit 0 page). Units 2.1 (smolagents) and 2.2 (LlamaIndex) were skipped on purpose; 2.2 Workflows and the smolagents Retrieval Agents are the most relevant if RAG proof is needed later.
+- Stuck: VS Code froze while downloading the image; the file on disk was intact.
+- Next: Unit 3, then the `agent/` spec with OpenSpec.
