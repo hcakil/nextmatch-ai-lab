@@ -1,0 +1,36 @@
+name: evals
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
+
+      # Exit code 1 (a grounding failure) fails the job; length and tone only report.
+      - name: Run the harness on the synthetic dataset
+        run: uv run python -m evals ../data/synthetic/records.jsonl --output results.json
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results.json
+          if-no-files-found: ignore
