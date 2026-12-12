@@ -74,3 +74,12 @@ After every session: date · what was done · where we got stuck · next step.
 - Dependencies added to `learning/pyproject.toml`: `datasets`, `langchain-community`, `rank-bm25` (`ddgs` was already there).
 - Where we stopped: Hazim was tired. Still open in Unit 3: run `app.py`, then `tools.py` (web search with DuckDuckGo, dummy weather, Hub stats) and add all tools to the agent. Optional exercise: conversation starters for guests (suggested: system prompt, not the tool).
 - Next: run `app.py` and check the tool call; write `tools.py`; then the `add-program-fit-agent` spec (OpenSpec).
+
+## 2026-12-12
+- HF Agents Course Unit 3 (agentic RAG) done: `learning/hf-agents-course/unit3-gala/` has `retriever.py` (guest info, BM25), `tools.py` (DuckDuckGo search, dummy weather, Hub stats) and `app.py` (LangGraph + Gemini, 4 tools, 5 example questions, memory by passing earlier messages into the next `invoke`).
+- Where agentic RAG sits: retrieval = `guest_info_retriever` (BM25); generation = the model answering from the tool message; "agentic" = the model decides per question which tool to call (`tools_condition` loop), not an automatic search on every question.
+- Course code vs current libraries: `list_models(..., direction=-1)` fails on `huggingface_hub` 2.5.0 (`direction` removed); `sort="downloads"` alone returns the most downloaded first. Course example outputs (e.g. `esmfold_v1`) are old snapshots; `facebook/contriever` came back instead.
+- Observations for the Program Fit Agent and the eval: (1) Gemini sometimes skips a tool the course expects (no web search for "recent advancements in wireless energy"), and then adds unretrieved content (Wardenclyffe, AC) from its own knowledge, so ungrounded claims need a check; (2) BM25 returns zero-score documents, so the "no match" branch never runs; (3) tool arguments arrive as `__arg1` for plain-function `Tool(...)` wrappers, harmless; (4) memory worked: "she" was resolved from the earlier messages and the answer stayed honest (no invented current projects).
+- DuckDuckGo search needs no key but failed once with a DNS error (network, not code) and worked on the next run; fine for learning, not for production.
+- Not done on purpose: optional exercises (news tool, conversation starters); Unit 4 (final challenge, benchmark >= 30% for the completion certificate) stays in Week 6.
+- Next: `/opsx:propose add-program-fit-agent` (spec first), then the `agent/` skeleton.

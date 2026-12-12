@@ -20,6 +20,7 @@ from langgraph.graph import START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 from retriever import guest_info_tool
+from tools import hub_stats_tool, search_tool, weather_info_tool
 
 load_dotenv()
 
@@ -28,7 +29,7 @@ chat = ChatGoogleGenerativeAI(
     model=os.environ["GEMINI_MODEL"],
     google_api_key=os.environ["GEMINI_API_KEY"],
 )
-tools = [guest_info_tool]
+tools = [guest_info_tool, search_tool, weather_info_tool, hub_stats_tool]
 chat_with_tools = chat.bind_tools(tools)
 
 
@@ -62,13 +63,56 @@ builder.add_edge("tools", "assistant")
 alfred = builder.compile()
 
 
-if __name__ == "__main__":
-    messages = [HumanMessage(content="Tell me about our guest named 'Lady Ada Lovelace'.")]
-    response = alfred.invoke({"messages": messages})
+QUESTIONS = [
+    # Needs guest_info_retriever
+    "Tell me about our guest named 'Lady Ada Lovelace'.",
+    # The course's final example: needs get_hub_stats (and maybe web search)
+    "Who is Facebook and what's their most popular model?",
+    # Needs get_weather_info
+    "What's the weather like in Paris tonight? Will it be suitable for our fireworks display?",
+    # Course Example 3: get_hub_stats for another author
+    "One of our guests is from Qwen. What can you tell me about their most popular model?",
+    # Course Example 4: several tools (guest info and web search)
+    "I need to speak with Dr. Nikola Tesla about recent advancements in wireless energy. "
+    "Can you help me prepare for this conversation?",
+]
 
-    # Show every step, so the tool call is visible
+
+def show(response):
+    # Show every step, so the tool calls are visible
     for m in response["messages"]:
         m.pretty_print()
 
     print("🎩 Alfred's Response:")
     print(response["messages"][-1].text)
+
+
+if __name__ == "__main__":
+    for question in QUESTIONS:
+        print(f"\n===== {question}")
+        show(alfred.invoke({"messages": [HumanMessage(content=question)]}))
+
+    # Conversation memory: the graph itself keeps no memory between `invoke`
+    # calls. As in the course, we pass the earlier messages back in with the
+    # next question. (A checkpointer such as `MemorySaver` is the alternative.)
+    print("\n===== Memory: two questions in a row")
+    response = alfred.invoke(
+        {
+            "messages": [
+                HumanMessage(
+                    content="Tell me about 'Lady Ada Lovelace'. "
+                    "What's her background and how is she related to me?"
+                )
+            ]
+        }
+    )
+    show(response)
+
+    # "she" only makes sense because the first exchange is passed along
+    response = alfred.invoke(
+        {
+            "messages": response["messages"]
+            + [HumanMessage(content="What projects is she currently working on?")]
+        }
+    )
+    show(response)
