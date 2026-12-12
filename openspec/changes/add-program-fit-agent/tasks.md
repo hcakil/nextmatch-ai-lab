@@ -13,10 +13,10 @@
 
 ## 3. Search tools
 
-- [ ] 3.1 Implement keyword search over programs with specialty and visa filters; drop zero-score results
-- [ ] 3.2 Tests: matching program ranked first, no match returns empty, visa filter, specialty filter, query with only unknown words
-- [ ] 3.3 Implement publication lookup by program id, with an explicit error for an unknown id, and its tests
-- [ ] 3.4 Wrap both as tools that return text containing the ids; test the returned text with a fixed catalog
+- [x] 3.1 Implement keyword search over programs with specialty and visa filters; a program matches only if it shares a word with the query
+- [x] 3.2 Tests: matching program ranked first, no match returns empty, visa filter, specialty filter, query with only unknown words
+- [x] 3.3 Implement publication lookup by program id, with an explicit error for an unknown id, and its tests
+- [x] 3.4 Wrap both as tools that return text containing the ids; test the returned text with a fixed catalog
 
 ## 4. Output model and validation
 

@@ -45,7 +45,7 @@ The loader MUST reject an entry that is missing a required field or has a wrong 
 - **THEN** loading fails with an error that names the duplicated id
 
 ### Requirement: Keyword search over programs
-The catalog search SHALL accept a text query and optional filters (specialty, visa type) and return only programs that match at least one query term, ranked from best to worst match. It MUST NOT return a program whose match score is zero.
+The catalog search SHALL accept a text query and optional filters (specialty, visa type) and return only programs that match at least one query term, ranked from best to worst match. It MUST NOT return a program that shares no word with the query.
 
 #### Scenario: Matching program is returned
 - **WHEN** the query is "heart failure" and one program's research areas mention heart failure
