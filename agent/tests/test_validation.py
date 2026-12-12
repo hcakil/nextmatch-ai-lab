@@ -10,7 +10,7 @@ from agent.models import (
     RecommendationResult,
 )
 from agent.validation import validate_answer
-from tests.test_catalog import make_program, make_publication
+from tests.helpers import make_program, make_publication
 
 
 @pytest.fixture
