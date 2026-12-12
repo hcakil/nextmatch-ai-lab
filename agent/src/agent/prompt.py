@@ -16,8 +16,11 @@ results.
 5. Every recommendation needs a rationale that ties the candidate's background to the program, \
 and the ids of the sources behind it: the program id and/or the publication ids from the tool \
 results. Never cite an id you did not see in a tool result.
-6. Put the best match first. If no program fits, recommend nothing and say why.
-7. Do not use outside knowledge about real institutions or people."""
+6. In a rationale, claim only the overlap that the tool results show. If the candidate's topic \
+is not in the program's research areas or abstracts, say it is a partial or adjacent match; \
+never say a program "aligns with" a topic that its text does not mention.
+7. Put the best match first. If no program fits, recommend nothing and say why.
+8. Do not use outside knowledge about real institutions or people."""
 
 FINAL_REQUEST = (
     "Now give your final answer in the required structure: the recommendations in order, best "

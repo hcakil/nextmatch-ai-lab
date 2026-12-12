@@ -59,13 +59,15 @@ Tool calls:
 - get_program_publications({"program_id": "PRG-001"})
 ```
 
+For `cand-005.json` (internal medicine, needs an O-1 visa that no program accepts) it returns an empty list and explains that the best research match only accepts J-1 and H-1B.
+
 For `cand-003.json` (dermatology, which the catalog has no program for) the agent returns an empty list with the reason "No residency programs in the Dermatology specialty were found in the catalog", after several searches.
 
 ## Known limits
 
-- **Keyword search only.** Word forms match ("monitor" and "monitoring", "program" and "programs") through a small suffix-stripping step. Synonyms do not: "cardiac" does not find a program that only says "heart". Forms the rules do not cover ("randomize" and "randomized") stay different. The prompt asks the model to try several wordings; that helps but is not guaranteed.
+- **Keyword search only.** Word forms match ("monitor" and "monitoring", "program" and "programs") through a small suffix-stripping step. Synonyms do not: "cardiac" does not find a program that only says "heart". Forms the rules do not cover ("randomize" and "randomized") stay different. The prompt asks the model to try several wordings and an empty search tells the model to try synonyms or a broader query; that helps but is not guaranteed. On `cand-004.json` (cardiac rehabilitation and arrhythmia, where the catalog says "heart failure") the model searched "cardiac" and "cardiology", got nothing, and fell back to a broad search by specialty and visa; it never tried "heart". That works with 16 programs; it would not with a large catalog.
 - **The model may skip a tool.** Validation checks that recommended programs and sources exist in the catalog, but it cannot tell whether the model searched first or answered from its own knowledge. The tool trace in the result shows what was called. In three live runs it always searched first.
-- **Rationale text is not claim-checked.** A rationale can cite a real source id and still say something the source does not support. Only ids are validated.
+- **Rationale text is not claim-checked.** A rationale can cite a real source id and still say something the source does not support. Only ids are validated. Seen live: for `cand-004.json` the first version said the program "directly aligns" with arrhythmia research, which the program's text never mentions. A prompt rule (claim only the overlap the tool results show; call the rest partial or adjacent) removed that wording in three of three runs, but wording is not verified by code; the eval harness needs a claim-level check.
 - **Wandering on a no-match.** For a specialty with no program the model ran eleven searches, some of them unrelated ("medicina", "Surgery"), before giving up. The answer was right; the cost is higher than needed.
 - **Synthetic data only.** A small fictional catalog (16 programs, 22 publications), so results show how the agent behaves, not how good real recommendations would be.
 - **Not scored yet.** The eval harness in `evals/` does not read this output yet; scoring it is the next change.

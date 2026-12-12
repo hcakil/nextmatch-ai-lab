@@ -7,7 +7,10 @@ from agent.models import Program, Publication
 def format_programs(programs: list[Program]) -> str:
     """Render search results as text that carries the program ids, so the model can cite them."""
     if not programs:
-        return "No matching programs found."
+        return (
+            "No matching programs found. The search matches words, not meaning: try other "
+            "wordings or synonyms, or a broader query such as the specialty name."
+        )
     blocks = []
     for program in programs:
         visas = ", ".join(program.visa_types) if program.visa_types else "none"

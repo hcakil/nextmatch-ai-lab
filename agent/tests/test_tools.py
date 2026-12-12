@@ -55,7 +55,13 @@ def test_search_text_carries_program_id_and_fields(tools):
 
 def test_search_with_no_match_says_so(tools):
     text = tools["search_programs"].invoke({"query": "banana"})
-    assert text == "No matching programs found."
+    assert text.startswith("No matching programs found.")
+
+
+def test_empty_search_tells_the_model_how_to_continue(tools):
+    text = tools["search_programs"].invoke({"query": "banana"})
+    assert "synonyms" in text
+    assert "broader query" in text
 
 
 def test_search_shows_no_visa_programs_explicitly(tools):
