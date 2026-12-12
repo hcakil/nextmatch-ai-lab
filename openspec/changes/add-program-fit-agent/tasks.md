@@ -21,9 +21,9 @@
 
 ## 4. Output model and validation
 
-- [ ] 4.1 Write the candidate input model (required and optional fields) and the recommendation result model (program id, rank, rationale, source ids, empty-list reason, tool trace)
-- [ ] 4.2 Implement the validation step: unknown program, visa mismatch, source not linked to the program, rank rebuild
-- [ ] 4.3 Tests for each rejection case and for a fully valid result, with no model involved
+- [x] 4.1 Write the candidate input model (required and optional fields) and the recommendation result model (program id, rank, rationale, source ids, empty-list reason, tool trace)
+- [x] 4.2 Implement the validation step: unknown program, visa mismatch, source not linked to the program, rank rebuild
+- [x] 4.3 Tests for each rejection case and for a fully valid result, with no model involved
 
 ## 5. Agent graph
 
