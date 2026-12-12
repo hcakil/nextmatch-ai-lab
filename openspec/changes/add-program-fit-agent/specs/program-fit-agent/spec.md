@@ -1,0 +1,66 @@
+## Purpose
+
+Defines the Program Fit Agent: what candidate input it accepts and the structured, source-cited ranked list of programs it returns, so that each recommendation can be checked by another program, such as the eval harness.
+
+## ADDED Requirements
+
+### Requirement: Candidate input
+The agent SHALL accept a synthetic candidate profile with a target specialty, a research summary, and a visa need, and MAY accept optional preferences (for example a state). Missing required fields MUST be rejected before any model call.
+
+#### Scenario: Valid profile
+- **WHEN** a profile with specialty, research summary, and visa need is given
+- **THEN** the agent starts and returns a recommendation result
+
+#### Scenario: Missing specialty
+- **WHEN** a profile has no target specialty
+- **THEN** the agent fails with an error that names the field `target_specialty` and makes no model call
+
+### Requirement: Structured ranked output
+The agent SHALL return a result that is a ranked list of recommendations. Each recommendation MUST contain a program id, a rank, a rationale, and a non-empty list of source ids. Ranks MUST start at 1 and have no gaps or duplicates.
+
+#### Scenario: Valid result
+- **WHEN** the agent finishes
+- **THEN** the result validates against the output structure and every recommendation has a program id, a rank, a rationale, and at least one source id
+
+#### Scenario: Malformed model output
+- **WHEN** the model's final answer does not fit the output structure
+- **THEN** the agent fails with an error that says the output was invalid, and does not return a partial result as if it were valid
+
+### Requirement: Recommendations come from the catalog
+Every recommended program id MUST exist in the catalog, and every source id MUST be the id of a catalog program or of a publication linked to the recommended program.
+
+#### Scenario: Unknown program recommended
+- **WHEN** the model returns a program id that is not in the catalog
+- **THEN** the agent rejects that recommendation, and the result does not contain it
+
+#### Scenario: Source not linked to the program
+- **WHEN** a recommendation cites a publication id linked to a different program
+- **THEN** that source id is reported as invalid and the recommendation is not returned as valid
+
+### Requirement: Visa need is respected
+The agent MUST NOT recommend a program whose accepted visa types do not include the candidate's visa need, when the candidate has one.
+
+#### Scenario: Visa mismatch
+- **WHEN** the candidate needs `J-1` and a program does not accept `J-1`
+- **THEN** that program is not in the result
+
+### Requirement: Tool use is visible
+The agent SHALL expose which tools it called, with their arguments, for each run, so that a reader can see what the recommendation was based on.
+
+#### Scenario: Run trace
+- **WHEN** a run finishes
+- **THEN** the result includes the ordered list of tool calls, each with the tool name and its arguments
+
+### Requirement: No match is an honest answer
+When no program in the catalog fits the candidate, the agent SHALL return an empty ranked list and a reason, and MUST NOT invent a program.
+
+#### Scenario: Specialty not in the catalog
+- **WHEN** the candidate's specialty has no program in the catalog
+- **THEN** the result has an empty list of recommendations and a reason that says no program matched
+
+### Requirement: Runs on synthetic data and a secret-free repository
+The agent SHALL read only the synthetic catalog and publications, and its model credentials MUST come from the environment, never from a file in the repository.
+
+#### Scenario: Missing credentials
+- **WHEN** the model API key is not set in the environment
+- **THEN** the agent stops with a clear error before any request, and no key value is printed
