@@ -9,8 +9,28 @@ class UnknownProgramError(KeyError):
     """Raised when a program id is not in the catalog."""
 
 
+def _stem(word: str) -> str:
+    """Strip a common English ending so that word forms match ("monitoring" -> "monitor").
+
+    Deliberately small: no dictionary and no synonyms. The same rule is applied to
+    the query and to the program text, so the stems only need to be consistent,
+    not real words. An "ing" or "ed" ending is only stripped when at least four
+    letters remain, so "caring" does not become "car". Known limit: forms the
+    rules do not cover ("randomize" and "randomized") stay different.
+    """
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 6 and word.endswith("ing"):
+        return word[:-3]
+    if len(word) > 5 and word.endswith("ed"):
+        return word[:-2]
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def _tokens(text: str) -> list[str]:
-    return re.findall(r"\w+", text.lower())
+    return [_stem(word) for word in re.findall(r"\w+", text.lower())]
 
 
 class Catalog:

@@ -17,7 +17,7 @@
 - [x] 3.2 Tests: matching program ranked first, no match returns empty, visa filter, specialty filter, query with only unknown words
 - [x] 3.3 Implement publication lookup by program id, with an explicit error for an unknown id, and its tests
 - [x] 3.4 Wrap both as tools that return text containing the ids; test the returned text with a fixed catalog
-- [ ] 3.5 Match word forms in the keyword search with a small suffix-stripping step (for example "monitor" and "monitoring", "program" and "programs"), without a new dependency; add tests for matching forms and for words that must not be merged. Synonyms ("cardiac" and "heart") stay out of scope.
+- [x] 3.5 Match word forms in the keyword search with a small suffix-stripping step (for example "monitor" and "monitoring", "program" and "programs"), without a new dependency; add tests for matching forms and for words that must not be merged. Synonyms ("cardiac" and "heart") stay out of scope.
 
 ## 4. Output model and validation
 

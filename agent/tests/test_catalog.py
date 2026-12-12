@@ -1,6 +1,6 @@
 import pytest
 
-from agent.catalog import Catalog, UnknownProgramError
+from agent.catalog import Catalog, UnknownProgramError, _stem
 from agent.models import Program, Publication
 
 
@@ -113,3 +113,37 @@ def test_word_found_in_half_of_the_programs_still_matches():
     ]
     catalog = Catalog(programs, [])
     assert ids(catalog.search("stroke")) == ["PRG-A"]
+
+
+@pytest.mark.parametrize(
+    "query, text",
+    [
+        ("monitor", "remote monitoring"),
+        ("monitoring", "remote monitor"),
+        ("program", "school health programs"),
+        ("outcome", "surgical outcomes"),
+        ("study", "ongoing studies"),
+        ("screen", "screening and prevention"),
+    ],
+)
+def test_word_forms_match(query, text):
+    catalog = Catalog([make_program("PRG-A", "Internal Medicine", text)], [])
+    assert ids(catalog.search(query)) == ["PRG-A"]
+
+
+@pytest.mark.parametrize(
+    "query, text",
+    [
+        ("stres", "stress and burnout"),  # "ss" endings are not treated as plurals
+        ("hear", "heart failure"),  # a shorter word is not a form of a longer one
+        ("cardiac", "heart failure"),  # synonyms are out of scope
+        ("car", "caring for patients"),  # an ending is only stripped if 4+ letters remain
+    ],
+)
+def test_words_that_must_not_match(query, text):
+    catalog = Catalog([make_program("PRG-A", "Internal Medicine", text)], [])
+    assert catalog.search(query) == []
+
+
+def test_short_words_are_left_alone():
+    assert [_stem(w) for w in ["gas", "is", "us", "bus", "sing"]] == ["gas", "is", "us", "bus", "sing"]
