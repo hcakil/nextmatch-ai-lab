@@ -1,4 +1,4 @@
-name: evals
+name: ci
 
 on:
   push:
@@ -34,3 +34,22 @@ jobs:
           name: eval-results
           path: evals/results.json
           if-no-files-found: ignore
+
+  # The agent tests use a scripted model: no API key, no network, no cost.
+  # A live Gemini run is manual (`python -m agent`) and never part of CI.
+  agent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
