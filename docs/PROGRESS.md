@@ -83,3 +83,16 @@ After every session: date · what was done · where we got stuck · next step.
 - DuckDuckGo search needs no key but failed once with a DNS error (network, not code) and worked on the next run; fine for learning, not for production.
 - Not done on purpose: optional exercises (news tool, conversation starters); Unit 4 (final challenge, benchmark >= 30% for the completion certificate) stays in Week 6.
 - Next: `/opsx:propose add-program-fit-agent` (spec first), then the `agent/` skeleton.
+
+## 2026-12-12 (session 2): Program Fit Agent v1 (`add-program-fit-agent`)
+- Spec proposed, approved and implemented in one day: `agent/` (own uv project), 16 fictional programs and 22 fictional papers in `data/synthetic/`, three candidate files in `data/synthetic/candidates/`. 71 tests, none calls a model (a scripted fake model stands in).
+- Working mode changed in `CLAUDE.md`: Claude writes the code in small steps and Hazim reviews.
+- Design choices that matter later: the rules (program exists, visa fits, sources belong to the program, no duplicate) are enforced in code after the model answers, not by the prompt; the final answer is a pydantic structure with program id, rationale and source ids, so the eval harness can score it without parsing prose; ranks are assigned by code from the model's order.
+- Found while building: BM25 gives a word found in exactly half of the documents a weight of zero, so "match" is decided by word overlap and BM25 only orders the matches; the course's zero-score problem is closed by the same rule. Added a small suffix-stripping step so "monitor" matches "monitoring" (a first version turned "caring" into "car"; fixed by keeping at least four letters). Synonyms ("cardiac" and "heart") are deliberately not matched.
+- Live runs (Gemini 2.5 Flash, 3 candidates, 2026-12-12), input for the scoring change:
+  - `cand-001` (internal medicine, J-1): PRG-001, sources PRG-001, SYN-1001, SYN-1002; 2 tool calls (search with specialty and visa filters, then publications).
+  - `cand-002` (pediatrics, H-1B): PRG-005 (the only pediatrics program that accepts H-1B), source SYN-1007; 2 tool calls.
+  - `cand-003` (dermatology, no program in the catalog): empty list with a reason; 11 searches, several unrelated ("medicina", "Surgery").
+  - Searched first in all three runs (no skipped search, unlike the Unit 3 web-search case). Nothing rejected by validation. No unsupported claim noticed when reading the three rationales, but this was a read, not a claim-level check, and three runs say little.
+- Not done on purpose: scoring the agent with the harness and CI (next change, Week 4), CV tool, embeddings, memory, MCP.
+- Next: commit and push; decide what the harness change needs from the result shape (for example a record format for candidate plus expected programs); then archive `add-program-fit-agent`.

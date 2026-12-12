@@ -34,7 +34,7 @@
 
 ## 6. Run and document
 
-- [ ] 6.1 Add a command-line entry point (`python -m agent`) that reads a synthetic candidate JSON file and prints the result; run it once live on a few synthetic candidates (manual, needs the key)
-- [ ] 6.2 Add two or three synthetic candidate files under `data/synthetic/` (including one with a specialty that has no program)
-- [ ] 6.3 Fill in `agent/README.md`: what it does, how to run, the output shape, known limits (model may skip search, rationale text is not claim-checked, keyword search only)
-- [ ] 6.4 Record the live-run observations (tool use, any skipped search, any ungrounded content) in `docs/PROGRESS.md` as input for the scoring change
+- [x] 6.1 Add a command-line entry point (`python -m agent`) that reads a synthetic candidate JSON file and prints the result; run it once live on a few synthetic candidates (manual, needs the key)
+- [x] 6.2 Add two or three synthetic candidate files under `data/synthetic/` (including one with a specialty that has no program)
+- [x] 6.3 Fill in `agent/README.md`: what it does, how to run, the output shape, known limits (model may skip search, rationale text is not claim-checked, keyword search only)
+- [x] 6.4 Record the live-run observations (tool use, any skipped search, any ungrounded content) in `docs/PROGRESS.md` as input for the scoring change
