@@ -55,6 +55,14 @@ The catalog search SHALL accept a text query and optional filters (specialty, vi
 - **WHEN** the query terms appear in no program
 - **THEN** the result is empty, not a list of unrelated programs
 
+#### Scenario: Word forms match
+- **WHEN** the query is "monitor" and a program's research areas mention "monitoring"
+- **THEN** that program is in the result
+
+#### Scenario: Synonyms are not matched
+- **WHEN** the query is "cardiac" and no program's text contains a form of that word
+- **THEN** the result is empty, even if a program mentions "heart"
+
 #### Scenario: Visa filter
 - **WHEN** a visa type filter is given
 - **THEN** every returned program lists that visa type among its accepted visa types
