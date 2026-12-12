@@ -1,15 +1,15 @@
 ## 1. Project setup
 
-- [ ] 1.1 Create `agent/` as its own uv project (package, test folder, `pyproject.toml`); confirm `pytest` runs from `agent/`. Dependencies are added only after approval.
-- [ ] 1.2 Add `agent/.env.example` (model name and key placeholders, no values) and a short `agent/README.md` stub (what it is, how to run, known limits to fill in later)
+- [x] 1.1 Create `agent/` as its own uv project (package, test folder, `pyproject.toml`); confirm `pytest` runs from `agent/`. Dependencies are added only after approval.
+- [x] 1.2 Add `agent/.env.example` (model name and key placeholders, no values) and a short `agent/README.md` stub (what it is, how to run, known limits to fill in later)
 
 ## 2. Catalog data and loader
 
-- [ ] 2.1 Write the pydantic models for program and publication (fields as in the `program-catalog` spec)
-- [ ] 2.2 Write the JSONL loaders with file, line and field errors, duplicate-id detection, and the check that every publication's `program_id` exists
-- [ ] 2.3 Tests: valid entry, missing field, wrong type, duplicate id, publication with unknown program id
-- [ ] 2.4 Write the synthetic catalog (about 15 to 20 fictional programs, several specialties, visa combinations and tiers, one specialty with no program) and its fictional publications; confirm both files load
-- [ ] 2.5 Check that the synthetic files contain no real institutions, people, publications or emails (read them once, record the check in the PR or commit message)
+- [x] 2.1 Write the pydantic models for program and publication (fields as in the `program-catalog` spec)
+- [x] 2.2 Write the JSONL loaders with file, line and field errors, duplicate-id detection, and the check that every publication's `program_id` exists
+- [x] 2.3 Tests: valid entry, missing field, wrong type, duplicate id, publication with unknown program id
+- [x] 2.4 Write the synthetic catalog (about 15 to 20 fictional programs, several specialties, visa combinations and tiers, one specialty with no program) and its fictional publications; confirm both files load
+- [x] 2.5 Check that the synthetic files contain no real institutions, people, publications or emails (read them once, record the check in the PR or commit message)
 
 ## 3. Search tools
 
