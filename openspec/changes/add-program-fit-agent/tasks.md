@@ -27,10 +27,10 @@
 
 ## 5. Agent graph
 
-- [ ] 5.1 Build the LangGraph loop (assistant node, tool node, `tools_condition`) with the model passed in as a parameter; read the key and model name from the environment and stop with a clear error if the key is missing
-- [ ] 5.2 Write the system prompt (search first, cite ids only, honour the visa need, say so when nothing matches)
-- [ ] 5.3 Produce the final answer through structured output, run the validation step, and attach the tool trace from the message history
-- [ ] 5.4 Tests with a scripted fake model: tool calls are traced, an invalid final answer is rejected, an unknown program is dropped, a no-match specialty gives an empty list with a reason
+- [x] 5.1 Build the LangGraph loop (assistant node, tool node, `tools_condition`) with the model passed in as a parameter; read the key and model name from the environment and stop with a clear error if the key is missing
+- [x] 5.2 Write the system prompt (search first, cite ids only, honour the visa need, say so when nothing matches)
+- [x] 5.3 Produce the final answer through structured output, run the validation step, and attach the tool trace from the message history
+- [x] 5.4 Tests with a scripted fake model: tool calls are traced, an invalid final answer is rejected, an unknown program is dropped, a no-match specialty gives an empty list with a reason
 
 ## 6. Run and document
 
