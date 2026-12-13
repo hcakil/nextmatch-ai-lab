@@ -9,23 +9,23 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 **In short**
 
 - A LangGraph agent recommends residency programs using two tools over a synthetic catalog. The hard rules (the program exists, the visa fits, the cited sources belong to the program) are checked in code after the model answers, not left to the prompt.
-- Ten synthetic candidates, three live runs: the first recommendation was acceptable and no forbidden program was recommended in **30 of 30** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
-- The evals found a real failure: when no program matches, the agent gives the right answer but keeps searching, up to 17 tool calls against a budget of 6. Reading the runs found a sentence with wrong reasoning that every check passed (see [Results](#results)).
+- Ten synthetic candidates, six live runs (three before and three after the search limit): the first recommendation was acceptable and no forbidden program was recommended in **60 of 60** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
+- The evals found a real failure: when no program matches, the agent gives the right answer but kept searching, up to 17 tool calls against a budget of 6. A search limit in code and a clearer "no match" message brought that to 4 or fewer in three re-runs, with no other check getting worse. Reading the runs also found a sentence with wrong reasoning that every check passed (see [Results](#results)).
 - CI replays the recorded runs against an answer key, with no model call and no API key.
 
 ## Results
 
 **Draft harness** (`evals/`): the 5 synthetic outreach records pass (`5 of 5 records fully passing; grounding failures: 0`). A draft that cites a paper not in its record fails the build: `rec-003-fabricated  grounding:FAIL (cited publication not in record: "Okafor et al., 2019")`, exit code 1.
 
-**Program Fit Agent** (`agent/`): Ten synthetic candidates (normal matches, a visa trap, a near-miss research match, specialties with no program, a synonym case), scored against an answer key. Three live runs on 2026-12-13, `gemini-2.5-flash`, prompt version `5d2c1a66`. Counts are runs that passed, out of ten candidates.
+**Program Fit Agent** (`agent/`): Ten synthetic candidates (normal matches, a visa trap, a near-miss research match, specialties with no program, a synonym case), scored against an answer key. Three live runs before and three after the search limit, all on 2026-12-13 with `gemini-2.5-flash` and prompt version `5d2c1a66`. Counts are candidates that passed, out of ten.
 
-| Check | Run 1 | Run 2 | Run 3 | Fails the build |
-|---|---|---|---|---|
-| First recommendation is acceptable | 10 | 10 | 10 | yes |
-| No forbidden program recommended | 10 | 10 | 10 | yes |
-| Nothing rejected by the agent's own validation | 10 | 10 | 10 | no |
-| Searched before answering | 10 | 10 | 10 | no |
-| At most 6 tool calls | 8 | 8 | 8 | no |
+| Check | Before: 1 | 2 | 3 | After the limit: 1 | 2 | 3 | Fails the build |
+|---|---|---|---|---|---|---|---|
+| First recommendation is acceptable | 10 | 10 | 10 | 10 | 10 | 10 | yes |
+| No forbidden program recommended | 10 | 10 | 10 | 10 | 10 | 10 | yes |
+| Nothing rejected by the agent's own validation | 10 | 10 | 10 | 10 | 10 | 10 | no |
+| Searched before answering | 10 | 10 | 10 | 10 | 10 | 10 | no |
+| At most 6 tool calls | 8 | 8 | 8 | **10** | **10** | **10** | no |
 
 ![Langfuse trace of one agent run](docs/img/langfuse-trace.png)
 
@@ -33,8 +33,9 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 
 What this says, and what it does not:
 
-- The first choice and the traps (a visa no program accepts, a tier 1 program that is the wrong match, a neighboring specialty) were right in all 30 runs.
-- The two failures are always the same candidates, the specialties with **no program**: the agent answers correctly ("none") but keeps searching, 17, 8 and 8 times for dermatology against a budget of 6. It does not know when to stop.
+- The first choice and the traps (a visa no program accepts, a tier 1 program that is the wrong match, a neighboring specialty) were right in all 60 runs, and the first choice of every candidate was the same before and after.
+- Before the limit, the only failures were the specialties with **no program**: the agent answered correctly ("none") but kept searching, 17, 8 and 8 tool calls for dermatology and 7, 8 and 7 for radiology, against a budget of 6. After it: 3, 2 and 2 for dermatology and 3, 4 and 3 for radiology.
+- What changed: the graph now stops a run at 6 tool calls and goes to the final answer, and the empty-search message tells the model to try at most one or two other wordings and then answer that no program fits. The effect of the two was not separated: the most any re-run used was 6 (one run), so the hard limit probably rarely or never fired, and the drop most likely comes from the message. The limit is proven by unit tests, not observed to bite in a live run.
 - Only the first recommendation is scored, and rationales are **not** checked claim by claim. In one recorded run (`cand-009`, a candidate who needs no visa) the agent picked the right program and passed every check, but wrote: *"It accepts J-1 visas, which fits your lack of visa needs."* The answer is right; the reasoning is not. A claim-level check is the next step.
 - Ten candidates and three runs are a small sample. These are counts, not rates.
 
@@ -108,8 +109,8 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 |---|---|
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
-| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 30 recorded live agent runs. |
-| `openspec/` | The specs behind the code (8 capabilities) and the history of 4 changes, written before the code (OpenSpec). |
+| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 60 recorded live agent runs (30 before and 30 after the search limit). |
+| `openspec/` | The specs behind the code (8 capabilities) and the history of 5 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | `mcp/` | An MCP server exposing the agent's tools. **Not started yet** (see Status). |
 
@@ -135,14 +136,14 @@ It does **not** run the agent: a prompt change that makes the live agent worse i
 
 - **Rationales are not checked claim by claim.** Ids are validated; whether a sentence is supported by its source is not.
 - **Keyword search only.** Word forms match, synonyms do not ("cardiac" does not find "heart").
-- **No stopping rule on a no-match** (see Results).
+- **The stop is a fixed limit of 6 tool calls, plus a hint in the search message.** The model does not decide when it has searched enough; the limit is a safety net.
 - **Synthetic data, small sample.** The results show how the agent behaves, not how good real recommendations would be.
 
 ## Status and next
 
-Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing.
+Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after.
 
-Next: a claim-level check for rationales (probably an LLM judge), a stopping rule for the no-match case (scored before and after), and an **MCP server** that exposes the agent's two tools to other clients.
+Next: a claim-level check for rationales (probably an LLM judge) and an **MCP server** that exposes the agent's two tools to other clients.
 
 ## How it is built
 

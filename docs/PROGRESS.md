@@ -140,3 +140,23 @@ After every session: date · what was done · where we got stuck · next step.
 - Cost and latency in the README come from one traced run (`cand-003`: about 3.6 s, 6k tokens, about $0.002); saved runs do not record them yet.
 - Commit messages: the co-author trailer that Claude Code adds by default was removed from the whole history; new commits are made without it.
 - Next: push, make the repository public, then the stopping rule for the no-match case (scored before and after) and a non-LLM baseline scored by the same harness.
+
+## 2026-12-13 (session 5): Microsoft concept lessons closed
+- The repository is public. Lessons read from the local, git-ignored copy of Microsoft AI Agents for Beginners: 10 (observability and evaluation), 11 (agentic protocols), 12 (context engineering), 13 (agent memory), 18 (cryptographic receipts). Lessons 7, 8 and 9 were skimmed again as a refresher; lesson 3 was not reread. The notebooks were not opened (they need Microsoft Agent Framework, Azure or Mem0).
+- What maps to this project:
+  - Lesson 10 matches what is already built: traces and spans in Langfuse, offline evaluation with an answer key in CI. Missing here: retries and provider fallback, user feedback, online evaluation, cost per saved run. Its "agent running into continuous loops: set clear termination conditions" row is the no-match wandering.
+  - Lesson 12: each search result is added to the context, and the input tokens of the traced dermatology run grew from 521 to 1300. The link to the wandering is a hypothesis (the lesson describes context distraction; the 1300 jump was not checked against the long search result).
+  - Lesson 9: corrective RAG (judge the retrieved result, search again) describes the retry loop; what is missing is the rule that says when to stop.
+- Not relevant here: lesson 13 (the agent has no sessions, so no long-term memory), lesson 8 (one agent with one instruction set and two tools is the "single agent is enough" case), lesson 18 (it is about signed audit trails, not about prompt injection or tool permissions; it does not cover the security of an MCP server).
+- Correction: an earlier plan note described lesson 18 as general agent security. It is not.
+- Next: the stopping rule for the no-match case, scored before and after against the same answer key; then the claim-level check; then the MCP server.
+
+## 2026-12-13 (session 6): search limit for the no-match case (`add-search-limit`)
+- Spec first: `add-search-limit` (proposal with non-goals, one delta requirement "Bounded tool use", design, tasks); archived at the end, main spec `program-fit-agent` now has 10 requirements.
+- Changes in `agent/`: the graph counts executed tool calls and stops a run at 6 (`MAX_TOOL_CALLS`); a request that would go past the limit is dropped (so it is neither run nor in the trace) and the run goes to the final answer with a note. The empty-search message now says to try at most one or two other wordings and then answer that no program fits. The system prompt was not changed. 5 new graph tests and one rewritten tool test; agent total 101 tests. Disabling the limit check made 4 of the new tests fail, so they do measure it.
+- Measured on the same ten candidates, model and prompt, three live runs (`data/synthetic/agent_runs/limit-1`, `limit-2`, `limit-3`): `tool_budget` 8 of 10 became 10 of 10 in all three runs, the other four checks stayed 10 of 10, the first choice of every candidate was unchanged. Dermatology 17, 8, 8 tool calls became 3, 2, 2; radiology 7, 8, 7 became 3, 4, 3. Gemini accepted the extra note message before the final request.
+- Not known: which of the two changes did the work. The most any new run used was 6 (one run), and a dropped request is not saved, so it is not known whether the limit ever fired live; the drop most likely comes from the message. The limit is shown only by unit tests.
+- Known: the saved `prompt_version` is the same for the old and the new runs (it hashes the prompt and the tool descriptions, not the graph or the text a tool returns); the run folder name tells them apart. Candidates that really need more than 6 calls would be cut off.
+- READMEs (root and `agent/`) updated with the before and after table. CI still replays `baseline` only.
+- Next: claim-level check of rationales (probably an LLM judge; the `cand-009` sentence "accepts J-1 visas, which fits your lack of visa needs" is the first example); then the MCP server in `mcp/`.
+
