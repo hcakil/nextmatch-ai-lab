@@ -6,7 +6,7 @@ import pytest
 from agent import cli, prompt
 from agent.catalog import Catalog
 from agent.loader import load_programs, load_publications
-from agent.saving import model_name, prompt_version
+from agent.saving import CODE_MODULES, CodeVersionError, code_version, model_name, prompt_version
 from tests.test_cli import candidate_file, data_dir, scripted_model  # noqa: F401  (fixtures)
 
 
@@ -42,6 +42,8 @@ def test_the_saved_file_has_candidate_model_prompt_version_and_the_full_result(
     assert saved["candidate_id"] == "cand"
     assert saved["model"] == "ScriptedChatModel"  # the fake has no model name: its class name is used
     assert re.fullmatch(r"[0-9a-f]{8}", saved["prompt_version"])
+    assert re.fullmatch(r"[0-9a-f]{8}", saved["code_version"])
+    assert saved["code_version"] == code_version()
     first = saved["result"]["recommendations"][0]
     assert (first["program_id"], first["rank"], first["source_ids"]) == ("PRG-A", 1, ["PRG-A", "SYN-1"])
     assert saved["result"]["tool_calls"][0] == {"name": "search_programs", "args": {"query": "heart failure"}}
@@ -105,3 +107,55 @@ def test_the_model_name_comes_from_the_model_when_it_has_one():
         model = "gemini-2.5-flash"
 
     assert model_name(Named()) == "gemini-2.5-flash"
+
+
+@pytest.fixture
+def module(tmp_path):
+    path = tmp_path / "module.py"
+    path.write_text("def run(x):\n    # a comment\n    return x + 1\n", encoding="utf-8")
+    return path
+
+
+def test_the_code_version_covers_the_modules_that_shape_a_run():
+    from agent import saving
+
+    folder = saving.Path(saving.__file__).parent
+    assert all((folder / name).is_file() for name in CODE_MODULES)
+
+
+def test_the_code_version_is_stable_for_the_same_code(module):
+    assert code_version([module]) == code_version([module])
+    assert code_version() == code_version()
+
+
+def test_editing_the_code_changes_the_code_version(module):
+    before = code_version([module])
+    module.write_text("def run(x):\n    # a comment\n    return x + 2\n", encoding="utf-8")
+    assert code_version([module]) != before
+
+
+def test_editing_only_comments_and_whitespace_does_not_change_the_code_version(module):
+    before = code_version([module])
+    module.write_text(
+        "def run( x ):\n\n\n    # a different comment, and more of it\n    return x+1\n",
+        encoding="utf-8",
+    )
+    assert code_version([module]) == before
+
+
+def test_the_code_version_changes_when_the_prompt_version_does_not(catalog, module):
+    before_prompt, before_code = prompt_version(catalog), code_version([module])
+    module.write_text("def run(x):\n    return x * 3\n", encoding="utf-8")
+    assert prompt_version(catalog) == before_prompt
+    assert code_version([module]) != before_code
+
+
+def test_a_module_that_cannot_be_parsed_fails_with_a_clear_error(module):
+    module.write_text("def broken(:\n", encoding="utf-8")
+    with pytest.raises(CodeVersionError, match="module.py"):
+        code_version([module])
+
+
+def test_a_missing_module_fails_with_a_clear_error(tmp_path):
+    with pytest.raises(CodeVersionError, match="missing.py"):
+        code_version([tmp_path / "missing.py"])
