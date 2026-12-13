@@ -14,3 +14,8 @@ learning/microsoft-ai-agents-for-beginners/
 # Personal planning notes and a course certificate image: local only
 docs/00-PLAN.md
 learning/hf-agents-course/unit1-certificate.webp
+
+# Course exercises kept local only (the repository keeps learning/hf-agents-course/langgraph-email)
+learning/python-basics/
+learning/hf-agents-course/first-agent/
+learning/hf-agents-course/unit3-gala/
