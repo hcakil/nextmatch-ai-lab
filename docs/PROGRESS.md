@@ -14,7 +14,7 @@ After every session: date · what was done · where we got stuck · next step.
 - Next step: `git init` + first commit; then the OpenSpec spec for `evals/` and 5 synthetic example records (Week 1 Sunday task, brought forward).
 
 ## 2026-12-03
-- Unit 1 certificate saved: `learning/hf-agents-course/unit1-certificate.webp` (Fundamentals of Agents, dated 2026-11-27). The name field reads only "P" — fix the display name in the HF profile if the certificate is going to be shown publicly.
+- Unit 1 certificate saved: `learning/hf-agents-course/unit1-certificate.webp` (Fundamentals of Agents, dated 2026-11-27).
 - `learning/python-basics/`: FastAPI service (`/health`, `/echo` with pydantic models, empty message -> 422), 3 pytest tests passing, `async_demo.py` (sequential 3.0s vs `asyncio.gather` 1.0s).
 - Unit 1 notes stay on paper (not in repo).
 - Still open for Week 1: Python tutorial reading (dataclass, typing), OpenSpec spec for `evals/` + 5 synthetic records, Week 2 file.
@@ -44,9 +44,9 @@ After every session: date · what was done · where we got stuck · next step.
 - Harness README written (`evals/README.md`) and GitHub Actions workflow added (`.github/workflows/ci.yml`: `uv sync --locked`, pytest, harness on the synthetic dataset, results uploaded as an artifact). The workflow has not run yet: nothing is pushed to GitHub. All `add-eval-harness` tasks are done; remaining: archive the change.
 - Decision: free-form citation forms such as "your 2022 trial with ..." stay unsupported in v1 (documented known limit, pinned by a test); a partial year-match check or an LLM judge can be a later change.
 - `add-eval-harness` archived as `2026-12-11-add-eval-harness`; the three specs now live in `openspec/specs/` (`eval-records`, `eval-checks`, `eval-runner`).
-- Next: first GitHub push after a privacy check (`docs/00-PLAN.md` has personal job-search details), then HF Unit 2-3 (Hazim), then the `agent/` spec.
+- Next: first GitHub push after a privacy check (private planning notes are kept out of the repo), then HF Unit 2-3 (Hazim), then the `agent/` spec.
 - First push: private GitHub repo `hcakil/nextmatch-ai-lab` (branch renamed `master` -> `main`). Privacy scan before the push: no keys, no real emails, no `.env` tracked, commit author is the GitHub noreply address. First CI run succeeded (uv sync, pytest, harness on the synthetic dataset, artifact upload), so the pinned action versions work.
-- Before making the repo public: decide what to do with `docs/00-PLAN.md` (personal job-search details) and `learning/` (course exercises, certificate image showing only "P" as the name).
+- Before making the repo public: decide what to do with the private planning notes and `learning/` (course exercises, certificate image showing only "P" as the name).
 
 ## 2026-12-11 (session 2)
 - HF Agents Course Unit 2.3, first LangGraph example: `learning/hf-agents-course/langgraph-email/email_workflow.py` (Alfred's email workflow, Steps 1-5), ported from OpenAI to Gemini (`langchain-google-genai`, `response.text` instead of `response.content`).
@@ -72,7 +72,7 @@ After every session: date · what was done · where we got stuck · next step.
 - `langchain-community` prints a deprecation warning (being sunset); fine for the course, prefer a standalone BM25 or embeddings for the agent.
 - `learning/hf-agents-course/unit3-gala/app.py` written (LangGraph + Gemini + `guest_info_tool`) but NOT run yet.
 - Dependencies added to `learning/pyproject.toml`: `datasets`, `langchain-community`, `rank-bm25` (`ddgs` was already there).
-- Where we stopped: Hazim was tired. Still open in Unit 3: run `app.py`, then `tools.py` (web search with DuckDuckGo, dummy weather, Hub stats) and add all tools to the agent. Optional exercise: conversation starters for guests (suggested: system prompt, not the tool).
+- Session ended. Still open in Unit 3: run `app.py`, then `tools.py` (web search with DuckDuckGo, dummy weather, Hub stats) and add all tools to the agent. Optional exercise: conversation starters for guests (suggested: system prompt, not the tool).
 - Next: run `app.py` and check the tool call; write `tools.py`; then the `add-program-fit-agent` spec (OpenSpec).
 
 ## 2026-12-12
@@ -124,9 +124,11 @@ After every session: date · what was done · where we got stuck · next step.
 - Next: Hazim reads lesson 10; decide whether to write one short note for lessons 10 and 11; the fix pass on wandering (prompt rule or search limit, scored before and after); architecture diagram and a fuller root `README.md`; then Week 5 (MCP server, DeepLearning.AI Agentic AI) and the Week 5 file.
 
 ## 2026-12-13 (session 3): preparing the repository for public release
-- Reason: an asynchronous video interview tomorrow, so the repository will be public earlier than the plan's Week 6.
-- Privacy review of the private repository: no key-like strings in any of the 44 commits (seven common key formats), no `.env` ever tracked, no personal e-mail in the history, commits use the GitHub noreply address, data has no e-mail addresses or links.
-- Changes: `docs/00-PLAN.md` (personal job-search plan) and the Unit 1 certificate image are untracked and git-ignored (still in the history; the content is low-sensitivity and the history was not rewritten); `CLAUDE.md` and `docs/02-PROJECT-SPEC.md` lost the private repository paths, a self-assessment line and production-code details; `docs/03-RESOURCES.md` lost a local path; new `LICENSE` (MIT), `learning/README.md` and a full root `README.md` (architecture diagram in Mermaid, results table, what CI does and does not protect, known limits, status).
-- Not done on purpose: rewriting the history, the MCP server (`mcp/` is not started; the README says so), CI action version bumps (Node.js 20 warning).
-- Next: secret scan with a dedicated tool, commit, push, make the repository public; then the stopping rule for the no-match case and the MCP server.
+- Reason: publishing earlier than planned.
+- Privacy review before publishing: no key-like strings in any of the 44 commits (seven common key formats), no `.env` ever tracked, no personal e-mail in the history, commits use the GitHub noreply address, data has no e-mail addresses or links.
+- Changes: the private planning notes and the Unit 1 certificate image are untracked and git-ignored; `CLAUDE.md` and `docs/02-PROJECT-SPEC.md` lost the private repository paths, a self-assessment line and production-code details; `docs/03-RESOURCES.md` lost a local path; new `LICENSE` (MIT), `learning/README.md` and a full root `README.md` (architecture diagram in Mermaid, results table, what CI does and does not protect, known limits, status).
+- History: rewritten with `git filter-repo` (planning notes and the certificate image removed from all commits; private repository paths and a self-assessment line replaced in `CLAUDE.md` and `docs/03-RESOURCES.md`). The repository was then recreated with the clean history; the old one is kept private as an archive (`nextmatch-ai-lab-archive`).
+- `learning/` now keeps only the LangGraph email workflow; the other course exercises stay local and git-ignored.
+- Not done on purpose: the MCP server (`mcp/` is not started; the README says so), CI action version bumps (Node.js 20 warning).
+- Next: final check of the README, make the repository public; then the stopping rule for the no-match case and the MCP server.
 

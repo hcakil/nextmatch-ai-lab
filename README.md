@@ -1,5 +1,7 @@
 # nextmatch-ai-lab
 
+[![CI](https://github.com/hcakil/nextmatch-ai-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/hcakil/nextmatch-ai-lab/actions/workflows/ci.yml)
+
 An eval harness and a tool-using agent for matching international medical graduates with residency programs, built on concepts from a real product (NextMatchAI) with **synthetic data only**.
 
 The question behind it: *when an LLM recommends a program or writes an outreach email, how do you know it is right, and how do you notice when a change makes it worse?* This repository answers it with rule-based checks that run offline, a recorded set of agent runs, and a CI job that fails when the answer is wrong.
@@ -12,7 +14,7 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
 | `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 30 recorded live agent runs. |
 | `openspec/` | The specs behind the code (8 capabilities) and the history of 4 changes, written before the code (OpenSpec). |
-| [`learning/`](learning/README.md) | Course exercises (Hugging Face Agents Course). Not the main project. |
+| [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | `mcp/` | An MCP server exposing the agent's tools. **Not started yet** (see Status). |
 
 ## How it fits together
@@ -53,7 +55,9 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 
 ## Results
 
-Ten synthetic candidates (normal matches, a visa trap, a near-miss research match, specialties with no program, a synonym case), scored against an answer key. Three live runs on 2026-12-13, `gemini-2.5-flash`, prompt version `5d2c1a66`. Counts are runs that passed, out of ten candidates.
+**Draft harness** (`evals/`): the 5 synthetic outreach records pass (`5 of 5 records fully passing; grounding failures: 0`). A draft that cites a paper not in its record fails the build: `rec-003-fabricated  grounding:FAIL (cited publication not in record: "Okafor et al., 2019")`, exit code 1.
+
+**Program Fit Agent** (`agent/`): Ten synthetic candidates (normal matches, a visa trap, a near-miss research match, specialties with no program, a synonym case), scored against an answer key. Three live runs on 2026-12-13, `gemini-2.5-flash`, prompt version `5d2c1a66`. Counts are runs that passed, out of ten candidates.
 
 | Check | Run 1 | Run 2 | Run 3 | Fails the build |
 |---|---|---|---|---|
@@ -62,6 +66,10 @@ Ten synthetic candidates (normal matches, a visa trap, a near-miss research matc
 | Nothing rejected by the agent's own validation | 10 | 10 | 10 | no |
 | Searched before answering | 10 | 10 | 10 | no |
 | At most 6 tool calls | 8 | 8 | 8 | no |
+
+![Langfuse trace of one agent run](docs/img/langfuse-trace.png)
+
+*One `--trace` run on a no-match candidate: five tool calls and seven model calls in a single trace.*
 
 What this says, and what it does not:
 

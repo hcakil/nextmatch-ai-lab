@@ -12,6 +12,3 @@
 
 ## Background
 - Microsoft Agent Framework, the successor to Semantic Kernel and AutoGen — https://learn.microsoft.com/en-us/agent-framework/overview/
-- FDE demand — https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
-- AI Engineer job posting analysis (3,449 postings) — https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l
-- AI skill demand (eval/agent/RAG shares) — https://kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now
