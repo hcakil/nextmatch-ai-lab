@@ -6,9 +6,9 @@
 
 ## 2. Checks
 
-- [ ] 2.1 Reuse the existing check result model; implement the expected-first-choice and forbidden-program checks
-- [ ] 2.2 Tests for both: acceptable and wrong first choice, nothing recommended, recommendation when none expected, forbidden at a lower rank (fabricated runs built in pytest, not in the dataset)
-- [ ] 2.3 Implement the clean-output, search-first and tool-call-budget checks and their tests
+- [x] 2.1 Reuse the existing check result model; implement the expected-first-choice and forbidden-program checks
+- [x] 2.2 Tests for both: acceptable and wrong first choice, nothing recommended, recommendation when none expected, forbidden at a lower rank (fabricated runs built in pytest, not in the dataset)
+- [x] 2.3 Implement the clean-output, search-first and tool-call-budget checks and their tests
 
 ## 3. Runner
 
