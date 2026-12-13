@@ -83,12 +83,30 @@ What the numbers say, and do not say:
 - Only the first recommendation is scored. A rationale that overstates what a source says is not caught: reading the baseline, one rationale described a paper on inhaled-steroid adherence as a "school-based program", and one said a program that accepts J-1 "fits your lack of visa needs". Both are wrong or odd and both passed.
 - Ten candidates and three runs are a small sample; these are counts, not rates.
 
+## Tracing (optional)
+
+`--trace` sends a run to [Langfuse](https://langfuse.com) as a trace: every model call and tool call, with timings and token counts. It is off by default; without the flag nothing is sent and Langfuse is not even imported. Tests and CI never trace.
+
+```
+uv run python -m agent ../data/synthetic/candidates/cand-003.json --trace
+```
+
+It needs `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in `agent/.env` (`LANGFUSE_BASE_URL` is optional; the default is the EU cloud). Without them the command stops before any model call and names the missing variable. Each trace is tagged `candidate:<id>` and `prompt:<version>`, the same values a saved run holds, so a trace and a saved run can be matched. **Only synthetic data may be traced**: a trace leaves the machine.
+
+What one real trace showed (`cand-003`, dermatology, `gemini-2.5-flash`, prompt `5d2c1a66`), compared with the saved result of the same run:
+
+- **The result lists 5 tool calls; the trace shows 7 model calls.** Six are the loop (the sixth is the one that stops searching) and one is the final structured answer. The tool-call list does not show the model calls, so it cannot be used to count model cost.
+- **Time is all model time.** The run took 3.6 s; each search took about 0.0 s because it is local, and each model call took 0.4 to 0.6 s. Wandering is expensive in model calls and tokens, not in search time.
+- **Input tokens grow every round**, 521, 591, 650, 709, 768, then 1300, because the whole history is sent again each time; the jump at the sixth call follows the fifth search, whose result was probably long (not verified). Totals: 5772 input and 177 output tokens. The trace data I read had no price, only token counts.
+- **The same candidate searched 5 times here and 17, 8 and 8 times in the three scored runs.** One trace is an example, not a measurement.
+- **What a trace does not show:** whether a rationale is supported by its sources. Claim-level checking is still open.
+
 ## Known limits
 
 - **Keyword search only.** Word forms match ("monitor" and "monitoring", "program" and "programs") through a small suffix-stripping step. Synonyms do not: "cardiac" does not find a program that only says "heart". Forms the rules do not cover ("randomize" and "randomized") stay different. The prompt asks the model to try several wordings and an empty search tells the model to try synonyms or a broader query; that helps but is not guaranteed. On `cand-004.json` (cardiac rehabilitation and arrhythmia, where the catalog says "heart failure") the model searched "cardiac" and "cardiology", got nothing, and fell back to a broad search by specialty and visa; it never tried "heart". That works with 16 programs; it would not with a large catalog.
 - **The model may skip a tool.** Validation checks that recommended programs and sources exist in the catalog, but it cannot tell whether the model searched first or answered from its own knowledge. The tool trace in the result shows what was called. In three live runs it always searched first.
 - **Rationale text is not claim-checked.** A rationale can cite a real source id and still say something the source does not support. Only ids are validated. Seen live: for `cand-004.json` the first version said the program "directly aligns" with arrhythmia research, which the program's text never mentions. A prompt rule (claim only the overlap the tool results show; call the rest partial or adjacent) removed that wording in three of three runs, but wording is not verified by code; the eval harness needs a claim-level check.
-- **Wandering on a no-match.** For a specialty with no program the model ran eleven searches, some of them unrelated ("medicina", "Surgery"), before giving up. The answer was right; the cost is higher than needed.
+- **Wandering on a no-match.** For a specialty with no program the model keeps searching, often with unrelated words ('pathology', 'orthopedic') before it answers 'none'. Measured over three runs: dermatology 17, 8 and 8 searches, radiology 7, 8 and 7, against a budget of 6 (`tool_budget` fails 2 of 10 candidates in every run). The answer is right; the cost is higher than needed. Not fixed yet: a prompt rule to stop after a few failed wordings, or a hard search limit in code, would be the first things to try, scored before and after.
 - **Synthetic data only.** A small fictional catalog (16 programs, 22 publications), so results show how the agent behaves, not how good real recommendations would be.
 - **Small sample.** Ten candidates and three runs say little about quality on real data; see the results below.
 - **Claim-level correctness is not scored.** The harness checks which program comes first, not whether each sentence of the rationale is supported by its sources.

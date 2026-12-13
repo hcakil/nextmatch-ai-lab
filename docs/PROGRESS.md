@@ -113,3 +113,10 @@ After every session: date · what was done · where we got stuck · next step.
 - Not done on purpose: claim-level check, live agent runs in CI, cost and latency, ranking metrics beyond the first choice.
 - Next: review and commit the Group 6 changes, push, then the Week 4 plan items that remain (HF bonus unit on observability and evaluation, Langfuse) and archive `add-agent-eval`.
 
+## 2026-12-13 (session 2): tracing the agent in Langfuse (`add-agent-tracing`)
+- Observability bonus unit (HF Bonus Unit 2) read through its three pages (intro, concepts, notebook); the notebook is smolagents-only, so the ideas were applied to the LangGraph agent instead of running it. Offline evaluation (a fixed dataset, repeated runs, CI regression) was already done by our own harness; tracing and a judge were the missing parts.
+- Spec `add-agent-tracing` written first. Implemented: `python -m agent <candidate> --trace` (opt-in; credentials checked before any model call; trace tagged with candidate id and prompt version; flushed before exit), `langfuse` added to `agent/` (explicit approval). 96 agent tests, none contacts Langfuse (a recording stand-in handler).
+- Live trace of `cand-003`: 7 model calls (6 loop + 1 final structured answer) against 5 tool calls in the result; 3.6 s in total, all of it model time; input tokens grow every round (5772 input, 177 output in total); tags verified by filtering on `candidate:cand-003`. Read through the Langfuse API, not the dashboard.
+- Not done on purpose: Langfuse evaluators and an LLM judge, uploading the ten cases as a Langfuse dataset, cost dashboards, tracing in CI.
+- Next: review, commit and push; archive `add-agent-tracing`; Microsoft concept lessons; the fix pass on wandering (prompt rule or search limit, scored before and after).
+

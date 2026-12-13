@@ -2,6 +2,7 @@ from typing import Annotated, TypedDict
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -59,12 +60,19 @@ def build_graph(model: BaseChatModel, catalog: Catalog):
 
 
 def run_agent(
-    candidate: CandidateProfile, catalog: Catalog, model: BaseChatModel
+    candidate: CandidateProfile,
+    catalog: Catalog,
+    model: BaseChatModel,
+    config: RunnableConfig | None = None,
 ) -> RecommendationResult:
-    """Run the graph, validate the answer in code, and attach the tool trace."""
+    """Run the graph, validate the answer in code, and attach the tool trace.
+
+    `config` is passed to the graph unchanged (callbacks for tracing, tags); it never changes the result.
+    """
     graph = build_graph(model, catalog)
     state = graph.invoke(
-        {"messages": [HumanMessage(describe_candidate(candidate))], "answer": None}
+        {"messages": [HumanMessage(describe_candidate(candidate))], "answer": None},
+        config=config,
     )
     result = validate_answer(state["answer"], candidate, catalog)
 

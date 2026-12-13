@@ -11,7 +11,8 @@ from agent.graph import InvalidModelOutputError, run_agent
 from agent.llm import MissingCredentialsError, load_model
 from agent.loader import CatalogLoadError, load_programs, load_publications
 from agent.models import CandidateProfile, RecommendationResult
-from agent.saving import save_run
+from agent import tracing
+from agent.saving import prompt_version, save_run
 
 # agent/src/agent/cli.py -> the repository root is three folders up
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "synthetic"
@@ -68,6 +69,11 @@ def main(argv: list[str] | None = None, model: BaseChatModel | None = None) -> i
         metavar="DIR",
         help="also save the run as DIR/<candidate file name>.json (model, prompt version, result)",
     )
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="send the run to Langfuse as a trace (needs LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY)",
+    )
     args = parser.parse_args(argv)
 
     # Everything that can be wrong with the inputs is checked before any model call.
@@ -99,6 +105,13 @@ def main(argv: list[str] | None = None, model: BaseChatModel | None = None) -> i
             print(f"Cannot create the save folder: {error}", file=sys.stderr)
             return EXIT_USAGE
 
+    if args.trace:
+        try:
+            tracing.check_credentials()
+        except tracing.MissingTracingCredentialsError as error:
+            print(str(error), file=sys.stderr)
+            return EXIT_USAGE
+
     try:
         chat_model = model or load_model()
     except MissingCredentialsError as error:
@@ -106,11 +119,19 @@ def main(argv: list[str] | None = None, model: BaseChatModel | None = None) -> i
         return EXIT_USAGE
 
     catalog = Catalog(programs, publications)
+    config = None
+    if args.trace:
+        config = tracing.trace_config(
+            tracing.create_handler(), args.candidate.stem, prompt_version(catalog)
+        )
     try:
-        result = run_agent(candidate, catalog, chat_model)
+        result = run_agent(candidate, catalog, chat_model, config)
     except InvalidModelOutputError as error:
         print(str(error), file=sys.stderr)
         return EXIT_INVALID_MODEL_OUTPUT
+    finally:
+        if args.trace:
+            tracing.flush()
 
     if args.save is not None:
         saved = save_run(args.save, args.candidate.stem, chat_model, catalog, result)
