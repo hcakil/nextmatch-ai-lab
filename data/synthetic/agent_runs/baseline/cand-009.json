@@ -1,0 +1,41 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "Mesa Plains Hospital explicitly includes rural surgical access and emergency general surgery in its research areas and published a study on emergency general surgery outcomes in critical access hospitals, which directly matches your research background. It accepts J-1 visas, which fits your lack of visa needs.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

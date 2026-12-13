@@ -1,0 +1,147 @@
+{
+  "candidate_id": "cand-003",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No residency programs in Dermatology were found in the program catalog.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Dermatology",
+          "query": "dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": null,
+          "query": "skin",
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "query": "inflammatory",
+          "specialty": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "teledermatology",
+          "specialty": null,
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "specialty": null,
+          "query": "Dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "resident",
+          "specialty": null,
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "program",
+          "visa": null,
+          "specialty": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "medicine",
+          "specialty": null,
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "query": "surgery",
+          "specialty": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "specialty": null,
+          "query": "pediatrics"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": null,
+          "visa": null,
+          "query": "radiology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "query": "obgyn",
+          "specialty": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": null,
+          "query": "obstetrics",
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "emergency",
+          "specialty": null,
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": null,
+          "query": "neurology",
+          "specialty": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "pathology",
+          "specialty": null,
+          "visa": null
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": null,
+          "query": "orthopedic",
+          "visa": null
+        }
+      }
+    ]
+  }
+}

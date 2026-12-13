@@ -1,0 +1,38 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No program fits because the only matching program in Internal Medicine with heart failure outcomes and remote patient monitoring research is PRG-001, but its accepted visa types are J-1 and H-1B and it does not accept the candidate's required O-1 visa. All other Internal Medicine programs do not match the candidate's research background and do not accept O-1 visas.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine",
+          "visa": "O-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "heart failure"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      }
+    ]
+  }
+}

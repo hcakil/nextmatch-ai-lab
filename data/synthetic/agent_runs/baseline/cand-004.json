@@ -1,0 +1,59 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center accepts J-1 visas and lists heart failure outcomes in its research areas. Its publications cover chronic heart failure and remote symptom monitoring, which provides an adjacent match to your background in cardiac rehabilitation, arrhythmia research, and one year on a cardiology ward.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "Internal Medicine",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "cardiology"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}

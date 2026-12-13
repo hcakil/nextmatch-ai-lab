@@ -1,0 +1,50 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "Brightwater Neurological Institute explicitly lists stroke recovery in its research areas and its publication SYN-1014 specifically investigates intensive blood pressure control and recovery after ischemic stroke, directly matching your background.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      },
+      {
+        "program_id": "PRG-011",
+        "rank": 2,
+        "rationale": "Oakdale University Hospital accepts H-1B visas and offers neurology training, but its research areas are focused on movement disorders, dementia care pathways, and telemedicine, making it an adjacent match for your specific stroke rehabilitation and blood pressure management background.",
+        "source_ids": [
+          "PRG-011"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Neurology",
+          "visa": "H-1B",
+          "query": "Neurology"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-011"
+        }
+      }
+    ]
+  }
+}

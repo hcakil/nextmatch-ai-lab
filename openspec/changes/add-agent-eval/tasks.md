@@ -24,10 +24,10 @@
 
 ## 5. Candidates, cases and a baseline run
 
-- [ ] 5.1 Grow `data/synthetic/candidates/` to about ten candidates (common cases, visa traps, a specialty with no program, near-miss research matches, a synonym case)
-- [ ] 5.2 Write `data/synthetic/agent_cases.jsonl` with acceptable and forbidden programs and a note per case; check each case against the catalog by reading it once
-- [ ] 5.3 Run the agent live on every candidate, save the runs as the `baseline` folder, read them before committing, and score them (a failing case is a finding: decide whether the case or the agent is wrong)
-- [ ] 5.4 Add a test in `agent/` that every candidate file has a case and the other way round (the two projects share the data folder)
+- [x] 5.1 Grow `data/synthetic/candidates/` to about ten candidates (common cases, visa traps, a specialty with no program, near-miss research matches, a synonym case)
+- [x] 5.2 Write `data/synthetic/agent_cases.jsonl` with acceptable and forbidden programs and a note per case; check each case against the catalog by reading it once
+- [x] 5.3 Run the agent live on every candidate, save the runs as the `baseline` folder, read them before committing, and score them (a failing case is a finding: decide whether the case or the agent is wrong)
+- [x] 5.4 Add a test in `agent/` that every candidate file has a case and the other way round (the two projects share the data folder)
 
 ## 6. CI and documentation
 
