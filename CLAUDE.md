@@ -1,6 +1,6 @@
 # CLAUDE.md — nextmatch-ai-lab
 
-This folder is Hazim's workspace for the transition to AI Engineer / Applied AI. In every new chat, read this file first, then `docs/00-PLAN.md`, `docs/PROGRESS.md` and the file for the current week.
+This folder is Hazim's workspace for the transition to AI Engineer / Applied AI. In every new chat, read this file first, then `docs/PROGRESS.md` and the file for the current week. A local, git-ignored `docs/00-PLAN.md` holds the overall plan; read it too if it exists.
 
 ## Who and why
 - Hazim: 9+ years of software engineering, 6.5+ years of production Flutter/Dart; TypeScript/Node, Firebase, API design, testing, incident management.
@@ -16,7 +16,7 @@ This folder is Hazim's workspace for the transition to AI Engineer / Applied AI.
 - When suggesting something, cite sources; do not state uncertain things as fact.
 
 ## Hard rules
-- NextMatchAI production code is private: do not copy code into this folder from `the private app repository` or `the private functions repository`. Use only concepts and interfaces as reference.
+- NextMatchAI production code is private: do not copy code into this folder from the private NextMatchAI repositories. Use only concepts and interfaces as reference.
 - Real user data, faculty emails, campaign data and API keys never go into this folder or the public repo. All example data is synthetic.
 - `.env` files never go into git; use `.env.example`.
 - Do not spend time on setups that need an Azure account (for the Microsoft course, Foundry Local or reading is enough).

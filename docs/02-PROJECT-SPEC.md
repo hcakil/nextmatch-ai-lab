@@ -5,13 +5,8 @@ This file defines the scope; before each part starts, a detailed spec is written
 ## Context
 NextMatchAI: a Flutter web + Firebase + TypeScript Cloud Functions product that brings international medical graduates' (IMG) program research, contact discovery and outreach drafting into a single flow. Case study: https://hcakil.github.io/nextmatchai-case-study/
 
-## Current AI state (25 Nov 2026, from reading the production code)
-- One-shot prompt calls with Gemini (`gemini-2.5-flash`): outreach drafts (V1–V3), follow-up, CV parsing, interview prep
-- PubMed integration and research fit brief
-- A deterministic, word-based grounding check in interview prep
-- Program recommendations are rule-based (tier + visa filter)
-- Missing: an eval set, a tool-using agent, vector search
-- The interview prep feature is out of scope (Hazim does not like it; it will be removed)
+## Starting point
+The product's AI features are one-shot prompt calls (for example outreach drafts and follow-ups). What it lacked, and what this repository adds as a public, synthetic-data project: an eval set, a tool-using agent, and a tool interface for other clients.
 
 ## To do in the public repo
 1. **Eval harness (Python)** — `evals/`

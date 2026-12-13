@@ -8,7 +8,6 @@
 - Microsoft AI Agents for Beginners — https://github.com/microsoft/ai-agents-for-beginners
   - Setup: https://github.com/microsoft/ai-agents-for-beginners/blob/main/00-course-setup/README.md
   - Without Azure: Foundry Local (`brew install foundrylocal`, `foundry model run phi-4-mini`); lessons 5 and 16 work without an Azure resource; GitHub Models is deprecated
-  - Local copy: a local clone
 - LangChain Academy (LangGraph) — free
 
 ## Background

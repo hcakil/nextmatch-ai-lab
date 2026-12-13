@@ -10,3 +10,7 @@ learning/hf-agents-course/langgraph-email/Batman_training_and_meals.png
 
 # Microsoft AI Agents for Beginners: a local reading copy (MIT-licensed upstream, not part of this repository)
 learning/microsoft-ai-agents-for-beginners/
+
+# Personal planning notes and a course certificate image: local only
+docs/00-PLAN.md
+learning/hf-agents-course/unit1-certificate.webp

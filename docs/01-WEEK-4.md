@@ -52,7 +52,7 @@ Note on sources: the HF bonus units are listed in the course syllabus on https:/
 - [ ] Create the Week 5 file (`01-WEEK-5.md`) together (DeepLearning.AI Agentic AI course, MCP server)
 
 ## Open items from earlier weeks
-- [ ] Before the repo becomes public: decide what to do with `docs/00-PLAN.md` (personal job-search details) and `learning/` (course exercises, certificate image showing only "P" as the name)
+- [x] Before the repo becomes public: decide what to do with `docs/00-PLAN.md` (personal job-search details) and `learning/` (course exercises, certificate image showing only "P" as the name)
 - [ ] The CI actions use Node.js 20 and GitHub warns about it; bump `actions/checkout`, `astral-sh/setup-uv` and `actions/upload-artifact` when new versions are confirmed
 
 ## How we work
