@@ -16,6 +16,15 @@ This file tells Claude Code how this repository is built. In every new chat, rea
 - `.env` files never go into git; use `.env.example`.
 - `learning/` is local by default. Course exercises, course notes (for example on the Microsoft AI Agents course) and any spec written for learning stay out of git; `.gitignore` re-includes only the published paths (today `learning/hf-agents-course/langgraph-email/`). Do not create OpenSpec changes for learning work under `openspec/`; keep such notes under `learning/`. Publishing anything new from `learning/` needs the owner's explicit OK. `openspec/` itself is for the project (`evals/`, `agent/`, `mcp/`) and stays public.
 
+## Repository and publishing
+- This folder is the working copy of the public repository `github.com/hcakil/nextmatch-ai-lab` (branch `main`). Every commit and push is visible to anyone.
+- Published: `evals/`, `agent/`, `mcp/`, `data/synthetic/`, `openspec/`, `docs/` (except `docs/00-PLAN.md`), `README.md`, `CLAUDE.md`, `LICENSE`, `.github/`, and the paths `.gitignore` re-includes under `learning/`.
+- Never pushed (git-ignored, local only): `.env` files, `docs/00-PLAN.md`, everything else under `learning/` (course exercises, course notes, certificates), run outputs such as `results.json` and `agent-results.json`.
+- Personal or career content (job search, interviews, pay, private plans) never goes into tracked files, commit messages or `docs/PROGRESS.md`.
+- Commits are authored by the owner. Do not add `Co-Authored-By` or other attribution trailers to commit messages.
+- Before every push: `git status` lists only the intended files, and the diff has no keys, real e-mail addresses, real user data or personal notes. A new top-level folder or a file outside the published list needs the owner's OK first.
+- Never force-push `main`, rewrite history, rename or delete the repository, or change its visibility without the owner's explicit OK.
+
 ## Folder structure
 ```
 nextmatch-ai-lab/
