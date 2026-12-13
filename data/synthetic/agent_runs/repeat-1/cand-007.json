@@ -1,0 +1,43 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "Willowbend Behavioral Health Center accepts J-1 visas and lists research areas in depression treatment, community psychiatry, and digital mental health tools. Publications SYN-1018 and SYN-1017 directly match your smartphone symptom tracking pilot work and community mental health center volunteering.",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Psychiatry",
+          "visa": "J-1",
+          "query": "Psychiatry"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-001",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Fictional Northvale Medical Center accepts J-1 visas and offers Internal Medicine. Its research areas and publications explicitly cover heart failure outcomes and remote patient monitoring (SYN-1001, SYN-1002), which directly matches your two years of clinical research experience.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "heart failure remote patient monitoring",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      }
+    ]
+  }
+}

@@ -27,12 +27,24 @@ jobs:
       - name: Run the harness on the synthetic dataset
         run: uv run python -m evals ../data/synthetic/records.jsonl --output results.json
 
+      # Replays the committed baseline run of the agent; no model is called and no key is used.
+      # Exit code 1 (a wrong or forbidden first choice, or a case without a run) fails the job;
+      # tool-call, search-first and clean-output failures only report.
+      - name: Score the saved agent run
+        run: >
+          uv run python -m evals agent
+          ../data/synthetic/agent_cases.jsonl
+          ../data/synthetic/agent_runs/baseline
+          --output agent-results.json
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-results
-          path: evals/results.json
+          path: |
+            evals/results.json
+            evals/agent-results.json
           if-no-files-found: ignore
 
   # The agent tests use a scripted model: no API key, no network, no cost.

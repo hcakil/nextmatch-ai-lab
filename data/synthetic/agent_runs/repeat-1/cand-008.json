@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Fictional Harborview Children's Hospital matches your target specialty of Pediatrics and accepts H-1B visas. Its research areas and publications feature school-based health programs and school-based interventions [PRG-005, SYN-1007], making it an adjacent match to your background in early intervention and primary care clinics.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "specialty": "Pediatrics",
+          "query": "Pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

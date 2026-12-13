@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-001",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center's Internal Medicine program accepts J-1 visas and explicitly lists heart failure outcomes and remote patient monitoring as its research areas, matching your two years of clinical research. Furthermore, its publication SYN-1001 covers a randomized trial on remote symptom monitoring in chronic heart failure.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "heart failure remote patient monitoring",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      }
+    ]
+  }
+}

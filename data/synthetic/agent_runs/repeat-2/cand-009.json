@@ -1,0 +1,51 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "The program's research areas include rural surgical access and emergency general surgery, and publication SYN-1013 specifically studies emergency general surgery outcomes in critical access hospitals, which directly matches your background. It accepts J-1 visas, satisfying your requirement since you need no visa sponsorship.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      },
+      {
+        "program_id": "PRG-008",
+        "rank": 2,
+        "rationale": "The program is an adjacent match, focusing on surgical outcomes research and trauma systems (publication SYN-1012), though it does not explicitly mention rural critical access hospitals. It accepts J-1 and H-1B visas, which accommodates your lack of visa sponsorship needs.",
+        "source_ids": [
+          "PRG-008",
+          "SYN-1012"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery",
+          "visa": null
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

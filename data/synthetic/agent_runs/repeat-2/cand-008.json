@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Fictional Harborview Children's Hospital accepts H-1B visas and matches the Pediatrics specialty. Your research background in developmental screening and early intervention in primary care is an adjacent match to the program's research areas and publications (SYN-1007, SYN-1008), which focus on school-based health programs, pediatric asthma, and neonatal outcomes. There is no direct overlap with developmental screening in the listed publications.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "query": "pediatrics",
+          "specialty": "Pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

@@ -39,6 +39,7 @@ Tests never call a model; they use a scripted fake. A live run needs a Gemini ke
 ```
 uv run python -m agent ../data/synthetic/candidates/cand-001.json
 uv run python -m agent ../data/synthetic/candidates/cand-001.json --json   # full result as JSON
+uv run python -m agent ../data/synthetic/candidates/cand-001.json --save ../data/synthetic/agent_runs/my-run   # also save the run (model, prompt version, result) for `evals agent`
 ```
 
 A candidate file has `target_specialty`, `research_summary`, `visa_need` (a visa type such as `"J-1"`, or `null` for none) and an optional `preferred_state`. The data lives in `data/synthetic/`: `programs.jsonl` (16 fictional programs), `program_publications.jsonl` (22 fictional papers) and `candidates/`.
@@ -63,6 +64,25 @@ For `cand-005.json` (internal medicine, needs an O-1 visa that no program accept
 
 For `cand-003.json` (dermatology, which the catalog has no program for) the agent returns an empty list with the reason "No residency programs in the Dermatology specialty were found in the catalog", after several searches.
 
+## Results
+
+Scored by `evals/` (`python -m evals agent`) against the answer key in `data/synthetic/agent_cases.jsonl`: ten synthetic candidates (normal matches, a visa trap, a near-miss research match, a specialty with no program, a synonym case). Model `gemini-2.5-flash`, prompt version `5d2c1a66`, three live runs on 2026-12-13 (`data/synthetic/agent_runs/baseline`, `repeat-1`, `repeat-2`). Counts are runs that passed, out of ten candidates.
+
+| Check | baseline | repeat-1 | repeat-2 |
+|---|---|---|---|
+| `expected_program` (first choice is acceptable) | 10 | 10 | 10 |
+| `forbidden_programs` | 10 | 10 | 10 |
+| `clean_output` (nothing rejected by validation) | 10 | 10 | 10 |
+| `search_first` | 10 | 10 | 10 |
+| `tool_budget` (at most 6 tool calls) | 8 | 8 | 8 |
+
+What the numbers say, and do not say:
+
+- The first choice and the visa and near-miss traps were right in all 30 runs. The failures are always the same two candidates: the specialties with no program searched 17, 8 and 8 times (dermatology) and 7, 8 and 7 times (radiology) against a budget of 6. The answer was right ("no program"); the agent does not know when to stop searching.
+- Runs are not identical: for `cand-004`, `cand-007` and `cand-009` the list of recommendations changed between runs (a second program added or dropped), and the number of searches for dermatology went from 17 to 8. The first choice stayed the same.
+- Only the first recommendation is scored. A rationale that overstates what a source says is not caught: reading the baseline, one rationale described a paper on inhaled-steroid adherence as a "school-based program", and one said a program that accepts J-1 "fits your lack of visa needs". Both are wrong or odd and both passed.
+- Ten candidates and three runs are a small sample; these are counts, not rates.
+
 ## Known limits
 
 - **Keyword search only.** Word forms match ("monitor" and "monitoring", "program" and "programs") through a small suffix-stripping step. Synonyms do not: "cardiac" does not find a program that only says "heart". Forms the rules do not cover ("randomize" and "randomized") stay different. The prompt asks the model to try several wordings and an empty search tells the model to try synonyms or a broader query; that helps but is not guaranteed. On `cand-004.json` (cardiac rehabilitation and arrhythmia, where the catalog says "heart failure") the model searched "cardiac" and "cardiology", got nothing, and fell back to a broad search by specialty and visa; it never tried "heart". That works with 16 programs; it would not with a large catalog.
@@ -70,4 +90,5 @@ For `cand-003.json` (dermatology, which the catalog has no program for) the agen
 - **Rationale text is not claim-checked.** A rationale can cite a real source id and still say something the source does not support. Only ids are validated. Seen live: for `cand-004.json` the first version said the program "directly aligns" with arrhythmia research, which the program's text never mentions. A prompt rule (claim only the overlap the tool results show; call the rest partial or adjacent) removed that wording in three of three runs, but wording is not verified by code; the eval harness needs a claim-level check.
 - **Wandering on a no-match.** For a specialty with no program the model ran eleven searches, some of them unrelated ("medicina", "Surgery"), before giving up. The answer was right; the cost is higher than needed.
 - **Synthetic data only.** A small fictional catalog (16 programs, 22 publications), so results show how the agent behaves, not how good real recommendations would be.
-- **Not scored yet.** The eval harness in `evals/` does not read this output yet; scoring it is the next change.
+- **Small sample.** Ten candidates and three runs say little about quality on real data; see the results below.
+- **Claim-level correctness is not scored.** The harness checks which program comes first, not whether each sentence of the rationale is supported by its sources.

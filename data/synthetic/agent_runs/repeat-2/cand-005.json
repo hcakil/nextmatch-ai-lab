@@ -1,0 +1,46 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No programs in the catalog accept the O-1 visa type required by the candidate.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "O-1",
+          "query": "heart failure"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "O-1",
+          "query": "Internal Medicine",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "O-1"
+        }
+      }
+    ]
+  }
+}

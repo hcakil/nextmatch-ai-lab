@@ -31,7 +31,7 @@
 
 ## 6. CI and documentation
 
-- [ ] 6.1 Add the replay step to the `evals` job in `.github/workflows/ci.yml` and confirm it passes locally with the same commands
-- [ ] 6.2 Update `evals/README.md`: the agent command, the case and saved-run formats, the five checks, the exit codes, and what the CI replay does and does not protect
-- [ ] 6.3 Run the live agent two more times on every candidate (separate folders), score the three runs, and build the results table (model, prompt version, counts per check) for the `agent/` or repo README; note the spread
-- [ ] 6.4 Record the findings in `docs/PROGRESS.md`: what the scoring showed, which fixes it suggests, and what the claim-level change should start from
+- [x] 6.1 Add the replay step to the `evals` job in `.github/workflows/ci.yml` and confirm it passes locally with the same commands
+- [x] 6.2 Update `evals/README.md`: the agent command, the case and saved-run formats, the five checks, the exit codes, and what the CI replay does and does not protect
+- [x] 6.3 Run the live agent two more times on every candidate (separate folders), score the three runs, and build the results table (model, prompt version, counts per check) for the `agent/` or repo README; note the spread
+- [x] 6.4 Record the findings in `docs/PROGRESS.md`: what the scoring showed, which fixes it suggests, and what the claim-level change should start from

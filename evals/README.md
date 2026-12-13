@@ -91,6 +91,34 @@ records.jsonl -> loader -> checks -> report -> exit code
 
 Fabricated-citation cases are built inside the tests, not in the dataset, so the committed dataset stays clean and CI stays green while the checks are still proven to catch failures.
 
+## Scoring the Program Fit Agent
+
+The same harness scores saved runs of the Program Fit Agent (`agent/`). It reads files only: no model is called and no key is needed.
+
+```
+cd evals
+uv run python -m evals agent ../data/synthetic/agent_cases.jsonl ../data/synthetic/agent_runs/baseline --output agent-results.json
+```
+
+Two inputs:
+
+- **Cases** (`data/synthetic/agent_cases.jsonl`, one line per candidate): the answer key. `id` is the candidate file name without the extension; `acceptable_programs` lists the programs that count as a correct first choice (an empty list means that no recommendation is correct); `forbidden_programs` must not appear at any rank; `max_tool_calls` is the search budget; `note` explains why the answer is what it is.
+- **Saved runs** (a folder of JSON files written by `python -m agent <candidate> --save <folder>`): the candidate id, the model name, a prompt version (a hash of the instruction text, so it changes whenever the prompt or a tool description is edited) and the full result.
+
+Five checks run on every saved run:
+
+| Check | Fails when | Affects exit code |
+|---|---|---|
+| `expected_program` | the first recommendation is not an acceptable program (or, when none is acceptable, anything is recommended) | yes (exit 1) |
+| `forbidden_programs` | any recommendation names a forbidden program | yes (exit 1) |
+| `clean_output` | the agent's own validation rejected something the model proposed | no |
+| `search_first` | the first tool call is not a program search | no |
+| `tool_budget` | the run made more tool calls than the case allows | no |
+
+A case without a saved run also fails the run (exit 1). Exit code 2 means the tool could not run: a missing file, an invalid field (the message names the file and the field), or a saved run for a candidate that has no case. The command above is separate from the draft-scoring command; both are unchanged by each other.
+
+**What the CI step protects, and what it does not.** CI replays the committed `baseline` run. That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. The prompt version in a saved run shows whether the committed run is older than the current prompt. Results of repeated live runs are in `agent/README.md`.
+
 ## Known limits
 
 - Grounding checks **citations only**. A draft that cites a real paper but misstates its findings still passes.
@@ -104,7 +132,7 @@ Fabricated-citation cases are built inside the tests, not in the dataset, so the
 
 - Personalization scoring with an LLM judge.
 - Cost and latency measurement once the harness generates drafts itself.
-- Scoring output from the Program Fit Agent (`agent/`) with the same grounding idea.
+- A claim-level check for the agent: does a rationale say only what its sources say (probably an LLM judge).
 - A larger synthetic dataset with harder cases (near-miss names, missing years).
 
 The specs for this harness live in `openspec/specs/` (`eval-records`, `eval-checks`, `eval-runner`); the change history is in `openspec/changes/archive/`.

@@ -1,0 +1,62 @@
+{
+  "candidate_id": "cand-003",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No residency programs matching the Dermatology specialty were found in the program catalog.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "dermatology",
+          "specialty": "Dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "skin",
+          "specialty": "Dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "teledermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "inflammatory"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "resident"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "program"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Fictional"
+        }
+      }
+    ]
+  }
+}

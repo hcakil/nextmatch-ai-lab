@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center accepts J-1 visas and features research areas in heart failure outcomes (PRG-001). Its publications examine remote symptom monitoring and readmissions in chronic heart failure (SYN-1001) and nurse-led therapy titration (SYN-1002), providing a strong adjacent match to your cardiology and cardiac rehabilitation background.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "Lakeshire University Hospital accepts J-1 visas, but its research areas are strictly focused on diabetes care delivery, primary care quality improvement, and health disparities (PRG-002, SYN-1003). It serves as an adjacent match given your clinical experience on a cardiology ward and general interest in clinical research.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "cardiology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}
