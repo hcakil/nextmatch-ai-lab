@@ -1,8 +1,8 @@
 ## 1. Cases and saved runs
 
-- [ ] 1.1 Write the pydantic models for a case and a saved run in `evals/` (the saved run reads only the fields it needs and ignores unknown ones)
-- [ ] 1.2 Write the cases loader (line-numbered, field-named errors, duplicate ids, overlapping lists) and the saved-run loader (file- and field-named errors, folder loading)
-- [ ] 1.3 Tests: valid case, no-match case, overlapping lists, missing field, duplicate id, valid saved run, missing field in a saved run, unknown field ignored
+- [x] 1.1 Write the pydantic models for a case and a saved run in `evals/` (the saved run reads only the fields it needs and ignores unknown ones)
+- [x] 1.2 Write the cases loader (line-numbered, field-named errors, duplicate ids, overlapping lists) and the saved-run loader (file- and field-named errors, folder loading)
+- [x] 1.3 Tests: valid case, no-match case, overlapping lists, missing field, duplicate id, valid saved run, missing field in a saved run, unknown field ignored
 
 ## 2. Checks
 
