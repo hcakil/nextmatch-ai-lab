@@ -160,3 +160,10 @@ After every session: date · what was done · where we got stuck · next step.
 - READMEs (root and `agent/`) updated with the before and after table. CI still replays `baseline` only.
 - Next: claim-level check of rationales (probably an LLM judge; the `cand-009` sentence "accepts J-1 visas, which fits your lack of visa needs" is the first example); then the MCP server in `mcp/`.
 
+## 2026-12-13 (session 7): code version in saved runs (`add-code-version`) and CI follow-up
+- Review of session 6 found three things: a leftover "three runs" sentence, `prompt_version` not covering the graph or the tool text (so the runs before and after the search limit looked like the same version), and CI still replaying the pre-limit `baseline`. Fixed: the wording; CI now replays `limit-1`; and a new field.
+- Spec first: `add-code-version`. A saved run now carries `code_version`: first 8 hex characters of SHA-256 over `ast.dump(ast.parse(source))` of `graph.py`, `tools.py`, `catalog.py`, `validation.py`, `prompt.py` and `models.py`. Comment and whitespace edits do not change it; any code edit (including a docstring or a renamed variable) does. `prompt_version` is unchanged. Agent tests: 108.
+- Not done on purpose: the 60 existing runs were not backfilled (they have no `code_version`; the READMEs say so); the `evals` report does not show it and CI does not compare it (a comparison would force a new live run after every code edit).
+- Known gaps: the data files are not part of either version; `ast.dump` output may differ between Python minor versions, so only runs made under the same Python (3.12) are comparable.
+- Next: the MCP server (`mcp/`), then the claim-level check of rationales.
+

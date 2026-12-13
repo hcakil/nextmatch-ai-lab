@@ -103,7 +103,7 @@ uv run python -m evals agent ../data/synthetic/agent_cases.jsonl ../data/synthet
 Two inputs:
 
 - **Cases** (`data/synthetic/agent_cases.jsonl`, one line per candidate): the answer key. `id` is the candidate file name without the extension; `acceptable_programs` lists the programs that count as a correct first choice (an empty list means that no recommendation is correct); `forbidden_programs` must not appear at any rank; `max_tool_calls` is the search budget; `note` explains why the answer is what it is.
-- **Saved runs** (a folder of JSON files written by `python -m agent <candidate> --save <folder>`): the candidate id, the model name, a prompt version (a hash of the instruction text, so it changes whenever the prompt or a tool description is edited) and the full result.
+- **Saved runs** (a folder of JSON files written by `python -m agent <candidate> --save <folder>`): the candidate id, the model name, a prompt version (a hash of the instruction text, so it changes whenever the prompt or a tool description is edited), a code version (a hash of the code that shapes a run; runs saved before it existed do not have one; the loader ignores it) and the full result.
 
 Five checks run on every saved run:
 
@@ -117,7 +117,7 @@ Five checks run on every saved run:
 
 A case without a saved run also fails the run (exit 1). Exit code 2 means the tool could not run: a missing file, an invalid field (the message names the file and the field), or a saved run for a candidate that has no case. The command above is separate from the draft-scoring command; both are unchanged by each other.
 
-**What the CI step protects, and what it does not.** CI replays the committed `limit-1` run, the first one made after the search limit (so it reflects the current agent; `baseline` is the run from before it). That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. Each saved run records the model and a hash of the prompt text; a code version is not recorded yet (see `openspec/changes/add-code-version`). Results of repeated live runs are in `agent/README.md`.
+**What the CI step protects, and what it does not.** CI replays the committed `limit-1` run, the first one made after the search limit (so it reflects the current agent; `baseline` is the run from before it). That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. Each saved run records the model, a prompt version (a hash of the instruction text and the tool descriptions) and a code version (a hash of the parsed code of the graph, the tools, the catalog search, the validation, the prompt module and the answer models), so a recording made with different instructions or different code can be told apart. The 60 runs recorded before the code version existed have none. Results of repeated live runs are in `agent/README.md`.
 
 ## Known limits
 

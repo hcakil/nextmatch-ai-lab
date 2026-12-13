@@ -40,7 +40,7 @@ Tests never call a model; they use a scripted fake. A live run needs a Gemini ke
 ```
 uv run python -m agent ../data/synthetic/candidates/cand-001.json
 uv run python -m agent ../data/synthetic/candidates/cand-001.json --json   # full result as JSON
-uv run python -m agent ../data/synthetic/candidates/cand-001.json --save ../data/synthetic/agent_runs/my-run   # also save the run (model, prompt version, result) for `evals agent`
+uv run python -m agent ../data/synthetic/candidates/cand-001.json --save ../data/synthetic/agent_runs/my-run   # also save the run (model, prompt version, code version, result) for `evals agent`
 ```
 
 A candidate file has `target_specialty`, `research_summary`, `visa_need` (a visa type such as `"J-1"`, or `null` for none) and an optional `preferred_state`. The data lives in `data/synthetic/`: `programs.jsonl` (16 fictional programs), `program_publications.jsonl` (22 fictional papers) and `candidates/`.
@@ -67,7 +67,7 @@ For `cand-003.json` (dermatology, which the catalog has no program for) the agen
 
 ## Results
 
-Scored by `evals/` (`python -m evals agent`) against the answer key in `data/synthetic/agent_cases.jsonl`: ten synthetic candidates (normal matches, a visa trap, a near-miss research match, a specialty with no program, a synonym case). Model `gemini-2.5-flash`, prompt version `5d2c1a66`, three live runs before the search limit (`data/synthetic/agent_runs/baseline`, `repeat-1`, `repeat-2`) and three after it (`limit-1`, `limit-2`, `limit-3`), all on 2026-12-13. Counts are candidates that passed, out of ten. The prompt version is the same for both sets: it hashes the prompt and the tool descriptions, not the graph or the text a tool returns, so the folder name is what tells them apart.
+Scored by `evals/` (`python -m evals agent`) against the answer key in `data/synthetic/agent_cases.jsonl`: ten synthetic candidates (normal matches, a visa trap, a near-miss research match, a specialty with no program, a synonym case). Model `gemini-2.5-flash`, prompt version `5d2c1a66`, three live runs before the search limit (`data/synthetic/agent_runs/baseline`, `repeat-1`, `repeat-2`) and three after it (`limit-1`, `limit-2`, `limit-3`), all on 2026-12-13. Counts are candidates that passed, out of ten. The prompt version is the same for both sets: it hashes the prompt and the tool descriptions, not the graph or the text a tool returns, so the folder name is what tells them apart. Runs saved from now on also carry a `code_version` (a hash of the parsed code of the graph, tools, catalog search, validation, prompt module and answer models; comments and whitespace do not change it), which would have told these two sets apart; these runs predate it and have none.
 
 | Check | baseline | repeat-1 | repeat-2 | limit-1 | limit-2 | limit-3 |
 |---|---|---|---|---|---|---|

@@ -110,7 +110,7 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
 | `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 60 recorded live agent runs (30 before and 30 after the search limit). |
-| `openspec/` | The specs behind the code (8 capabilities) and the history of 5 changes, written before the code (OpenSpec). |
+| `openspec/` | The specs behind the code (8 capabilities) and the history of 6 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | `mcp/` | An MCP server exposing the agent's tools. **Not started yet** (see Status). |
 
@@ -130,7 +130,7 @@ uv run python -m agent ../data/synthetic/candidates/cand-001.json        # live 
 
 CI runs the tests of both projects, scores the draft dataset, and **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
 
-It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model and a hash of the prompt text; a code version is not recorded yet (see `openspec/changes/add-code-version`).
+It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model, a prompt version (a hash of the instruction text and the tool descriptions) and a code version (a hash of the parsed code of the graph, the tools, the catalog search, the validation, the prompt module and the answer models), so a recording made with different instructions or different code can be told apart. The 60 runs recorded before the code version existed have none.
 
 ## Known limits
 
