@@ -59,21 +59,17 @@ get_program_publications({"program_id": "PRG-005"})
 
 and returned one recommendation (from the saved run, unedited):
 
-```json
-{
-  "program_id": "PRG-005",
-  "rank": 1,
-  "rationale": "Harborview Children's Hospital accepts H-1B visas and lists research areas in pediatric asthma and school-based health programs (PRG-005). Additionally, publication SYN-1007 describes a school-based adherence program for childhood asthma, directly matching your background in community health work on childhood asthma and school-based programs.",
-  "source_ids": ["PRG-005", "SYN-1007"]
-}
-```
+- **program_id:** `PRG-005`, **rank:** 1
+- **source_ids:** `PRG-005`, `SYN-1007`
+- **rationale:**
+  > Harborview Children's Hospital accepts H-1B visas and lists research areas in pediatric asthma and school-based health programs (PRG-005). Additionally, publication SYN-1007 describes a school-based adherence program for childhood asthma, directly matching your background in community health work on childhood asthma and school-based programs.
 
 The answer key accepts `PRG-005` and forbids `PRG-006` (J-1 only) and `PRG-007` (no visa sponsorship), so this run passes. The harness checks the program id and the source ids, not the prose.
 
 ## How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph data["data/synthetic (fictional)"]
     C["candidate profile"]
     P["programs and papers"]
