@@ -7,3 +7,6 @@ agent-results.json
 
 # Course image, downloaded from the HF course-images dataset (see document_agent.py)
 learning/hf-agents-course/langgraph-email/Batman_training_and_meals.png
+
+# Microsoft AI Agents for Beginners: a local reading copy (MIT-licensed upstream, not part of this repository)
+learning/microsoft-ai-agents-for-beginners/
