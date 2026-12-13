@@ -37,7 +37,7 @@ What this says, and what it does not:
 - Before the limit, the only failures were the specialties with **no program**: the agent answered correctly ("none") but kept searching, 17, 8 and 8 tool calls for dermatology and 7, 8 and 7 for radiology, against a budget of 6. After it: 3, 2 and 2 for dermatology and 3, 4 and 3 for radiology.
 - What changed: the graph now stops a run at 6 tool calls and goes to the final answer, and the empty-search message tells the model to try at most one or two other wordings and then answer that no program fits. The effect of the two was not separated: the most any re-run used was 6 (one run), so the hard limit probably rarely or never fired, and the drop most likely comes from the message. The limit is proven by unit tests, not observed to bite in a live run.
 - Only the first recommendation is scored, and rationales are **not** checked claim by claim. In one recorded run (`cand-009`, a candidate who needs no visa) the agent picked the right program and passed every check, but wrote: *"It accepts J-1 visas, which fits your lack of visa needs."* The answer is right; the reasoning is not. A claim-level check is the next step.
-- Ten candidates and three runs are a small sample. These are counts, not rates.
+- Ten candidates and three runs per version (six in all) are a small sample. These are counts, not rates.
 
 ## One run, end to end
 
@@ -128,9 +128,9 @@ uv run python -m agent ../data/synthetic/candidates/cand-001.json        # live 
 
 ## What CI does, and does not do
 
-CI runs the tests of both projects, scores the draft dataset, and **replays a committed recorded run** of the agent against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
+CI runs the tests of both projects, scores the draft dataset, and **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
 
-It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model and a hash of the prompt text, so a stale recording can be spotted.
+It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model and a hash of the prompt text; a code version is not recorded yet (see `openspec/changes/add-code-version`).
 
 ## Known limits
 

@@ -117,7 +117,7 @@ Five checks run on every saved run:
 
 A case without a saved run also fails the run (exit 1). Exit code 2 means the tool could not run: a missing file, an invalid field (the message names the file and the field), or a saved run for a candidate that has no case. The command above is separate from the draft-scoring command; both are unchanged by each other.
 
-**What the CI step protects, and what it does not.** CI replays the committed `baseline` run. That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. The prompt version in a saved run shows whether the committed run is older than the current prompt. Results of repeated live runs are in `agent/README.md`.
+**What the CI step protects, and what it does not.** CI replays the committed `limit-1` run, the first one made after the search limit (so it reflects the current agent; `baseline` is the run from before it). That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. Each saved run records the model and a hash of the prompt text; a code version is not recorded yet (see `openspec/changes/add-code-version`). Results of repeated live runs are in `agent/README.md`.
 
 ## Known limits
 
