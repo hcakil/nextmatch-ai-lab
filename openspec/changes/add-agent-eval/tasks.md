@@ -19,8 +19,8 @@
 
 ## 4. Saving runs in the agent
 
-- [ ] 4.1 Implement the prompt version (hash of the instruction text and the tool descriptions) and the model name lookup in `agent/`
-- [ ] 4.2 Add `--save <dir>` to `python -m agent` (one file per candidate, not written for a failed run) and tests with the scripted model, including that editing the prompt changes the version
+- [x] 4.1 Implement the prompt version (hash of the instruction text and the tool descriptions) and the model name lookup in `agent/`
+- [x] 4.2 Add `--save <dir>` to `python -m agent` (one file per candidate, not written for a failed run) and tests with the scripted model, including that editing the prompt changes the version
 
 ## 5. Candidates, cases and a baseline run
 
