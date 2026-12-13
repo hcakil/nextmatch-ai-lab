@@ -1,17 +1,34 @@
 from typing import Annotated, TypedDict
 
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
+from langchain_core.messages import (
+    AIMessage,
+    AnyMessage,
+    HumanMessage,
+    RemoveMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
-from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.prebuilt import ToolNode
 
 from agent.catalog import Catalog
 from agent.models import CandidateProfile, ModelAnswer, RecommendationResult, ToolCall
 from agent.prompt import FINAL_REQUEST, SYSTEM_PROMPT, describe_candidate
 from agent.tools import build_tools
 from agent.validation import validate_answer
+
+
+# The most tool calls a run may execute. It matches the `max_tool_calls` of the eval cases.
+MAX_TOOL_CALLS = 6
+
+LIMIT_NOTE = (
+    f"The search limit of {MAX_TOOL_CALLS} tool calls was reached, so your last request was not "
+    "run. Answer now from the tool results you already have; if none of them fits the "
+    "candidate, say that no program fits."
+)
 
 
 class InvalidModelOutputError(RuntimeError):
@@ -35,6 +52,18 @@ def build_graph(model: BaseChatModel, catalog: Catalog):
         reply = model_with_tools.invoke([SystemMessage(SYSTEM_PROMPT)] + state["messages"])
         return {"messages": [reply]}
 
+    def route_after_assistant(state: AgentState) -> str:
+        """tools if the model asked for calls that fit the limit, limit if they would not, else finalize."""
+        requested = getattr(state["messages"][-1], "tool_calls", None) or []
+        if not requested:
+            return "finalize"
+        executed = sum(isinstance(message, ToolMessage) for message in state["messages"])
+        return "tools" if executed + len(requested) <= MAX_TOOL_CALLS else "limit"
+
+    def limit(state: AgentState):
+        """Drop the request that would go past the limit (so it never counts as a tool call) and say why."""
+        return {"messages": [RemoveMessage(id=state["messages"][-1].id), HumanMessage(LIMIT_NOTE)]}
+
     def finalize(state: AgentState):
         structured = model.with_structured_output(ModelAnswer)
         messages = [SystemMessage(SYSTEM_PROMPT)] + state["messages"] + [HumanMessage(FINAL_REQUEST)]
@@ -49,12 +78,17 @@ def build_graph(model: BaseChatModel, catalog: Catalog):
     builder = StateGraph(AgentState)
     builder.add_node("assistant", assistant)
     builder.add_node("tools", ToolNode(tools))
+    builder.add_node("limit", limit)
     builder.add_node("finalize", finalize)
 
     builder.add_edge(START, "assistant")
-    # tools_condition returns "tools" if the model asked for a tool, otherwise END.
-    builder.add_conditional_edges("assistant", tools_condition, {"tools": "tools", END: "finalize"})
+    builder.add_conditional_edges(
+        "assistant",
+        route_after_assistant,
+        {"tools": "tools", "limit": "limit", "finalize": "finalize"},
+    )
     builder.add_edge("tools", "assistant")
+    builder.add_edge("limit", "finalize")
     builder.add_edge("finalize", END)
     return builder.compile()
 

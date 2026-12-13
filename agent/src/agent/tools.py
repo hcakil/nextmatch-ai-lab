@@ -8,8 +8,9 @@ def format_programs(programs: list[Program]) -> str:
     """Render search results as text that carries the program ids, so the model can cite them."""
     if not programs:
         return (
-            "No matching programs found. The search matches words, not meaning: try other "
-            "wordings or synonyms, or a broader query such as the specialty name."
+            "No matching programs found. The search matches words, not meaning. Try at most "
+            "one or two other wordings (a synonym or the specialty name). If those also match "
+            "nothing, stop searching and answer that no program fits."
         )
     blocks = []
     for program in programs:
