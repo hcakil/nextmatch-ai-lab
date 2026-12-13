@@ -3,6 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from evals.agent_cli import main as agent_main
 from evals.loader import RecordLoadError, load_records
 from evals.report import format_report, write_json
 from evals.runner import run_records
@@ -29,7 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the harness and return the exit code (the caller decides whether to exit)."""
-    args = build_parser().parse_args(argv)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "agent":
+        return agent_main(arguments[1:])
+
+    args = build_parser().parse_args(arguments)
 
     try:
         records = load_records(args.dataset)

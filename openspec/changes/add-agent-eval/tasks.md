@@ -12,10 +12,10 @@
 
 ## 3. Runner
 
-- [ ] 3.1 Implement the runner: load cases and runs, pair them, run every check, report a case without a run as a failure, report a run without a case as an error
-- [ ] 3.2 Implement the terminal report (one line per case, summary with model, prompt version and per-check counts) and the JSON results file
-- [ ] 3.3 Wire `python -m evals agent <cases> <runs-dir> [--output]` and keep the existing command unchanged; implement the exit-code policy (1, 2, 0)
-- [ ] 3.4 Tests for the report, the JSON file, all exit codes and for the old command still working
+- [x] 3.1 Implement the runner: load cases and runs, pair them, run every check, report a case without a run as a failure, report a run without a case as an error
+- [x] 3.2 Implement the terminal report (one line per case, summary with model, prompt version and per-check counts) and the JSON results file
+- [x] 3.3 Wire `python -m evals agent <cases> <runs-dir> [--output]` and keep the existing command unchanged; implement the exit-code policy (1, 2, 0)
+- [x] 3.4 Tests for the report, the JSON file, all exit codes and for the old command still working
 
 ## 4. Saving runs in the agent
 
