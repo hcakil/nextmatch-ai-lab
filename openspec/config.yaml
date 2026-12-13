@@ -2,7 +2,7 @@ schema: spec-driven
 
 context: |
   Public portfolio repo: Applied AI evidence for an Applied AI / Forward Deployed Engineer role.
-  Stack: Python 3.12 (uv), pydantic, pytest. LLM: Gemini via LiteLLM.
+  Stack: Python 3.12 (uv), pydantic, pytest. LLM: Gemini via langchain-google-genai (LangGraph).
   Code, comments, docs and commits are in English.
   All data is synthetic. Never include real user data, faculty emails,
   campaign data, API keys, or copied production code.
