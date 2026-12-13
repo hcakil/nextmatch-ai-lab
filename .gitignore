@@ -5,17 +5,17 @@ __pycache__
 results.json
 agent-results.json
 
+# learning/ is local by default: course exercises, notes and any learning specs stay out of git.
+# Only the paths re-included with "!" below are published. Publishing more needs the owner's OK.
+learning/*
+!learning/README.md
+!learning/pyproject.toml
+!learning/uv.lock
+!learning/hf-agents-course/
+learning/hf-agents-course/*
+!learning/hf-agents-course/langgraph-email/
 # Course image, downloaded from the HF course-images dataset (see document_agent.py)
 learning/hf-agents-course/langgraph-email/Batman_training_and_meals.png
 
-# Microsoft AI Agents for Beginners: a local reading copy (MIT-licensed upstream, not part of this repository)
-learning/microsoft-ai-agents-for-beginners/
-
 # Local-only files
 docs/00-PLAN.md
-learning/hf-agents-course/unit1-certificate.webp
-
-# Course exercises kept local only (the repository keeps learning/hf-agents-course/langgraph-email)
-learning/python-basics/
-learning/hf-agents-course/first-agent/
-learning/hf-agents-course/unit3-gala/

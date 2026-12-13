@@ -14,6 +14,7 @@ This file tells Claude Code how this repository is built. In every new chat, rea
 - NextMatchAI production code is private: do not copy code into this folder from the private NextMatchAI repositories. Use only concepts and interfaces as reference.
 - Real user data, faculty emails, campaign data and API keys never go into this folder or the public repo. All example data is synthetic.
 - `.env` files never go into git; use `.env.example`.
+- `learning/` is local by default. Course exercises, course notes (for example on the Microsoft AI Agents course) and any spec written for learning stay out of git; `.gitignore` re-includes only the published paths (today `learning/hf-agents-course/langgraph-email/`). Do not create OpenSpec changes for learning work under `openspec/`; keep such notes under `learning/`. Publishing anything new from `learning/` needs the owner's explicit OK. `openspec/` itself is for the project (`evals/`, `agent/`, `mcp/`) and stays public.
 
 ## Folder structure
 ```
