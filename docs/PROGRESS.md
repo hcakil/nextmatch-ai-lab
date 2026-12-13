@@ -132,3 +132,11 @@ After every session: date · what was done · where we got stuck · next step.
 - Not done on purpose: the MCP server (`mcp/` is not started; the README says so), CI action version bumps (Node.js 20 warning).
 - Next: final check of the README, make the repository public; then the stopping rule for the no-match case and the MCP server.
 
+
+## 2026-12-13 (session 4): README for a first-time reader
+- Root `README.md` reordered for a reader who has 30 seconds: an "In short" list under the intro, then Results, then a new "One run, end to end" section (the recorded `cand-002` run: candidate, two tool calls, the unedited recommendation and how the answer key scores it), then the diagram and the folder table.
+- The vague "two wrong or odd sentences" line now quotes the real one: in `cand-009` (no visa need) the agent wrote "It accepts J-1 visas, which fits your lack of visa needs" and passed every check.
+- Correction to the session-1 note: on rereading, the `cand-002` rationale that calls SYN-1007 a "school-based adherence program" is supported by the paper's abstract, so it is not an error. Only the `cand-009` sentence is.
+- Cost and latency in the README come from one traced run (`cand-003`: about 3.6 s, 6k tokens, about $0.002); saved runs do not record them yet.
+- Commit messages: the co-author trailer that Claude Code adds by default was removed from the whole history; new commits are made without it.
+- Next: push, make the repository public, then the stopping rule for the no-match case (scored before and after) and a non-LLM baseline scored by the same harness.
