@@ -1,0 +1,51 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "This program is an exact match for your research background. Its stated research areas explicitly include rural surgical access and emergency general surgery, matching your focus on outcomes of emergency general surgery in rural critical access hospitals. Furthermore, its publication (SYN-1013) directly investigates emergency general surgery outcomes in critical access hospitals.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      },
+      {
+        "program_id": "PRG-008",
+        "rank": 2,
+        "rationale": "This program is an adjacent or partial match. Its research areas include surgical outcomes research, which aligns generally with your outcomes-focused background. However, its specific publication topics cover laparoscopic surgery and regional trauma systems rather than rural critical access hospitals.",
+        "source_ids": [
+          "PRG-008",
+          "SYN-1011",
+          "SYN-1012"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "General Surgery",
+          "query": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

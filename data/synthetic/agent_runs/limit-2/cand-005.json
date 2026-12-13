@@ -1,0 +1,35 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No program fits this candidate. While Fictional Northvale Medical Center (PRG-001) features matching research areas in heart failure outcomes and remote patient monitoring, its accepted visa types are J-1 and H-1B, and it does not accept the O-1 visa required by the candidate.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "O-1",
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac",
+          "specialty": "Internal Medicine",
+          "visa": "O-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine"
+        }
+      }
+    ]
+  }
+}

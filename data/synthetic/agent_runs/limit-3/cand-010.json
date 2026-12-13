@@ -1,0 +1,36 @@
+{
+  "candidate_id": "cand-010",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No program fits. Multiple searches for Radiology, Diagnostic Radiology, and Imaging with the J-1 visa filter returned no matching programs in the catalog.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Radiology",
+          "query": "Radiology",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Diagnostic Radiology",
+          "specialty": "Radiology",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Radiology",
+          "visa": "J-1",
+          "query": "Imaging"
+        }
+      }
+    ]
+  }
+}

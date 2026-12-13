@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "PRG-005 is a Pediatrics residency program that accepts H-1B visas, directly matching the candidate's specialty and visa needs [PRG-005]. Regarding research, the candidate focuses on developmental screening and early intervention in primary care, whereas PRG-005's research areas and publications focus on pediatric asthma, neonatal outcomes, and school-based health programs [PRG-005, SYN-1007, SYN-1008]. Therefore, this represents an adjacent or partial match in community and school-based child health research.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Pediatrics",
+          "query": "Pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "The candidate has a research background in cardiac rehabilitation and arrhythmia research, alongside a year on a cardiology ward. Program PRG-001 includes heart failure outcomes in its research areas and lists publications on chronic heart failure and remote symptom monitoring (SYN-1001) as well as heart failure clinic therapies (SYN-1002), representing an adjacent match for cardiac research. The program also accepts the candidate's required J-1 visa.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "cardiac",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "arrhythmia",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "cardiology",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "heart",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      }
+    ]
+  }
+}

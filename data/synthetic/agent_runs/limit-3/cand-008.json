@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "PRG-005 offers Pediatrics and accepts H-1B visas. The candidate's background in developmental screening and early intervention research in primary care clinics is an adjacent match to the program's research areas (pediatric asthma, neonatal outcomes, and school-based health programs) and its publications (SYN-1007 and SYN-1008), though direct overlap in developmental screening or primary care clinic settings is not mentioned in the source texts.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Pediatrics",
+          "specialty": "Pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

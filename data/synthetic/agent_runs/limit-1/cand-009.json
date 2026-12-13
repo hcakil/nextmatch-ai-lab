@@ -1,0 +1,41 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "The candidate has a research background in outcomes of emergency general surgery in rural critical access hospitals. Program PRG-009 lists research areas in rural surgical access and emergency general surgery, and its publication SYN-1013 directly investigates emergency general surgery outcomes in critical access hospitals. The candidate does not need a visa, and the program accepts J-1 visas.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

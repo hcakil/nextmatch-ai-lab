@@ -1,0 +1,52 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "Willowbend Behavioral Health Center is an exceptional match. Its research areas include depression treatment, community psychiatry, and digital mental health tools. Publications SYN-1018 and SYN-1017 directly align with your pilot work on smartphone symptom tracking for depression and your volunteer experience at a community mental health center. It also accepts J-1 visas.",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      },
+      {
+        "program_id": "PRG-013",
+        "rank": 2,
+        "rationale": "Stonebridge Medical College accepts J-1 visas and is in psychiatry, but its research areas and publication SYN-1019 focus on addiction medicine and trauma-informed care rather than smartphone symptom tracking or community mental health, making this an adjacent or partial match.",
+        "source_ids": [
+          "PRG-013",
+          "SYN-1019"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Psychiatry",
+          "specialty": "Psychiatry",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "candidate_id": "cand-001",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Fictional Northvale Medical Center is a top match because its research areas explicitly include heart failure outcomes and remote patient monitoring, which directly aligns with your two years of clinical research. Additionally, its publication record features a trial on remote symptom monitoring in chronic heart failure (SYN-1001) and outpatient heart failure interventions (SYN-1002). It also accepts your required J-1 visa type.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "Fictional Lakeshire University Hospital accepts J-1 visas and offers Internal Medicine, but its research areas and publications focus entirely on diabetes care delivery, primary care quality improvement, and health disparities (PRG-002, SYN-1003). Therefore, this is only an adjacent or partial match for your heart failure and remote monitoring background.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "heart failure remote monitoring internal medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}

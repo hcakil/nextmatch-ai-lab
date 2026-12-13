@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "The candidate has a research background in cardiac rehabilitation and arrhythmia research and one year on a cardiology ward. PRG-001 is an Internal Medicine program that accepts J-1 visas and focuses on heart failure outcomes and remote patient monitoring, supported by publications on chronic heart failure trials and outpatient heart failure clinics.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "PRG-002 is an Internal Medicine program that accepts J-1 visas, matching the candidate's specialty and visa needs. Its research areas and publications focus on diabetes care and health disparities, representing an adjacent match to the candidate's general internal medicine background.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiology",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}

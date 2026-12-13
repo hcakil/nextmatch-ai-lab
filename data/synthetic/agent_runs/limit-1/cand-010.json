@@ -1,0 +1,35 @@
+{
+  "candidate_id": "cand-010",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No residency programs matched the Radiology specialty and J-1 visa criteria in the program catalog.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Radiology",
+          "visa": "J-1",
+          "specialty": "Radiology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Diagnostic Radiology",
+          "visa": "J-1",
+          "specialty": "Radiology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "Radiology"
+        }
+      }
+    ]
+  }
+}

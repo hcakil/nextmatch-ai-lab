@@ -1,0 +1,36 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No programs were found in the catalog matching Internal Medicine with O-1 visa sponsorship and research in heart failure outcomes or remote patient monitoring despite multiple searches.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine heart failure remote monitoring O-1",
+          "visa": "O-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac heart failure",
+          "visa": "O-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine",
+          "visa": "O-1",
+          "specialty": "Internal Medicine"
+        }
+      }
+    ]
+  }
+}
