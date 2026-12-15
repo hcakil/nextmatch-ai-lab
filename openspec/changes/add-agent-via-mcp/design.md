@@ -30,7 +30,7 @@
 
 ## Risks / Trade-offs
 
-- [The bridge hides a protocol failure] → A failed start or first request stops the run before the model call; a call that fails mid-run becomes an error text, is counted and shows in the report.
+- [The bridge hides a protocol failure] → A failed start or first request stops the run before the model call; a protocol failure mid-run (for example the server process dies) raises and stops the command with an error; it is never turned into an empty result. Only an answer the server gave, a rejection of the input, becomes an empty result.
 - [Differences hide in the limits] → The 10-result cap and the server's input rules are counted per set of runs, not assumed away.
 - [Model variation looks like an MCP effect] → Three runs per version and the earlier repeat spread as the yardstick; the README states that it cannot separate a small effect from noise.
 - [Live runs cost money and time] → Same size as before; the command checks inputs and creates the run folder before the first model call.
