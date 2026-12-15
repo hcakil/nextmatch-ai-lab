@@ -167,3 +167,11 @@ After every session: date · what was done · where we got stuck · next step.
 - Known gaps: the data files are not part of either version; `ast.dump` output may differ between Python minor versions, so only runs made under the same Python (3.12) are comparable.
 - Next: the MCP server (`mcp/`), then the claim-level check of rationales.
 
+
+## 2026-12-13 (session 8): Week 5 start, spec for the MCP server (`add-mcp-server`)
+- The Week 5 plan (`docs/01-WEEK-5.md`) was pushed. Day 1 done: current MCP docs read, then the change `add-mcp-server` written (proposal with non-goals, delta spec `mcp-server`, design, tasks); `openspec validate add-mcp-server --strict` passes. No code and no dependency added; the change is not committed yet.
+- Confirmed by checking PyPI directly: `mcp` 2.3.0, released 2026-10-02, Python >=3.10. Read from the docs by a helper but not yet run here: the server class is `MCPServer` (`FastMCP` was renamed), the specification revision is 2026-07-28 with stdio and Streamable HTTP, the SDK has an in-process `Client` for tests, and a tool returning structured content also returns it as JSON text. The first implementation task must run these before more code is written.
+- Decisions in the spec: two read-only tools (`search_programs`, `get_program_publications`) and one catalog resource; stdio only; `mcp/` is its own uv project with a path dependency on `agent/` (the catalog, loader and models import only pydantic and rank-bm25, so `agent/` does not change); validated inputs, result limit 1 to 10 (default 5), unknown id is a tool error.
+- Decided: the server's no-match message only describes the result ("no program matched; the search matches words, not meaning"). The agent's message tells the model to retry and then stop; that stays in the agent, and design.md says why they differ.
+- Risk: the path dependency installs the agent's model libraries into the `mcp/` environment. Task 1.1 checks `uv sync --locked` (also in CI) before more code is written.
+- Next: commit the spec, then `/opsx:apply add-mcp-server` from task 1.1 (adding the `mcp` dependency needs explicit approval).
