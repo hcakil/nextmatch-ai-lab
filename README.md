@@ -81,6 +81,18 @@ and returned one recommendation (from the saved run, unedited):
 
 The answer key accepts `PRG-005` and forbids `PRG-006` (J-1 only) and `PRG-007` (no visa sponsorship), so this run passes. The harness checks the program id and the source ids, not the prose.
 
+## How it runs
+
+Two animated walk-throughs of the same agent. Each step lights up the part that is working and moves a dot along the call; the caption says what happens.
+
+**A. A local run:** the model picks a tool, the catalog answers, the run is capped and traced, the answer is checked in code, saved, and scored.
+
+![Animated walk-through of one local run of the Program Fit Agent](docs/img/process-a-agent-run.svg)
+
+**B. The same agent through the MCP server:** each tool call leaves the agent process, crosses stdio to a read-only server, and comes back with the same result text; Claude Code can call the same server.
+
+![Animated walk-through of the agent calling the MCP server](docs/img/process-b-mcp.svg)
+
 ## How it fits together
 
 ```mermaid
