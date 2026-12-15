@@ -12,11 +12,11 @@ When the agent is run against the MCP server, the model SHALL see the same tool 
 - **THEN** the call is sent to the server as a tool call and the program list in the result comes from the server's structured content
 
 #### Scenario: Same text for the model
-- **WHEN** the server returns programs, publications, an empty list or an unknown-id error
+- **WHEN** the server returns programs, publications, an empty list or an unknown-id error for a publications lookup
 - **THEN** the model receives the same text it would receive from the local tool for that result
 
 ### Requirement: Server limits are visible, not hidden
-A search SHALL ask the server for its largest allowed number of results. A call that the server rejects SHALL reach the model as an error text and SHALL still count as a tool call. The command SHALL report, for a set of runs, how many searches returned exactly the largest allowed number of programs and how many calls the server rejected.
+A search SHALL ask the server for its largest allowed number of results. A search that the server rejects SHALL reach the model as an empty result (the same text as a search with no match, because the agent's tools turn a program list into text and have no place for an error) and SHALL still count as a tool call. The command SHALL report, for a set of runs, how many searches returned exactly the largest allowed number of programs and how many calls the server rejected.
 
 #### Scenario: Result limit reached
 - **WHEN** a search returns the largest allowed number of programs
@@ -24,7 +24,7 @@ A search SHALL ask the server for its largest allowed number of results. A call 
 
 #### Scenario: Rejected call
 - **WHEN** the server rejects a call because of its input rules
-- **THEN** the model sees an error text, the call is in the run's tool calls, and the report counts it
+- **THEN** the model sees the empty-result text, the call is in the run's tool calls, and the report counts it as rejected
 
 ### Requirement: Runs are saved and scored like local runs
 A run through the server SHALL be saved in the same file format as a local run, so the existing eval harness scores it with the same answer key without change. The command MUST create the run folder before the first model call and MUST stop with a clear message, before any model call, when the candidate, the catalog or the model credentials are invalid or when the server cannot be started.

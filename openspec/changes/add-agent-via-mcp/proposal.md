@@ -38,6 +38,6 @@ None. The agent, the eval harness and the server are not changed.
 The server's tools are not byte-for-byte the local tools. Two differences are known before running anything:
 
 - The server returns at most 10 programs per search (its limit). The local search returns every match. The bridge asks for 10; if a query matches more than 10, the model sees fewer programs than before.
-- The server rejects text outside its character set and over its length limits. The local search accepts any text. A rejected call is shown to the model as an error and counted as a tool call.
+- The server rejects text outside its character set and over its length limits. The local search accepts any text. A rejected search is shown to the model as an empty result (the agent's tools have no place for an error text) and counted as a tool call.
 
 The change records how often each happened. If neither happened, the runs differ from `limit-1` to `limit-3` only by transport and by the usual run-to-run variation of the model; the earlier repeated runs show how large that variation is.

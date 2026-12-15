@@ -1,6 +1,6 @@
 ## 1. Bridge
 
-- [ ] 1.1 `McpCatalog` and the sync bridge in `mcp/`: start the server over stdio with a minimal environment, keep one session, `search` and `publications_for` through it, rebuild the models from structured content, raise `UnknownProgramError` for an unknown id, turn a rejected call into an error text and count it; tests with a real server subprocess (a match, no match, unknown id, a rejected call, the 10-result count) and a test that the server environment holds no model key
+- [ ] 1.1 `McpCatalog` and the sync bridge in `mcp/`: start the server over stdio with a minimal environment, keep one session, `search` and `publications_for` through it, rebuild the models from structured content, raise `UnknownProgramError` for an unknown id, turn a rejected search into an empty list and count it with the server's message; tests with a real server subprocess (a match, no match, unknown id, a rejected call, the 10-result count) and a test that the server environment holds no model key
 
 ## 2. Command
 
