@@ -1,0 +1,43 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "Fictional Brightwater Neurological Institute matches your Neurology specialty and H-1B visa requirements. Furthermore, its research areas include stroke recovery, and its publication SYN-1014 specifically investigates intensive blood pressure control and recovery after ischemic stroke, directly aligning with your research background.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Neurology",
+          "visa": "H-1B",
+          "query": "Neurology"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-011"
+        }
+      }
+    ]
+  }
+}

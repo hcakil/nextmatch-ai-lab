@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Harborview Children's Hospital offers a Pediatrics residency that accepts H-1B visas and conducts research in school-based health programs (as seen in publication SYN-1007). This is an adjacent match with shared interests in child health interventions, though primary care clinic developmental screening is not explicitly mentioned.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Pediatrics",
+          "visa": "H-1B",
+          "specialty": "Pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

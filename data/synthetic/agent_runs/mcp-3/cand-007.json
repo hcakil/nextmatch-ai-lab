@@ -1,0 +1,44 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "Willowbend Behavioral Health Center accepts J-1 visas and its research areas directly match your background in depression treatment, community psychiatry, and digital mental health tools. Its publications specifically include a pilot trial on smartphone-based symptom tracking in major depressive disorder and work in community mental health centers, which closely align with your pilot work and volunteer experience.",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "Psychiatry",
+          "specialty": "Psychiatry"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  }
+}

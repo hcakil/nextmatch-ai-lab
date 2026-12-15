@@ -1,0 +1,43 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "The candidate has a research background in stroke rehabilitation and blood pressure management after ischemic stroke. Program PRG-010 lists stroke recovery as a research area and publication SYN-1014 specifically investigates intensive blood pressure control and recovery after ischemic stroke, making this a strong direct match.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Neurology",
+          "visa": "H-1B",
+          "specialty": "Neurology"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-011"
+        }
+      }
+    ]
+  }
+}

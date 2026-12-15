@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "This program accepts H-1B visas and is in the Pediatrics specialty. It lists school-based health programs in its research areas and its publication SYN-1007 evaluates a school-based intervention for children. Because the program's research does not explicitly mention developmental screening or primary care clinic early intervention, this is an adjacent or partial match.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Pediatrics",
+          "specialty": "Pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

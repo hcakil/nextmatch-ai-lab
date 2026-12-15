@@ -12,5 +12,5 @@
 
 ## 4. Results and docs
 
-- [ ] 4.1 Results table and honest reading in the root README and `mcp/README.md` (same three-run layout, what the comparison cannot show, the limit counts); `docs/PROGRESS.md`
+- [x] 4.1 Results table and honest reading in the root README and `mcp/README.md` (same three-run layout, what the comparison cannot show, the limit counts); `docs/PROGRESS.md`
 - [ ] 4.2 `openspec validate add-agent-via-mcp --strict`; sync the spec and archive the change after review

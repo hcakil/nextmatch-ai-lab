@@ -1,0 +1,28 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No program fits because the candidate requires an O-1 visa, but none of the Internal Medicine programs in the catalog accept O-1 visas.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine",
+          "visa": "O-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine",
+          "specialty": "Internal Medicine"
+        }
+      }
+    ]
+  }
+}

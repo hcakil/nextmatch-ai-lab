@@ -45,8 +45,24 @@ A saved registration is `claude mcp add programs -- uv --directory <path> run py
 
 ## What was checked
 
-- **Tests** (`uv run pytest`, 34 tests, no network, no key): a client in the same process calls every tool and reads the resource; each bad input, the limit, the unknown id and the start-up errors are covered. Bad input is shown not to reach the catalog.
+- **Tests** (`uv run pytest`, 52 tests, no network, no key, no model): a client in the same process calls every tool and reads the resource; each bad input, the limit, the unknown id and the start-up errors are covered. Bad input is shown not to reach the catalog. The bridge and the agent command below are tested against a real server subprocess with a scripted model.
 - **One run with a real client.** Claude Code was started with the config above and asked to search and then fetch publications. The server connected, the client called `search_programs` and then `get_program_publications` with valid arguments, and got structured results. The client noticed that `visa` takes one value and searched J-1 only. This run is a manual check, not part of CI.
+- **The agent through the server** (next section): 30 live runs, scored with the same answer key as the local runs.
+
+## Run the agent through the server
+
+```
+uv run python -m mcp_server.agent_run ../data/synthetic/candidates --save ../data/synthetic/agent_runs/mcp-1
+```
+
+This runs the Program Fit Agent from `agent/`, unchanged, with each tool call sent to the server over stdio. It needs the model key in `agent/.env`, as a local run does; the key is not passed to the server process. How it works:
+
+- `McpCatalog` is a `Catalog` whose `search` and `publications_for` ask the server. The agent builds its two tools from a catalog, so the model sees the same tool names, descriptions, argument schemas and result text as in a local run (`prompt_version` is the same; a test compares them). Answer validation still reads the local copy of the same files.
+- The graph is synchronous and the MCP client is not, so the session lives on a background event loop (`McpBridge`).
+- Runs are saved in the same format as local runs, so `python -m evals agent` scores them. Before the first model call the command checks the candidates, the catalog, the save folder, the credentials and that the server starts.
+- It reports, per candidate and in total, how many searches returned the server's largest allowed number of programs (10) and how many calls the server rejected. A rejected search reaches the model as an empty result, because the agent's tools turn a list into text and have no place for an error; a server failure in the middle of a run stops the command with an error instead.
+
+Results are in the [root README](../README.md#results): three runs (`data/synthetic/agent_runs/mcp-1` to `mcp-3`) scored 10 of 10 on every check, the same as the three local runs after the search limit, and none of the 53 searches hit the server's limits.
 
 ## Security notes
 
@@ -60,6 +76,8 @@ A saved registration is `claude mcp add programs -- uv --directory <path> run py
 
 - **stdio only.** No HTTP, no authentication, one client at a time. Streamable HTTP is part of the protocol and is not built here.
 - **Keyword search only**, as in the agent: synonyms do not match, and the `visa` filter takes one value.
-- **The agent does not use the server yet.** Running the agent against it and scoring that with the same answer key is a separate step.
+- **The agent run does not test the server's limits.** None of its searches returned 10 programs or was rejected. A query with characters the server refuses would give the model an empty result where a local search would have found programs.
+- **The model is not shown the server's own tool descriptions** in the agent run. It gets the agent's, to keep the instructions identical; a model that discovers tools from the server is a different experiment.
+- **`code_version` does not cover the bridge.** It hashes the agent's modules only; the runs are tied to the bridge code by the commit that added them.
 - **The path dependency is heavy.** The server environment contains the agent's model libraries it never imports. A shared catalog package would remove that, at the cost of restructuring `agent/`.
 - **SDK version.** Built and tested with `mcp` 2.3.0 (specification revision 2026-07-28). Older tutorials describe `FastMCP`, which this version renamed to `MCPServer`.

@@ -1,0 +1,52 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "Fictional Mesa Plains Hospital lists research areas in rural surgical access and emergency general surgery, and published a study directly matching your background on emergency general surgery outcomes in critical access hospitals.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      },
+      {
+        "program_id": "PRG-008",
+        "rank": 2,
+        "rationale": "Fictional Eastgate University Medical Center is an adjacent match, featuring research areas in surgical outcomes research and trauma systems, though it does not explicitly name rural critical access hospitals.",
+        "source_ids": [
+          "PRG-008",
+          "SYN-1011",
+          "SYN-1012"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

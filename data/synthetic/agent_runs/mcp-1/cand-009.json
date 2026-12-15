@@ -1,0 +1,52 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "Mesa Plains Hospital is the best match because its research areas explicitly include rural surgical access and emergency general surgery, and its publication SYN-1013 directly addresses emergency general surgery outcomes in critical access hospitals, which matches the candidate's exact background. The candidate does not require a visa, and this program accepts J-1.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      },
+      {
+        "program_id": "PRG-008",
+        "rank": 2,
+        "rationale": "Eastgate University Medical Center is an adjacent match. Its research areas include surgical outcomes research, but its publication abstracts focus on laparoscopic versus open appendectomy and regional trauma system design rather than rural critical access hospitals. The candidate does not need a visa, and this program accepts J-1 and H-1B.",
+        "source_ids": [
+          "PRG-008",
+          "SYN-1011",
+          "SYN-1012"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  }
+}

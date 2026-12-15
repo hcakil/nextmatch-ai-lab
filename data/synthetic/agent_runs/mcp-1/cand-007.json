@@ -1,0 +1,53 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "Willowbend Behavioral Health Center accepts J-1 visas and lists depression treatment, community psychiatry, and digital mental health tools as research areas (PRG-012). Its publications directly match the candidate's background by covering community mental health centers in SYN-1017 and a pilot trial of smartphone-based symptom tracking in depression in SYN-1018.",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      },
+      {
+        "program_id": "PRG-013",
+        "rank": 2,
+        "rationale": "Stonebridge Medical College accepts J-1 visas (PRG-013) and offers psychiatry training. However, its research areas and publications (such as SYN-1019 on buprenorphine) focus on addiction medicine and emergency department treatment rather than smartphone symptom tracking or depression, making it only an adjacent match.",
+        "source_ids": [
+          "PRG-013",
+          "SYN-1019"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Psychiatry",
+          "query": "Psychiatry",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  }
+}

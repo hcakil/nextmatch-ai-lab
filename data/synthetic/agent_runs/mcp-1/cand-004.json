@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "This program accepts J-1 visas and features research areas in heart failure outcomes and remote patient monitoring, making it an adjacent match to your background in cardiology and a cardiology ward. Publications for this program (SYN-1001, SYN-1002) explore chronic heart failure management and remote monitoring.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "specialty": "Internal Medicine",
+          "query": "cardiac rehabilitation arrhythmia"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiology",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}

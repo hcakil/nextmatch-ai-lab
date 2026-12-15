@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-002",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Harborview Children's Hospital accepts H-1B visas and lists pediatric asthma and school-based health programs as research areas, which directly matches your community health work on childhood asthma and school-based programs. Furthermore, their published study on a school-based adherence program for children with persistent asthma aligns with your research background.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Pediatrics",
+          "visa": "H-1B",
+          "query": "pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  }
+}

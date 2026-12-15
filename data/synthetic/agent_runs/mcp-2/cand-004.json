@@ -1,0 +1,69 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center accepts J-1 visas and lists heart failure outcomes in its research areas. Its publications cover chronic heart failure and remote patient monitoring, offering an adjacent match to your cardiology ward and cardiac background.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "Lakeshire University Hospital accepts J-1 visas. However, its research areas and publications focus entirely on diabetes care delivery, primary care quality improvement, and health disparities, representing only a general specialty match with no direct overlap with your cardiac rehabilitation and arrhythmia research.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "cardiac arrhythmia"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiology",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  }
+}

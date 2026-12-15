@@ -9,7 +9,7 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 **In short**
 
 - A LangGraph agent recommends residency programs using two tools over a synthetic catalog. The hard rules (the program exists, the visa fits, the cited sources belong to the program) are checked in code after the model answers, not left to the prompt.
-- Ten synthetic candidates, six live runs (three before and three after the search limit): the first recommendation was acceptable and no forbidden program was recommended in **60 of 60** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
+- Ten synthetic candidates, nine live runs (three before and three after the search limit, three with the agent's tool calls going through the MCP server): the first recommendation was acceptable and no forbidden program was recommended in **90 of 90** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
 - The evals found a real failure: when no program matches, the agent gives the right answer but kept searching, up to 17 tool calls against a budget of 6. A search limit in code and a clearer "no match" message brought that to 4 or fewer in three re-runs, with no other check getting worse. Reading the runs also found a sentence with wrong reasoning that every check passed (see [Results](#results)).
 - CI replays the recorded runs against an answer key, with no model call and no API key.
 
@@ -38,6 +38,20 @@ What this says, and what it does not:
 - What changed: the graph now stops a run at 6 tool calls and goes to the final answer, and the empty-search message tells the model to try at most one or two other wordings and then answer that no program fits. The effect of the two was not separated: the most any re-run used was 6 (one run), so the hard limit probably rarely or never fired, and the drop most likely comes from the message. The limit is proven by unit tests, not observed to bite in a live run.
 - Only the first recommendation is scored, and rationales are **not** checked claim by claim. In one recorded run (`cand-009`, a candidate who needs no visa) the agent picked the right program and passed every check, but wrote: *"It accepts J-1 visas, which fits your lack of visa needs."* The answer is right; the reasoning is not. A claim-level check is the next step.
 - Ten candidates and three runs per version (six in all) are a small sample. These are counts, not rates.
+
+**Through the MCP server.** The same agent, model (`gemini-2.5-flash`) and prompt version (`5d2c1a66`), with each tool call sent to the MCP server in [`mcp/`](mcp/README.md) over stdio instead of run in the agent's process. The model sees the same tool names, descriptions and result text as before; only the place where the call runs changes. Three live runs on 2026-12-15. Counts are candidates that passed, out of ten.
+
+| Check | After the limit, local: 1 | 2 | 3 | Through MCP: 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| First recommendation is acceptable | 10 | 10 | 10 | 10 | 10 | 10 |
+| No forbidden program recommended | 10 | 10 | 10 | 10 | 10 | 10 |
+| Nothing rejected by the agent's own validation | 10 | 10 | 10 | 10 | 10 | 10 |
+| Searched before answering | 10 | 10 | 10 | 10 | 10 | 10 |
+| At most 6 tool calls | 10 | 10 | 10 | 10 | 10 | 10 |
+
+- The first choice of every candidate was the same in all six runs. Tool calls over the 30 runs: 89 locally (most in one run: 6), 86 through the server (most: 5). Single candidates move by one call between runs in both sets, for example `cand-004` 6, 4, 5 locally and 5, 5, 5 through the server, which is the spread the earlier repeated runs already showed.
+- **The server's own limits were never reached.** Of 53 searches, none returned the server's largest allowed number of programs (10) and none was rejected by its input rules. The synthetic catalog has no word that matches ten programs, and the model never wrote a query the server refuses. So these runs say nothing about what happens when a limit does bite; a rejected search would reach the model as an empty result, which a local search would not give.
+- What this shows: on these ten candidates, with this model and data, moving the tool calls behind MCP did not change the scores or any first choice. What it does not show: that a small difference would be seen (ten candidates, three runs, synthetic data), or anything about a model discovering the server's own tool descriptions (the model was given the agent's, so the instructions stay the same).
 
 ## One run, end to end
 
@@ -111,7 +125,7 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 |---|---|
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
-| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 60 recorded live agent runs (30 before and 30 after the search limit). |
+| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 90 recorded live agent runs (30 before the search limit, 30 after it, 30 with the tool calls going through the MCP server). |
 | `openspec/` | The specs behind the code (9 capabilities) and the history of 7 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
@@ -144,9 +158,9 @@ It does **not** run the agent: a prompt change that makes the live agent worse i
 
 ## Status and next
 
-Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after, an MCP server with the agent's two tools.
+Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after, an MCP server with the agent's two tools, the agent run through that server and scored with the same answer key.
 
-Next: run the agent against the MCP server and score it with the same answer key; a claim-level check for rationales (probably an LLM judge).
+Next: a claim-level check for rationales (probably an LLM judge).
 
 ## How it is built
 

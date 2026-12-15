@@ -1,0 +1,37 @@
+{
+  "candidate_id": "cand-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "5d2c1a66",
+  "code_version": "aa45d8e7",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No residency programs fit this candidate. The searches for heart failure, cardiac, and Internal Medicine with the specified specialty and O-1 visa requirements returned no matching programs.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "heart failure",
+          "visa": "O-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac",
+          "visa": "O-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "O-1",
+          "query": "Internal Medicine"
+        }
+      }
+    ]
+  }
+}
