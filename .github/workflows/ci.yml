@@ -66,3 +66,21 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+  # The server tests call it through an in-process client: no network, no key, no model.
+  mcp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest

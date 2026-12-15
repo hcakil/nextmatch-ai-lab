@@ -14,9 +14,9 @@
 
 ## 4. Real client
 
-- [ ] 4.1 Register the server in a real client on this machine, run one search and one publications lookup through it, and record what worked and what did not; take a screenshot that shows no account name, e-mail address or key
+- [x] 4.1 Register the server in a real client on this machine, run one search and one publications lookup through it, and record what worked and what did not; take a screenshot that shows no account name, e-mail address or key
 
 ## 5. Document and close
 
-- [ ] 5.1 `mcp/README.md` (what it is, the tools, how to run and connect, security notes, known limits); root `README.md` (the `mcp/` row, the architecture diagram); a CI job for `mcp/` with no network and no key
-- [ ] 5.2 `docs/PROGRESS.md`; `openspec validate add-mcp-server --strict`; archive the change after review
+- [x] 5.1 `mcp/README.md` (what it is, the tools, how to run and connect, security notes, known limits); root `README.md` (the `mcp/` row, the architecture diagram); a CI job for `mcp/` with no network and no key
+- [x] 5.2 `docs/PROGRESS.md`; `openspec validate add-mcp-server --strict`; archive the change after review

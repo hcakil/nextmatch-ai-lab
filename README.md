@@ -88,6 +88,8 @@ flowchart TD
 
   C --> A
   P --> T
+  P --> M["mcp/<br/>read-only MCP server<br/>(same tools, stdio)"]
+  M -.-> X["any MCP client"]
   V --> R["saved run (JSON)<br/>model + prompt version"]
   A -. "optional --trace" .-> L["Langfuse"]
 
@@ -112,7 +114,7 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 | `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 60 recorded live agent runs (30 before and 30 after the search limit). |
 | `openspec/` | The specs behind the code (8 capabilities) and the history of 6 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
-| `mcp/` | An MCP server exposing the agent's tools. **Not started yet** (see Status). |
+| [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
 
 ## Try it
 
@@ -123,12 +125,13 @@ cd evals && uv sync && uv run pytest
 uv run python -m evals agent ../data/synthetic/agent_cases.jsonl ../data/synthetic/agent_runs/baseline
 
 cd ../agent && uv sync && uv run pytest
+cd ../mcp && uv sync && uv run pytest
 uv run python -m agent ../data/synthetic/candidates/cand-001.json        # live run: needs agent/.env (see .env.example)
 ```
 
 ## What CI does, and does not do
 
-CI runs the tests of both projects, scores the draft dataset, and **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
+CI runs the tests of the three projects, scores the draft dataset, and **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
 
 It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model, a prompt version (a hash of the instruction text and the tool descriptions) and a code version (a hash of the parsed code of the graph, the tools, the catalog search, the validation, the prompt module and the answer models), so a recording made with different instructions or different code can be told apart. The 60 runs recorded before the code version existed have none.
 
@@ -141,9 +144,9 @@ It does **not** run the agent: a prompt change that makes the live agent worse i
 
 ## Status and next
 
-Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after.
+Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after, an MCP server with the agent's two tools.
 
-Next: a claim-level check for rationales (probably an LLM judge) and an **MCP server** that exposes the agent's two tools to other clients.
+Next: run the agent against the MCP server and score it with the same answer key; a claim-level check for rationales (probably an LLM judge).
 
 ## How it is built
 
