@@ -112,7 +112,7 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
 | `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 60 recorded live agent runs (30 before and 30 after the search limit). |
-| `openspec/` | The specs behind the code (8 capabilities) and the history of 6 changes, written before the code (OpenSpec). |
+| `openspec/` | The specs behind the code (9 capabilities) and the history of 7 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
 
