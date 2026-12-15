@@ -1,6 +1,6 @@
 ## 1. Project and dependency
 
-- [ ] 1.1 Create `mcp/` as its own uv project with a path dependency on `agent/` (ask before adding the `mcp` dependency; range `>=2.3,<3`); confirm `uv sync --locked` works in a clean checkout and in CI before writing more code. If the path dependency does not resolve, stop and revisit the design
+- [x] 1.1 Create `mcp/` as its own uv project with a path dependency on `agent/` (ask before adding the `mcp` dependency; range `>=2.3,<3`); confirm `uv sync --locked` works in a clean checkout and in CI before writing more code. If the path dependency does not resolve, stop and revisit the design
 
 ## 2. Server with the first tool
 
