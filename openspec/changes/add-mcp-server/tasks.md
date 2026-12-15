@@ -9,8 +9,8 @@
 
 ## 3. Second tool and resource
 
-- [ ] 3.1 `get_program_publications` with a tool error for an unknown id; tests: a program with publications, a program without, an unknown id
-- [ ] 3.2 The catalog resource; tests: it lists every program; the structured content and the JSON text agree for each tool; a catalog entry that reads like an instruction is returned unchanged
+- [x] 3.1 `get_program_publications` with a tool error for an unknown id; tests: a program with publications, a program without, an unknown id
+- [x] 3.2 The catalog resource; tests: it lists every program; the structured content and the JSON text agree for each tool; a catalog entry that reads like an instruction is returned unchanged
 
 ## 4. Real client
 

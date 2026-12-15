@@ -9,14 +9,13 @@ from mcp_server.server import DEFAULT_DATA_DIR
 pytestmark = pytest.mark.anyio
 
 
-async def test_lists_the_search_tool_as_read_only(client):
+async def test_lists_exactly_the_two_tools_each_read_only_with_schemas(client):
     tools = (await client.list_tools()).tools
-    by_name = {tool.name: tool for tool in tools}
-    assert "search_programs" in by_name
-    tool = by_name["search_programs"]
-    assert tool.annotations.read_only_hint is True
-    assert tool.output_schema is not None
-    assert "query" in tool.input_schema["required"]
+    assert sorted(tool.name for tool in tools) == ["get_program_publications", "search_programs"]
+    for tool in tools:
+        assert tool.annotations.read_only_hint is True
+        assert tool.input_schema["required"]
+        assert tool.output_schema is not None
 
 
 async def test_lists_no_prompts(client):
