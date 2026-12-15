@@ -4,8 +4,8 @@
 
 ## 2. Server with the first tool
 
-- [ ] 2.1 A `MCPServer` that starts over stdio, loads the catalog from `--data-dir` (default `data/synthetic`) and stops with the loader's error on a missing or invalid file; log to stderr only; tests with the in-process `Client`: the tool list, and the start-up error
-- [ ] 2.2 `search_programs` with the input validation, the limit and the message field; tests: a match, filters, no match, the limit, empty query, too long, disallowed characters, limit out of range
+- [x] 2.1 A `MCPServer` that starts over stdio, loads the catalog from `--data-dir` (default `data/synthetic`) and stops with the loader's error on a missing or invalid file; log to stderr only; tests with the in-process `Client`: the tool list, and the start-up error
+- [x] 2.2 `search_programs` with the input validation, the limit and the message field; tests: a match, filters, no match, the limit, empty query, too long, disallowed characters, limit out of range
 
 ## 3. Second tool and resource
 
