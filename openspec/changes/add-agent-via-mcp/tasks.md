@@ -1,10 +1,10 @@
 ## 1. Bridge
 
-- [ ] 1.1 `McpCatalog` and the sync bridge in `mcp/`: start the server over stdio with a minimal environment, keep one session, `search` and `publications_for` through it, rebuild the models from structured content, raise `UnknownProgramError` for an unknown id, turn a rejected search into an empty list and count it with the server's message; tests with a real server subprocess (a match, no match, unknown id, a rejected call, the 10-result count) and a test that the server environment holds no model key
+- [x] 1.1 `McpCatalog` and the sync bridge in `mcp/`: start the server over stdio with a minimal environment, keep one session, `search` and `publications_for` through it, rebuild the models from structured content, raise `UnknownProgramError` for an unknown id, turn a rejected search into an empty list and count it with the server's message; tests with a real server subprocess (a match, no match, unknown id, a rejected call, the 10-result count) and a test that the server environment holds no model key
 
 ## 2. Command
 
-- [ ] 2.1 A command in `mcp/` that runs one candidate or a folder of candidates through the bridge with the agent's own `run_agent`, saves with `save_run`, checks inputs and creates the run folder before the first model call, and prints the counts of capped searches and rejected calls; tests with a scripted model; a test that `prompt_version` equals the local one
+- [x] 2.1 A command in `mcp/` that runs one candidate or a folder of candidates through the bridge with the agent's own `run_agent`, saves with `save_run`, checks inputs and creates the run folder before the first model call, and prints the counts of capped searches and rejected calls; tests with a scripted model; a test that `prompt_version` equals the local one
 
 ## 3. Live runs
 
