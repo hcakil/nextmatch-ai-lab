@@ -1,6 +1,6 @@
 ## 1. Project
 
-- [ ] 1.1 Create `chat/` as its own uv project with a path dependency on `agent/` (ask before adding `fastapi` and `uvicorn`, and a test-client dependency if needed); `uv sync --locked` works; update `CLAUDE.md` folder lists after approval
+- [x] 1.1 Create `chat/` as its own uv project with a path dependency on `agent/` (ask before adding `fastapi` and `uvicorn`, and a test-client dependency if needed); `uv sync --locked` works; update `CLAUDE.md` folder lists after approval
 
 ## 2. Conversation logic (no HTTP, no real model)
 
