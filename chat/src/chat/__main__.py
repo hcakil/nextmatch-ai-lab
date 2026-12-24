@@ -7,6 +7,8 @@ from agent.loader import CatalogLoadError
 
 from chat.app import create_app
 from chat.data import DEFAULT_DATA_DIR, load_catalog
+from chat.logs import setup_logging
+from chat.tracing import MissingTracingCredentialsError, build_tracer
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,8 +29,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 2
 
+    try:
+        tracer = build_tracer()
+    except MissingTracingCredentialsError as error:
+        # The message names the missing variables, never their values.
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+    setup_logging()
     # One worker: the sessions live in this process's memory.
-    uvicorn.run(create_app(catalog), host=args.host, port=args.port)
+    uvicorn.run(create_app(catalog, tracer=tracer), host=args.host, port=args.port)
     return 0
 
 
