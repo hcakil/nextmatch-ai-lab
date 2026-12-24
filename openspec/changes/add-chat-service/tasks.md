@@ -6,7 +6,7 @@
 
 - [x] 2.1 The profile with the three visa states, the merge of updates, the missing-field decision and the fixed questions; tests without a model
 - [x] 2.2 The turn step: read the message into updates with a scripted model, ask, run the agent when complete and when a stated part changed, build the reply from the validated result; tests with a scripted model and the real catalog (ask for the visa, ask for both, recommend, nothing fits, no repeat, rerun after a change, two sessions kept apart)
-- [ ] 2.3 Follow-ups: the state tool, the bounded follow-up loop, the id check with the fixed fallback reply; tests (why this one, a program in Ohio, an invented id replaced, tool-call limit)
+- [x] 2.3 Follow-ups: the state tool, the bounded follow-up loop, the id check with the fixed fallback reply; tests (why this one, a program in Ohio, an invented id replaced, tool-call limit)
 
 ## 3. HTTP service
 

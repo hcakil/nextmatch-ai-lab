@@ -3,7 +3,8 @@ from agent.graph import InvalidModelOutputError
 from agent.models import ModelAnswer, RecommendationDraft
 from chat import turn
 from chat.profile import NOT_STATED, QUESTIONS, SPECIALTY, VISA, ProfileUpdate, VisaStatus
-from chat.turn import ANSWER, NEEDS_INFO, RECOMMENDATIONS, Session, TurnReply, run_turn
+from chat.session import ANSWER, NEEDS_INFO, RECOMMENDATIONS, Session, TurnReply
+from chat.turn import run_turn
 
 from .fakes import ScriptedChatModel
 

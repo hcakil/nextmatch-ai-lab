@@ -98,6 +98,19 @@ def question_for(fields: tuple[str, ...]) -> str:
     return QUESTIONS[fields]
 
 
+def describe(profile: Profile) -> str:
+    """The profile as one line of text for a model."""
+    visa = {
+        VisaStatus.UNSET: "not stated",
+        VisaStatus.NONE: "none needed",
+        VisaStatus.REQUIRED: profile.visa_type,
+    }[profile.visa_status]
+    return (
+        f"specialty={profile.specialty or 'not stated'}, visa={visa}, "
+        f"state={profile.preferred_state or 'not stated'}"
+    )
+
+
 def to_candidate(profile: Profile) -> CandidateProfile:
     """The agent's input. Only a complete profile can be turned into one."""
     still_missing = missing(profile)
