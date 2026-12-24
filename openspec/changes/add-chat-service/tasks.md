@@ -10,7 +10,7 @@
 
 ## 3. HTTP service
 
-- [ ] 3.1 `POST /chat` and `GET /health`, input validation, the single error format and its handlers, the session store with its limits and per-session lock; tests with the framework's test client (every status code, turn cap, store full, idle drop with an injected clock, no key gives 503, health without a key)
+- [x] 3.1 `POST /chat` and `GET /health`, input validation, the single error format and its handlers, the session store with its limits and per-session lock; tests with the framework's test client (every status code, turn cap, store full, idle drop with an injected clock, no key gives 503, health without a key)
 - [ ] 3.2 Structured request logs and optional tracing; tests (one log line with the fields and no message text; tracing off needs no credentials)
 
 ## 4. Evaluation

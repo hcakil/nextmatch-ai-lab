@@ -93,7 +93,7 @@ def _read_message(session: Session, message: str, model: BaseChatModel) -> Profi
     messages = [SystemMessage(READ_PROMPT), HumanMessage(_reading_context(session, message))]
     try:
         update = structured.invoke(messages)
-    except Exception as error:
+    except ValueError as error:  # a reply that does not fit the form; a network error is not one
         raise InvalidModelOutputError(f"The model's answer was invalid: {error}") from error
     if not isinstance(update, ProfileUpdate):
         raise InvalidModelOutputError("The model's answer was invalid: no structured answer.")
