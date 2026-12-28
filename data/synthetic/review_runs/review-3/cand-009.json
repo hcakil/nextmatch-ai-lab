@@ -1,0 +1,96 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "Mesa Plains Hospital lists research areas in rural surgical access and emergency general surgery, and its publication (SYN-1013) directly investigates emergency general surgery outcomes in critical access hospitals, which is an exact match for the candidate's background. The candidate does not need a visa, and this program accepts J-1.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      },
+      {
+        "program_id": "PRG-008",
+        "rank": 2,
+        "rationale": "Eastgate University Medical Center conducts surgical outcomes research (PRG-008) and publishes registry outcomes studies (SYN-1011, SYN-1012), representing an adjacent match for outcome studies, though rural critical access hospitals are not mentioned. The candidate does not need a visa, and this program accepts J-1 and H-1B.",
+        "source_ids": [
+          "PRG-008",
+          "SYN-1011",
+          "SYN-1012"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-009",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Mesa Plains Hospital lists research areas in rural surgical access and emergency general surgery, and its publication (SYN-1013) directly investigates emergency general surgery outcomes in critical access hospitals, which is an exact match for the candidate's background.",
+          "verdict": "partly",
+          "quote": "Research areas: rural surgical access, emergency general surgery",
+          "reason": "The evidence shows research areas in rural surgical access and emergency general surgery and the candidate's research background, but does not state that SYN-1013 is a publication of this hospital.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "The candidate does not need a visa, and this program accepts J-1.",
+          "verdict": "partly",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence shows the candidate needs no visa and the program accepts J-1, but the program accepting a J-1 visa is not a fit for a candidate who needs no visa.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-008",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Eastgate University Medical Center conducts surgical outcomes research (PRG-008) and publishes registry outcomes studies (SYN-1011, SYN-1012), representing an adjacent match for outcome studies, though rural critical access hospitals are not mentioned.",
+          "verdict": "partly",
+          "quote": "surgical outcomes research",
+          "reason": "The program conducts surgical outcomes research and the evidence includes registry studies, but rural critical access hospitals are not mentioned; however, the conclusion about rural critical access hospitals missing is supported while the specific phrasing about publication of those exact study types is partly extrapolated.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "The candidate does not need a visa, and this program accepts J-1 and H-1B.",
+          "verdict": "partly",
+          "quote": "Accepted visa types: J-1, H-1B",
+          "reason": "The candidate has no visa need and the program accepts J-1 and H-1B, but accepting visas that the candidate does not need is only partly a fit since it is a neutral fact rather than a targeted advantage.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

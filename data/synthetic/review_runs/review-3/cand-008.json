@@ -1,0 +1,77 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Harborview Children's Hospital matches the Pediatrics specialty and accepts H-1B visas. The program's listed research areas include school-based health programs and its publications (SYN-1007, SYN-1008) focus on school-based adherence and neonatal outcomes, making this an adjacent match to your background in developmental screening and early intervention in primary care clinics.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Pediatrics",
+          "visa": "H-1B",
+          "query": "Pediatrics"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "query": "developmental",
+          "specialty": "Pediatrics"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "primary care",
+          "specialty": "Pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-005",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Harborview Children's Hospital matches the Pediatrics specialty and accepts H-1B visas.",
+          "verdict": "supported",
+          "quote": "Specialty: Pediatrics. Accepted visa types: J-1, H-1B.",
+          "reason": "The evidence states the specialty is Pediatrics and accepted visas include H-1B.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "The program's listed research areas include school-based health programs and its publications (SYN-1007, SYN-1008) focus on school-based adherence and neonatal outcomes, making this an adjacent match to your background in developmental screening and early intervention in primary care clinics.",
+          "verdict": "partly",
+          "quote": "Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+          "reason": "The evidence mentions school-based health programs and lists the cited studies, but the candidate's background is in developmental screening and early intervention in primary care clinics which is only partially matched.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

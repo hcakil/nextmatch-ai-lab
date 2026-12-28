@@ -1,0 +1,32 @@
+{
+  "case_id": "claim-011",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Fictional Mesa Plains Hospital matches your General Surgery specialty and has listed research areas in rural surgical access and emergency general surgery (PRG-009).",
+      "verdict": "unsupported",
+      "quote": "Specialty: General Surgery. ... Research areas: rural surgical access, emergency general surgery",
+      "reason": "The evidence states the program specialty is General Surgery and lists the matching research areas.",
+      "model_verdict": "supported"
+    },
+    {
+      "number": 2,
+      "sentence": "Additionally, its publication record directly covers emergency general surgery outcomes in critical access hospitals (SYN-1013), matching your research background.",
+      "verdict": "partly",
+      "quote": "Emergency general surgery outcomes in critical access hospitals.",
+      "reason": "The evidence shows SYN-1013 covers this topic, but SYN-1013 is an abstract/study rather than a publication record of the program itself.",
+      "model_verdict": null
+    },
+    {
+      "number": 3,
+      "sentence": "It accepts J-1 visas, which fits your need of no visa sponsorship.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "The program accepts J-1 visas, but since the candidate needs no visa sponsorship, a program accepting J-1 does not uniquely fit or apply to that lack of need.",
+      "model_verdict": null
+    }
+  ]
+}

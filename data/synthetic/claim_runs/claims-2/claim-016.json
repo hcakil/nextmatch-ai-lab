@@ -1,0 +1,32 @@
+{
+  "case_id": "claim-016",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Its randomized trial of remote symptom monitoring enrolled 412 adults with chronic heart failure.",
+      "verdict": "supported",
+      "quote": "We randomized 412 adults with chronic heart failure to remote symptom monitoring or usual care.",
+      "reason": "The evidence explicitly states that 412 adults with chronic heart failure were randomized in the trial.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "In that trial, thirty-day readmissions fell by half.",
+      "verdict": "partly",
+      "quote": "Thirty-day readmissions were lower in the monitoring group (11.2% vs 17.8%)",
+      "reason": "The evidence states readmissions dropped from 17.8% to 11.2%, which is a decrease, but not a drop by half.",
+      "model_verdict": null
+    },
+    {
+      "number": 3,
+      "sentence": "The program accepts J-1 visas.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1, H-1B.",
+      "reason": "The program profile confirms that J-1 visas are accepted.",
+      "model_verdict": null
+    }
+  ]
+}

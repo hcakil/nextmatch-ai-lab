@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-022",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "A nurse-led protocol in its outpatient heart failure clinics reached target beta-blocker doses in 64% of patients within 12 weeks.",
+      "verdict": "supported",
+      "quote": "A nurse-led protocol reached target beta-blocker doses in 64% of patients within 12 weeks",
+      "reason": "The evidence directly states that the nurse-led protocol reached this percentage within 12 weeks.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "That is better than physician-only titration at 41%, a gap of 23 percentage points.",
+      "verdict": "supported",
+      "quote": "compared with 41% under physician-only titration",
+      "reason": "The evidence provides the 41% figure for physician-only titration, and 64 minus 41 equals 23 percentage points.",
+      "model_verdict": null
+    }
+  ]
+}

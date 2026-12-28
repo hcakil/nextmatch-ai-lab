@@ -1,0 +1,61 @@
+{
+  "candidate_id": "cand-002",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Harborview Children's Hospital accepts H-1B visas and matches the candidate's research background through its focus on pediatric asthma and school-based health programs. Specifically, publication SYN-1007 evaluates a school-based adherence program for children with persistent asthma, aligning with the candidate's work, while SYN-1008 covers neonatal outcomes as an adjacent area to the candidate's pediatric clinic experience.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "query": "Pediatrics",
+          "specialty": "Pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-005",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Harborview Children's Hospital accepts H-1B visas and matches the candidate's research background through its focus on pediatric asthma and school-based health programs.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B. Tier: 1. Location: Harborview, WA. Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+          "reason": "The evidence confirms the program accepts H-1B visas and has research areas in pediatric asthma and school-based health programs which match the candidate.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Specifically, publication SYN-1007 evaluates a school-based adherence program for children with persistent asthma, aligning with the candidate's work, while SYN-1008 covers neonatal outcomes as an adjacent area to the candidate's pediatric clinic experience.",
+          "verdict": "partly",
+          "quote": "Inhaled corticosteroid adherence and school absence in children with persistent asthma.",
+          "reason": "SYN-1007 aligns with the candidate's work, but SYN-1008 covers neonatal outcomes which is not specifically mentioned in the candidate's pediatric clinic experience evidence.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "candidate_id": "cand-001",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center's research areas directly overlap with your two years of clinical research in heart failure outcomes and remote patient monitoring. Additionally, their published randomized trial on remote symptom monitoring in chronic heart failure (SYN-1001) and nurse-led outpatient heart failure studies (SYN-1002) align closely with your background, and they accept J-1 visas.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "heart failure"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "remote patient monitoring",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-001",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Northvale Medical Center's research areas directly overlap with your two years of clinical research in heart failure outcomes and remote patient monitoring.",
+          "verdict": "supported",
+          "quote": "Research areas: heart failure outcomes, remote patient monitoring",
+          "reason": "The evidence explicitly states the program's research areas and matches them directly to the candidate's research background.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Additionally, their published randomized trial on remote symptom monitoring in chronic heart failure (SYN-1001) and nurse-led outpatient heart failure studies (SYN-1002) align closely with your background, and they accept J-1 visas.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence lists the mentioned study IDs and confirms they accept J-1 visas.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

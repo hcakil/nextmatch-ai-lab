@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-021",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Its pilot trial of smartphone symptom tracking enrolled 96 adults over 12 weeks.",
+      "verdict": "supported",
+      "quote": "In a 12-week pilot with 96 adults, smartphone symptom tracking was feasible",
+      "reason": "The evidence explicitly states the pilot trial lasted 12 weeks and enrolled 96 adults.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "Willowbend is the most competitive psychiatry program in the catalog.",
+      "verdict": "unsupported",
+      "quote": null,
+      "reason": "The evidence states the program tier is 2, but does not provide any information regarding whether it is the most competitive program in the catalog.",
+      "model_verdict": null
+    }
+  ]
+}

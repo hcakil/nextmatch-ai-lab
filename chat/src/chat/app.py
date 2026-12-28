@@ -21,6 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from chat.limits import DemoLimitReached, DemoLimits, client_ip
 from chat.logs import log_request
+from chat.reviewing import ReviewNote
 from chat.store import SessionFull, SessionStore
 from chat.tracing import Tracer
 from chat.turn import run_turn
@@ -54,6 +55,7 @@ class ChatResponse(BaseModel):
     recommendations: list[Recommendation]
     tool_calls: list[str]
     turn: int
+    review: list[ReviewNote] | None = None  # only with CHAT_REVIEW=1
 
 
 class HealthResponse(BaseModel):
@@ -87,6 +89,7 @@ def create_app(
     limits: DemoLimits | None = None,
     trusted_proxy_hops: int = 1,
     cors_origins: list[str] | None = None,
+    review: bool = False,
 ) -> FastAPI:
     app = FastAPI(title="Program Fit chat", redoc_url=None)
     if cors_origins:
@@ -122,7 +125,7 @@ def create_app(
         return response
 
     # Handlers are plain functions: FastAPI runs them in a thread pool, and the graph is synchronous.
-    @app.post("/chat", response_model=ChatResponse)
+    @app.post("/chat", response_model=ChatResponse, response_model_exclude_none=True)
     def chat(body: ChatRequest, request: Request) -> ChatResponse:
         log = request.state.log
         log["session_id"] = body.session_id
@@ -137,7 +140,7 @@ def create_app(
                 raise SessionFull()
             config = tracer.config(body.session_id) if tracer else None
             try:
-                reply = run_turn(entry.session, body.message, model, catalog, config)
+                reply = run_turn(entry.session, body.message, model, catalog, config, review)
             finally:
                 if tracer:
                     tracer.flush()
@@ -158,6 +161,7 @@ def create_app(
             recommendations=reply.recommendations,
             tool_calls=reply.tool_calls,
             turn=turn,
+            review=reply.review,
         )
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)

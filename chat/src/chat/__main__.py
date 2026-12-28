@@ -1,4 +1,5 @@
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -44,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     setup_logging()
-    app = create_app(catalog, tracer=tracer, limits=limits, trusted_proxy_hops=hops, cors_origins=cors_origins_from_env())
+    app = create_app(catalog, tracer=tracer, limits=limits, trusted_proxy_hops=hops, cors_origins=cors_origins_from_env(), review=os.environ.get("CHAT_REVIEW") == "1")
     # One worker: the sessions live in this process's memory.
     uvicorn.run(app, host=args.host, port=args.port, proxy_headers=False)
     return 0

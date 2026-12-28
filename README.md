@@ -12,6 +12,7 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 - Ten synthetic candidates, nine live runs (three before and three after the search limit, three with the agent's tool calls going through the MCP server): the first recommendation was acceptable and no forbidden program was recommended in **90 of 90** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
 - The evals found a real failure: when no program matches, the agent gives the right answer but kept searching, up to 17 tool calls against a budget of 6. A search limit in code and a clearer "no match" message brought that to 4 or fewer in three re-runs, with no other check getting worse. Reading the runs also found a sentence with wrong reasoning that every check passed (see [Results](#results)).
 - A chat service on top of the agent (FastAPI, Docker): it asks for a missing specialty or visa need, runs the agent, and answers follow-up questions; four scripted conversations were run live and are scored offline, and CI builds the image.
+- A reviewer agent and a supervisor graph (`review/`): the reviewer checks each sentence of a recommendation's rationale against the evidence behind it. On a hand-labeled key of 50 sentences it flagged 12 of 14 bad ones in each of three live runs, including the `cand-009` visa sentence every time, and it also flagged about one in five true ones.
 - CI replays the recorded runs and conversations against an answer key, with no model call and no API key.
 
 ## Results
@@ -157,9 +158,10 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
 | `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, 90 recorded live agent runs (30 before the search limit, 30 after it, 30 with the tool calls going through the MCP server), and 4 scripted conversations with one recorded live run. |
-| `openspec/` | The specs behind the code (14 capabilities) and the history of 9 changes, written before the code (OpenSpec). |
+| `openspec/` | The specs behind the code and the history of the changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
+| [`review/`](review/README.md) | Supervisor graph (LangGraph) with two specialists: the Program Fit Agent and a reviewer that gives each sentence of a rationale a verdict (supported, partly, unsupported) with a quote, rules checked in code, scored on a hand-labeled claim key. |
 | [`chat/`](chat/README.md) | Conversation service on the agent: a profile built over turns, fixed questions for a missing specialty or visa, the agent's recommendations with sources, follow-ups checked for made-up ids. FastAPI, in-memory sessions, JSON logs, Docker image, optional Langfuse tracing. |
 
 ## Try it live

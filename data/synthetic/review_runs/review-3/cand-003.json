@@ -1,0 +1,33 @@
+{
+  "candidate_id": "cand-003",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [],
+    "rejected": [],
+    "reason": "No residency programs fit this candidate. The candidate's target specialty is Dermatology, but the search returned no dermatology programs, and none of the available programs match the candidate's research background in inflammatory skin disease and teledermatology.",
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Dermatology",
+          "specialty": "Dermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "inflammatory skin disease teledermatology"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "skin"
+        }
+      }
+    ]
+  },
+  "review": []
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-013",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "The program is an adjacent match, focusing on surgical outcomes research and trauma systems (publication SYN-1012), though it does not explicitly mention rural critical access hospitals.",
+      "verdict": "partly",
+      "quote": "surgical outcomes research, and trauma systems",
+      "reason": "The evidence mentions surgical outcomes research and trauma systems, but does not state it is an adjacent match or mention publication SYN-1012 in relation to the program.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "It accepts J-1 and H-1B visas, which accommodates your lack of visa sponsorship needs.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1, H-1B",
+      "reason": "The program accepts J-1 and H-1B visas, and the candidate needs no visa, but having visa options is not a reason that fits a candidate who requires no visa.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 **
 !agent/pyproject.toml
 !agent/src
+!review/pyproject.toml
+!review/src
 !chat/pyproject.toml
 !chat/uv.lock
 !chat/src

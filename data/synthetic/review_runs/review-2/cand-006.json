@@ -1,0 +1,104 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "Program PRG-010 accepts H-1B visas and features research directly matching your background in stroke recovery. Publication SYN-1014 investigates intensive blood pressure control and recovery after ischemic stroke, which directly aligns with your research background in stroke rehabilitation and blood pressure management.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      },
+      {
+        "program_id": "PRG-011",
+        "rank": 2,
+        "rationale": "Program PRG-011 accepts H-1B visas and is an adjacent match. Its research areas include movement disorders, dementia care pathways, and telemedicine neurology, and publication SYN-1016 focuses on telemedicine follow-up for Parkinson disease. It does not mention stroke rehabilitation or blood pressure management.",
+        "source_ids": [
+          "PRG-011",
+          "SYN-1016"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Neurology",
+          "query": "Neurology",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-011"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-010",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Program PRG-010 accepts H-1B visas and features research directly matching your background in stroke recovery.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B",
+          "reason": "The program accepts H-1B visas and includes stroke recovery research which matches the candidate's background.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Publication SYN-1014 investigates intensive blood pressure control and recovery after ischemic stroke, which directly aligns with your research background in stroke rehabilitation and blood pressure management.",
+          "verdict": "supported",
+          "quote": "Intensive blood pressure control and recovery after ischemic stroke.",
+          "reason": "The publication topic and findings match the candidate's research background.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-011",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Program PRG-011 accepts H-1B visas and is an adjacent match.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: H-1B",
+          "reason": "The evidence shows the program accepts H-1B visas.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Its research areas include movement disorders, dementia care pathways, and telemedicine neurology, and publication SYN-1016 focuses on telemedicine follow-up for Parkinson disease.",
+          "verdict": "supported",
+          "quote": "Research areas: movement disorders, dementia care pathways, and telemedicine neurology.",
+          "reason": "The evidence lists these exact research areas for the program and publication SYN-1016 focuses on telemedicine follow-up for Parkinson disease.",
+          "model_verdict": null
+        },
+        {
+          "number": 3,
+          "sentence": "It does not mention stroke rehabilitation or blood pressure management.",
+          "verdict": "supported",
+          "quote": "Research areas: movement disorders, dementia care pathways, and telemedicine neurology.",
+          "reason": "The evidence does not mention stroke rehabilitation or blood pressure management among the program's research areas.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

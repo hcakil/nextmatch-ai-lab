@@ -1,0 +1,32 @@
+{
+  "case_id": "claim-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "The candidate has a research background in outcomes of emergency general surgery in rural critical access hospitals.",
+      "verdict": "supported",
+      "quote": "Outcomes of emergency general surgery in rural critical access hospitals.",
+      "reason": "The candidate profile explicitly states this research background.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "Program PRG-009 lists research areas in rural surgical access and emergency general surgery, and its publication SYN-1013 directly investigates emergency general surgery outcomes in critical access hospitals.",
+      "verdict": "supported",
+      "quote": "Research areas: rural surgical access, emergency general surgery",
+      "reason": "The program description matches the stated research areas and publication topic.",
+      "model_verdict": null
+    },
+    {
+      "number": 3,
+      "sentence": "The candidate does not need a visa, and the program accepts J-1 visas.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "The candidate does not need a visa, and while the program accepts J-1, this acceptance is irrelevant since the candidate has no visa need.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "PRG-005 is a Pediatrics program that accepts H-1B visas. Its research areas include pediatric asthma, neonatal outcomes, and school-based health programs, and its publications cover school-based adherence and neonatal outcomes. The candidate's background in developmental screening and early intervention in primary care clinics is an adjacent or partial match as it is not explicitly mentioned in the program's research areas or abstracts.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007",
+          "SYN-1008"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "query": "Pediatrics",
+          "specialty": "Pediatrics"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "H-1B",
+          "specialty": "Pediatrics",
+          "query": "developmental"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "primary care",
+          "specialty": "Pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-005",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "PRG-005 is a Pediatrics program that accepts H-1B visas.",
+          "verdict": "supported",
+          "quote": "Specialty: Pediatrics. Accepted visa types: J-1, H-1B.",
+          "reason": "The evidence shows that PRG-005 is a Pediatrics program and accepts H-1B visas.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Its research areas include pediatric asthma, neonatal outcomes, and school-based health programs, and its publications cover school-based adherence and neonatal outcomes.",
+          "verdict": "supported",
+          "quote": "Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+          "reason": "The evidence lists these research areas and includes publications on school-based adherence and neonatal outcomes.",
+          "model_verdict": null
+        },
+        {
+          "number": 3,
+          "sentence": "The candidate's background in developmental screening and early intervention in primary care clinics is an adjacent or partial match as it is not explicitly mentioned in the program's research areas or abstracts.",
+          "verdict": "unsupported",
+          "quote": null,
+          "reason": "The evidence does not mention developmental screening or early intervention research in the program's areas.",
+          "model_verdict": "supported"
+        }
+      ]
+    }
+  ]
+}

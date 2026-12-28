@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "PRG-005 is a Pediatrics program that accepts H-1B visas and conducts research in child health.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1, H-1B.",
+      "reason": "The evidence confirms the program is in Pediatrics, accepts H-1B visas, and conducts pediatric research.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "The candidate's background in developmental screening and early intervention research in primary care is an adjacent or partial match to the program's broader focus on pediatric health interventions and school-based health programs.",
+      "verdict": "supported",
+      "quote": "Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+      "reason": "The candidate has research in early intervention and primary care, which partially matches the program's focus on school-based health programs and pediatric health.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "Willowbend Behavioral Health Center accepts J-1 visas and its research areas directly overlap with the candidate's background in depression treatment, community psychiatry, and digital mental health tools. Publications SYN-1017 and SYN-1018 align with the candidate's volunteer work in community mental health centers and pilot work on smartphone symptom tracking for depression.",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      },
+      {
+        "program_id": "PRG-013",
+        "rank": 2,
+        "rationale": "Stonebridge Medical College accepts J-1 visas and offers psychiatry residency, making it visa-eligible. Its research areas and publication SYN-1019 focus on addiction medicine and consultation-liaison psychiatry, which provides an adjacent match to the candidate's clinical interests, though not a direct overlap with digital tracking or community centers.",
+        "source_ids": [
+          "PRG-013",
+          "SYN-1019"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "specialty": "Psychiatry",
+          "query": "Psychiatry"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-012",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Willowbend Behavioral Health Center accepts J-1 visas and its research areas directly overlap with the candidate's background in depression treatment, community psychiatry, and digital mental health tools.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence explicitly states the program accepts J-1 visas and covers depression treatment, community psychiatry, and digital mental health tools which matches the candidate's background.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Publications SYN-1017 and SYN-1018 align with the candidate's volunteer work in community mental health centers and pilot work on smartphone symptom tracking for depression.",
+          "verdict": "supported",
+          "quote": "A stepped-care model for depression in community mental health centers.",
+          "reason": "The publications align with the candidate's volunteer work in community mental health centers and pilot work on smartphone symptom tracking for depression.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-013",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Stonebridge Medical College accepts J-1 visas and offers psychiatry residency, making it visa-eligible.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence explicitly confirms the program accepts J-1 visas and is a psychiatry residency.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Its research areas and publication SYN-1019 focus on addiction medicine and consultation-liaison psychiatry, which provides an adjacent match to the candidate's clinical interests, though not a direct overlap with digital tracking or community centers.",
+          "verdict": "partly",
+          "quote": "Research areas: addiction medicine, trauma-informed care, and consultation-liaison psychiatry.",
+          "reason": "While the evidence lists addiction medicine and consultation-liaison psychiatry as research areas, publication SYN-1019 is about buprenorphine initiation and does not explicitly tie back to the program's research areas in the provided evidence.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

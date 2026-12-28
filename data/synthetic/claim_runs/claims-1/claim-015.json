@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-015",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "PRG-002 is an Internal Medicine program that accepts J-1 visas, matching the candidate's specialty and visa needs.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "The evidence confirms the program is in Internal Medicine and accepts J-1 visas.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "Its research areas and publications focus on diabetes care and health disparities, representing an adjacent match to the candidate's general internal medicine background.",
+      "verdict": "partly",
+      "quote": "Research areas: diabetes care delivery, primary care quality improvement, and health disparities.",
+      "reason": "While the evidence lists diabetes care delivery and health disparities as research areas, the candidate's background is specifically in cardiac rehabilitation and arrhythmia research rather than general internal medicine.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "Fictional Brightwater Neurological Institute accepts H-1B visas and matches your target specialty of Neurology. Its research areas include stroke recovery (PRG-010), and publication SYN-1014 specifically investigates intensive blood pressure control and recovery after ischemic stroke, which directly aligns with your research background.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Neurology",
+          "query": "Neurology",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-010",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Fictional Brightwater Neurological Institute accepts H-1B visas and matches your target specialty of Neurology.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B",
+          "reason": "The evidence confirms the program accepts H-1B visas and is a Neurology specialty.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Its research areas include stroke recovery (PRG-010), and publication SYN-1014 specifically investigates intensive blood pressure control and recovery after ischemic stroke, which directly aligns with your research background.",
+          "verdict": "supported",
+          "quote": "Research areas: stroke recovery",
+          "reason": "The program's research areas include stroke recovery which matches the candidate's research background.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

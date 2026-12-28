@@ -1,0 +1,121 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Northvale Medical Center accepts J-1 visas and its research areas include heart failure outcomes, which is an adjacent match to your cardiology background in cardiac rehabilitation and arrhythmia research. Furthermore, its publications cover chronic heart failure trials and outpatient care protocols.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "Lakeshire University Hospital accepts J-1 visas and offers Internal Medicine, but its research areas are focused on diabetes care delivery, primary care quality improvement, and health disparities. This represents only a partial, indirect match to your cardiology and arrhythmia background.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "visa": "J-1",
+          "query": "cardiac"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "arrhythmia",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiology",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-001",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Northvale Medical Center accepts J-1 visas and its research areas include heart failure outcomes, which is an adjacent match to your cardiology background in cardiac rehabilitation and arrhythmia research.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence shows Northvale Medical Center accepts J-1 visas and includes heart failure outcomes in its research areas, which aligns with the candidate's cardiology and arrhythmia background.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Furthermore, its publications cover chronic heart failure trials and outpatient care protocols.",
+          "verdict": "supported",
+          "quote": "Remote symptom monitoring and thirty-day readmissions in chronic heart failure",
+          "reason": "The evidence publications cover chronic heart failure trials and outpatient care protocols.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-002",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Lakeshire University Hospital accepts J-1 visas and offers Internal Medicine, but its research areas are focused on diabetes care delivery, primary care quality improvement, and health disparities.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1. Tier: 2. Location: Lakeshire, MN. Research areas: diabetes care delivery, primary care quality improvement, and health disparities.",
+          "reason": "The evidence confirms the hospital accepts J-1 visas, offers Internal Medicine, and focuses its research on diabetes care delivery, primary care quality improvement, and health disparities.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "This represents only a partial, indirect match to your cardiology and arrhythmia background.",
+          "verdict": "supported",
+          "quote": "Research areas: diabetes care delivery, primary care quality improvement, and health disparities.",
+          "reason": "The candidate has a background in cardiac rehabilitation and arrhythmia, while the program's research areas are in diabetes, primary care, and health disparities, representing a partial and indirect match.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

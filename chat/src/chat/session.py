@@ -31,3 +31,4 @@ class TurnReply:
     tool_calls: list[str] = field(default_factory=list)
     rejected: int = 0  # recommendations the agent's validation dropped (logged, never shown)
     unverified_ids: list[str] = field(default_factory=list)  # ids that failed the check of a follow-up
+    review: list | None = None  # ReviewNote items; None when the review is off or failed

@@ -49,6 +49,25 @@ jobs:
           ../data/synthetic/chat_runs
           --output chat-results.json
 
+      # Replays one committed live run of the reviewer over the claim key; no model
+      # is called. Exit code 1 (the cand-009 visa sentence not flagged, or a case without a run) fails the job;
+      # recall, false alarms and exact agreement only report.
+      - name: Score the saved reviewer run
+        run: >
+          uv run python -m evals review
+          ../data/synthetic/claim_cases.jsonl
+          ../data/synthetic/claim_runs/claims-1
+          --output claim-results.json
+
+      # Replays one committed live run of the supervisor (agent, then reviewer) on the ten candidates against
+      # the same answer key as the agent runs.
+      - name: Score the saved supervised run
+        run: >
+          uv run python -m evals agent
+          ../data/synthetic/agent_cases.jsonl
+          ../data/synthetic/review_runs/review-1
+          --output review-results.json
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
@@ -58,6 +77,8 @@ jobs:
             evals/results.json
             evals/agent-results.json
             evals/chat-results.json
+            evals/claim-results.json
+            evals/review-results.json
           if-no-files-found: ignore
 
   # The agent tests use a scripted model: no API key, no network, no cost.
@@ -97,6 +118,24 @@ jobs:
       - name: Run tests
         run: uv run pytest
 
+  # The review tests use a scripted model: no key, no network, no cost.
+  review:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: review
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
+
   # The chat tests use a scripted model: no API key, no network, no cost. The image is built and started
   # without a key, and only /health is called (it makes no model call).
   chat:
@@ -115,7 +154,7 @@ jobs:
         run: uv run pytest
         working-directory: chat
 
-      # The build context is the repository root: the image needs agent/ and data/synthetic/.
+      # The build context is the repository root: the image needs agent/, review/ and data/synthetic/.
       - name: Build the image
         run: docker build -f chat/Dockerfile -t program-fit-chat .
 

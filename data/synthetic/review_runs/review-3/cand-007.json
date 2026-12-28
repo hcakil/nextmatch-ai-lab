@@ -1,0 +1,113 @@
+{
+  "candidate_id": "cand-007",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-012",
+        "rank": 1,
+        "rationale": "This program is the best match. Its research areas include depression treatment, community psychiatry, and digital mental health tools [PRG-012]. Its publications directly overlap with the candidate's background, featuring a pilot trial on smartphone-based symptom tracking in major depressive disorder [SYN-1018] and a model evaluated in community mental health centers [SYN-1017]. It accepts J-1 visas [PRG-012].",
+        "source_ids": [
+          "PRG-012",
+          "SYN-1017",
+          "SYN-1018"
+        ]
+      },
+      {
+        "program_id": "PRG-013",
+        "rank": 2,
+        "rationale": "This program accepts J-1 visas [PRG-013] and is in psychiatry, but its research areas and publication focus on addiction medicine, trauma-informed care, and buprenorphine initiation in the emergency department [PRG-013, SYN-1019]. It does not mention the candidate's specific topics of depression or smartphone symptom tracking in its text, making it an adjacent match.",
+        "source_ids": [
+          "PRG-013",
+          "SYN-1019"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "Psychiatry",
+          "specialty": "Psychiatry"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-012"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-013"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-012",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "This program is the best match.",
+          "verdict": "unsupported",
+          "quote": null,
+          "reason": "The evidence does not state that this program is the best match.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Its research areas include depression treatment, community psychiatry, and digital mental health tools [PRG-012].",
+          "verdict": "supported",
+          "quote": "Research areas: depression treatment, community psychiatry, and digital mental health tools.",
+          "reason": "The evidence explicitly lists these exact research areas for the program.",
+          "model_verdict": null
+        },
+        {
+          "number": 3,
+          "sentence": "Its publications directly overlap with the candidate's background, featuring a pilot trial on smartphone-based symptom tracking in major depressive disorder [SYN-1018] and a model evaluated in community mental health centers [SYN-1017].",
+          "verdict": "partly",
+          "quote": "Smartphone-based symptom tracking in major depressive disorder: a pilot trial.",
+          "reason": "The evidence shows matching literature, but does not show that these publications belong to the program itself.",
+          "model_verdict": null
+        },
+        {
+          "number": 4,
+          "sentence": "It accepts J-1 visas [PRG-012].",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1.",
+          "reason": "The program description confirms it accepts J-1 visas.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-013",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "This program accepts J-1 visas [PRG-013] and is in psychiatry, but its research areas and publication focus on addiction medicine, trauma-informed care, and buprenorphine initiation in the emergency department [PRG-013, SYN-1019].",
+          "verdict": "partly",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence shows J-1 acceptance and psychiatry, and research areas of addiction medicine, trauma-informed care, and consultation-liaison psychiatry. However, buprenorphine initiation in the emergency department comes from SYN-1019, not PRG-013's research areas.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "It does not mention the candidate's specific topics of depression or smartphone symptom tracking in its text, making it an adjacent match.",
+          "verdict": "unsupported",
+          "quote": null,
+          "reason": "The evidence does not mention depression or smartphone symptom tracking anywhere in PRG-013's description.",
+          "model_verdict": "supported"
+        }
+      ]
+    }
+  ]
+}

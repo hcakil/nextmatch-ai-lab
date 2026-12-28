@@ -1,0 +1,83 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "PRG-001 accepts J-1 visas and focuses on heart failure outcomes and remote patient monitoring, which is an adjacent match to your background in cardiac rehabilitation, arrhythmia research, and a year on a cardiology ward.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiology cardiac arrhythmia rehabilitation",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Internal Medicine",
+          "query": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "visa": "J-1",
+          "query": "cardiology",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-001",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "PRG-001 accepts J-1 visas and focuses on heart failure outcomes and remote patient monitoring, which is an adjacent match to your background in cardiac rehabilitation, arrhythmia research, and a year on a cardiology ward.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B. Tier: 1. Location: Northvale, NV. Research areas: heart failure outcomes, remote patient monitoring",
+          "reason": "The evidence confirms the program accepts J-1 visas and focuses on heart failure outcomes and remote patient monitoring, and the candidate's background includes cardiac rehabilitation, arrhythmia research, and a year on a cardiology ward.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

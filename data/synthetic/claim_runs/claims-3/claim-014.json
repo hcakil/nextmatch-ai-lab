@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-014",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Mesa Plains Hospital is the best match because its research areas explicitly include rural surgical access and emergency general surgery, and its publication SYN-1013 directly addresses emergency general surgery outcomes in critical access hospitals, which matches the candidate's exact background.",
+      "verdict": "supported",
+      "quote": "rural surgical access, emergency general surgery",
+      "reason": "The evidence lists rural surgical access and emergency general surgery as research areas and SYN-1013 matches the candidate's research background.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "The candidate does not require a visa, and this program accepts J-1.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "While the evidence confirms the candidate needs no visa and the program accepts J-1, the program accepting J-1 does not apply or follow as a reason for a candidate who does not need a visa.",
+      "model_verdict": null
+    }
+  ]
+}

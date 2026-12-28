@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-010",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Mesa Plains Hospital explicitly includes rural surgical access and emergency general surgery in its research areas and published a study on emergency general surgery outcomes in critical access hospitals, which directly matches your research background.",
+      "verdict": "partly",
+      "quote": "Research areas: rural surgical access, emergency general surgery, and surgical education.",
+      "reason": "The program's research areas match the candidate, but the evidence does not state that the hospital published the study on emergency general surgery outcomes.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "It accepts J-1 visas, which fits your lack of visa needs.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "The program accepts J-1 visas, but since the candidate has no visa needs, a J-1 visa acceptance is not a fit factor.",
+      "model_verdict": null
+    }
+  ]
+}

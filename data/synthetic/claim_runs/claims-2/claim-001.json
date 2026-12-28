@@ -1,0 +1,16 @@
+{
+  "case_id": "claim-001",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "PRG-001 features research areas and publications directly matching your two years of clinical research on heart failure outcomes and remote patient monitoring, and it accepts J-1 visas.",
+      "verdict": "supported",
+      "quote": "Research areas: heart failure outcomes, remote patient monitoring, and nurse-led care models.",
+      "reason": "The evidence states that the program features research areas in heart failure outcomes and remote patient monitoring, and accepts J-1 visas, which matches the candidate's profile.",
+      "model_verdict": null
+    }
+  ]
+}

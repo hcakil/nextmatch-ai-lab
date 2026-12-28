@@ -12,10 +12,12 @@ COPY --from=ghcr.io/astral-sh/uv:0.12.3 /uv /usr/local/bin/uv
 RUN useradd --create-home app && mkdir /app && chown app /app
 USER app
 
-# Same folder layout as the repository: chat/ finds agent/ at ../agent and the catalog in data/synthetic/.
+# Same folder layout as the repository: chat/ finds agent/ and review/ at ../agent and ../review and the catalog in data/synthetic/.
 WORKDIR /app
 COPY --chown=app agent/pyproject.toml agent/pyproject.toml
 COPY --chown=app agent/src agent/src
+COPY --chown=app review/pyproject.toml review/pyproject.toml
+COPY --chown=app review/src review/src
 COPY --chown=app chat/pyproject.toml chat/uv.lock chat/
 COPY --chown=app chat/src chat/src
 COPY --chown=app data/synthetic data/synthetic

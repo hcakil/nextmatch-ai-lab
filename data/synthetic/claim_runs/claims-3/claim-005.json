@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-005",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Fictional Oakdale University Hospital accepts H-1B visas and provides training in Neurology, making it a visa and specialty match.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: H-1B",
+      "reason": "The evidence confirms the program accepts H-1B visas and is in Neurology.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "However, its research areas and publications focus on movement disorders, dementia, and telemedicine rather than stroke or blood pressure management, making this an adjacent or partial match.",
+      "verdict": "supported",
+      "quote": "Research areas: movement disorders, dementia care pathways, and telemedicine neurology.",
+      "reason": "The evidence lists research areas that do not include stroke or blood pressure management.",
+      "model_verdict": null
+    }
+  ]
+}

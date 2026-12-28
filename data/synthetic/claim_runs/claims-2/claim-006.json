@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Willowbend Behavioral Health Center accepts J-1 visas and lists research areas in depression treatment, community psychiatry, and digital mental health tools.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1. Tier: 2. Location: Willowbend, OR. Research areas: depression treatment, community psychiatry, and digital mental health tools.",
+      "reason": "The evidence explicitly confirms that the program accepts J-1 visas and includes research areas in depression treatment, community psychiatry, and digital mental health tools.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "Publications SYN-1017 and SYN-1018 directly cover community mental health center depression interventions and a smartphone-based symptom tracking pilot trial, matching the candidate's volunteer experience and research background.",
+      "verdict": "supported",
+      "quote": "A stepped-care model for depression in community mental health centers.",
+      "reason": "The publications SYN-1017 and SYN-1018 cover community mental health center depression interventions and a smartphone pilot, which directly matches the candidate's background.",
+      "model_verdict": null
+    }
+  ]
+}

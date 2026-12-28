@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-006",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-010",
+        "rank": 1,
+        "rationale": "Fictional Brightwater Neurological Institute's research areas include stroke recovery, and its publication SYN-1014 investigates intensive blood pressure control and recovery after ischemic stroke, which directly matches the candidate's background. It also accepts H-1B visas.",
+        "source_ids": [
+          "PRG-010",
+          "SYN-1014"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Neurology",
+          "visa": "H-1B",
+          "query": "Neurology"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-010"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-011"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-010",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Fictional Brightwater Neurological Institute's research areas include stroke recovery, and its publication SYN-1014 investigates intensive blood pressure control and recovery after ischemic stroke, which directly matches the candidate's background.",
+          "verdict": "supported",
+          "quote": "Research areas: stroke recovery",
+          "reason": "The evidence states the program's research areas include stroke recovery, matching the candidate's background.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "It also accepts H-1B visas.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B.",
+          "reason": "The evidence explicitly lists H-1B as an accepted visa type, matching the candidate's visa need.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

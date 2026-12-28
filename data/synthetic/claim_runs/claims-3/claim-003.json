@@ -1,0 +1,32 @@
+{
+  "case_id": "claim-003",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "The candidate has a research background in cardiac rehabilitation and arrhythmia research, alongside a year on a cardiology ward.",
+      "verdict": "supported",
+      "quote": "Research background: Cardiac rehabilitation and arrhythmia research; one year on a cardiology ward.",
+      "reason": "The candidate profile explicitly states this research background and experience.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "Program PRG-001 includes heart failure outcomes in its research areas and lists publications on chronic heart failure and remote symptom monitoring (SYN-1001) as well as heart failure clinic therapies (SYN-1002), representing an adjacent match for cardiac research.",
+      "verdict": "supported",
+      "quote": "Research areas: heart failure outcomes, remote patient monitoring, and nurse-led care models.",
+      "reason": "Program PRG-001 lists heart failure outcomes and the cited publications match the program's research areas.",
+      "model_verdict": null
+    },
+    {
+      "number": 3,
+      "sentence": "The program also accepts the candidate's required J-1 visa.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1, H-1B",
+      "reason": "The program accepts J-1 visas, which matches the candidate's requirement.",
+      "model_verdict": null
+    }
+  ]
+}

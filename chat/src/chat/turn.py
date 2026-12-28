@@ -21,6 +21,7 @@ from chat.profile import (
     to_candidate,
 )
 from chat.reply import recommendation_reply
+from chat.reviewing import note_text, review_notes
 from chat.session import NEEDS_INFO, RECOMMENDATIONS, Session, TurnReply
 
 READ_PROMPT = """You read one message from a candidate who is looking for a residency program.
@@ -41,28 +42,29 @@ def run_turn(
     model: BaseChatModel,
     catalog: Catalog,
     config: RunnableConfig | None = None,
+    review: bool = False,
 ) -> TurnReply:
     update = _map_specialty(_read_message(session, message, model), catalog)
     session.profile = merge(session.profile, update)
 
-    reply = _decide(session, message, model, catalog, config)
+    reply = _decide(session, message, model, catalog, config, review)
 
     session.history.append(("user", message))
     session.history.append(("assistant", reply.reply))
     return reply
 
 
-def _decide(session, message, model, catalog, config) -> TurnReply:
+def _decide(session, message, model, catalog, config, review=False) -> TurnReply:
     profile = session.profile
     fields = missing(profile)
     if fields:
         return TurnReply(status=NEEDS_INFO, reply=question_for(fields), missing=fields)
     if session.recommended_for is None or _changed(session.recommended_for, profile):
-        return _recommend(session, model, catalog, config)
+        return _recommend(session, model, catalog, config, review)
     return follow_up(session, message, model, catalog, config)
 
 
-def _recommend(session, model, catalog, config) -> TurnReply:
+def _recommend(session, model, catalog, config, review=False) -> TurnReply:
     profile = session.profile
     result = run_agent(to_candidate(profile), catalog, model, config)
     session.recommended_for = profile
@@ -70,12 +72,14 @@ def _recommend(session, model, catalog, config) -> TurnReply:
     for item in result.recommendations:
         session.seen_ids.add(item.program_id)
         session.seen_ids.update(item.source_ids)
+    notes = review_notes(result, to_candidate(profile), catalog, model, config) if review and result.recommendations else None
     return TurnReply(
         status=RECOMMENDATIONS,
-        reply=recommendation_reply(result, catalog),
+        reply=recommendation_reply(result, catalog) + note_text(notes or []),
         recommendations=result.recommendations,
         tool_calls=[call.name for call in result.tool_calls],
         rejected=len(result.rejected),
+        review=notes,
     )
 
 

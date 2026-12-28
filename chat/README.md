@@ -89,6 +89,8 @@ To play the four scripted conversations against a running service (for example t
 
 A turn counts when the request passed validation, before the model is called, so a failed model call still counts. When a limit is reached the answer is `429` with code `demo_limit_reached`, a message saying which limit and when it restarts, and a `Retry-After` header. IP addresses are counters in memory and are never logged. The counters restart when the service restarts or sleeps (Render's free plan sleeps after about 15 minutes idle), so the daily cap is a best effort: the key's own quota in Google AI Studio is the last line of defense.
 
+**Review of recommendations (optional).** With `CHAT_REVIEW=1` the service runs the reviewer from `review/` on each recommendation turn and adds a line to the reply for every sentence that is not supported, plus a `review` field in the response with the verdict and the reviewer's reason. The recommendations themselves are unchanged. If the reviewer fails the turn still succeeds (the failure is logged by its type only). It is off by default and off on the public demo: it flagged about one in five true sentences in `review/README.md`, which is too noisy to show to every visitor.
+
 ## What was checked
 
 - **Tests** (`uv run pytest`, 168 tests, no network, no key, no model): the profile and its merge rules, every turn type with a scripted model and the real catalog, follow-ups and the id check, every status code and error shape, the limits of the session store with an injected clock, the logs (no message text in any line), tracing on and off. The scripted model means these tests check the code, not what Gemini does with a message.

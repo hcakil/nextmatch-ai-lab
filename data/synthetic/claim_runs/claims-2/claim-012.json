@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-012",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "The program's research areas include rural surgical access and emergency general surgery, and publication SYN-1013 specifically studies emergency general surgery outcomes in critical access hospitals, which directly matches your background.",
+      "verdict": "supported",
+      "quote": "Research areas: rural surgical access, emergency general surgery",
+      "reason": "The evidence shows the program has research areas in rural surgical access and emergency general surgery, and the candidate's background matches this.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "It accepts J-1 visas, satisfying your requirement since you need no visa sponsorship.",
+      "verdict": "partly",
+      "quote": "Accepted visa types: J-1.",
+      "reason": "The program accepts J-1 visas, but the candidate needing no visa does not make J-1 sponsorship a relevant satisfaction of a requirement.",
+      "model_verdict": null
+    }
+  ]
+}

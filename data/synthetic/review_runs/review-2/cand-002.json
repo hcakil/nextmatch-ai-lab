@@ -1,0 +1,68 @@
+{
+  "candidate_id": "cand-002",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Fictional Harborview Children's Hospital matches your Pediatrics specialty and accepts H-1B visas. Furthermore, its research areas include pediatric asthma and school-based health programs, which directly match your research background in childhood asthma and school-based programs. This is further supported by publication SYN-1007 on school-based asthma programs.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Pediatrics",
+          "visa": "H-1B",
+          "query": "pediatrics"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-005",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Fictional Harborview Children's Hospital matches your Pediatrics specialty and accepts H-1B visas.",
+          "verdict": "supported",
+          "quote": "Specialty: Pediatrics. Accepted visa types: J-1, H-1B.",
+          "reason": "The evidence confirms the program is in Pediatrics and accepts H-1B visas.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "Furthermore, its research areas include pediatric asthma and school-based health programs, which directly match your research background in childhood asthma and school-based programs.",
+          "verdict": "supported",
+          "quote": "Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+          "reason": "The evidence shows matching research areas for pediatric asthma and school-based health programs compared to the candidate's background.",
+          "model_verdict": null
+        },
+        {
+          "number": 3,
+          "sentence": "This is further supported by publication SYN-1007 on school-based asthma programs.",
+          "verdict": "supported",
+          "quote": "A school-based adherence program reduced asthma-related absences by 2.1 days per child per year in 31 elementary schools.",
+          "reason": "Publication SYN-1007 discusses a school-based asthma program as shown in the evidence.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

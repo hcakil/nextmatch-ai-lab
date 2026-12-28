@@ -11,6 +11,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from langchain_core.runnables import RunnableLambda
+from review.models import ReviewDraft
 
 
 class ScriptedChatModel(BaseChatModel):
@@ -20,6 +21,8 @@ class ScriptedChatModel(BaseChatModel):
     position: int = 0
     update_position: int = 0
     agent_runs: int = 0  # how many times the agent asked for its structured answer
+    drafts: list[Any] = []  # ReviewDraft, or an Exception to raise, one per reviewed recommendation
+    draft_position: int = 0
     seen: list[Any] = []  # the messages of every plain model call (the agent's tool loop)
 
     @property
@@ -46,6 +49,17 @@ class ScriptedChatModel(BaseChatModel):
                 return item
 
             return RunnableLambda(read)
+
+        if schema is ReviewDraft:
+
+            def review(_messages):
+                item = self.drafts[self.draft_position]
+                self.draft_position += 1
+                if isinstance(item, Exception):
+                    raise item
+                return item
+
+            return RunnableLambda(review)
 
         def produce(_messages):
             self.position = 0

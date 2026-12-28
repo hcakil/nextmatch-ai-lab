@@ -1,0 +1,89 @@
+{
+  "candidate_id": "cand-004",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-001",
+        "rank": 1,
+        "rationale": "Fictional Northvale Medical Center accepts J-1 visas and lists research in heart failure outcomes, which provides an adjacent match to your background in cardiac rehabilitation and arrhythmia research, supported by program publications on chronic heart failure.",
+        "source_ids": [
+          "PRG-001",
+          "SYN-1001",
+          "SYN-1002"
+        ]
+      },
+      {
+        "program_id": "PRG-002",
+        "rank": 2,
+        "rationale": "Fictional Lakeshire University Hospital accepts J-1 visas for Internal Medicine, but its research areas are focused entirely on diabetes care and primary care quality improvement, offering only a general institutional match without overlapping cardiology or arrhythmia research.",
+        "source_ids": [
+          "PRG-002",
+          "SYN-1003"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "cardiac",
+          "visa": "J-1",
+          "specialty": "Internal Medicine"
+        }
+      },
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "Internal Medicine",
+          "specialty": "Internal Medicine",
+          "visa": "J-1"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-001"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-002"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-001",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Fictional Northvale Medical Center accepts J-1 visas and lists research in heart failure outcomes, which provides an adjacent match to your background in cardiac rehabilitation and arrhythmia research, supported by program publications on chronic heart failure.",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1",
+          "reason": "The evidence confirms the program accepts J-1 visas, lists heart failure outcomes research matching the candidate's cardiac background, and has publications on chronic heart failure.",
+          "model_verdict": null
+        }
+      ]
+    },
+    {
+      "program_id": "PRG-002",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Fictional Lakeshire University Hospital accepts J-1 visas for Internal Medicine, but its research areas are focused entirely on diabetes care and primary care quality improvement, offering only a general institutional match without overlapping cardiology or arrhythmia research.",
+          "verdict": "partly",
+          "quote": "Accepted visa types: J-1.",
+          "reason": "The program accepts J-1 visas and focuses on diabetes and primary care, but the evidence does not state that its research areas are focused 'entirely' on those topics nor explicitly defines the breadth of cardiology overlap beyond the candidate's background.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

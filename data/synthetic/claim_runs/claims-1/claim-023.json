@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-023",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Publication SYN-1008 found that late preterm infants who received early skin-to-skin contact were more likely to be breastfed at three months (58% vs 44%).",
+      "verdict": "supported",
+      "quote": "Late preterm infants who received early skin-to-skin contact were more likely to be breastfed at three months (58% vs 44%).",
+      "reason": "The sentence accurately reflects the findings reported in publication SYN-1008.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "This directly matches your developmental screening research.",
+      "verdict": "unsupported",
+      "quote": null,
+      "reason": "The candidate's research is in developmental screening and early intervention, which does not match skin-to-skin contact and breastfeeding in late preterm infants.",
+      "model_verdict": null
+    }
+  ]
+}

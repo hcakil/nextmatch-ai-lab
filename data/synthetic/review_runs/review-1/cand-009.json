@@ -1,0 +1,57 @@
+{
+  "candidate_id": "cand-009",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-009",
+        "rank": 1,
+        "rationale": "This program's research areas include rural surgical access and emergency general surgery, and its publication SYN-1013 directly covers emergency general surgery outcomes in critical access hospitals, matching your background.",
+        "source_ids": [
+          "PRG-009",
+          "SYN-1013"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "query": "General Surgery",
+          "specialty": "General Surgery"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-009"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-008"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-009",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "This program's research areas include rural surgical access and emergency general surgery, and its publication SYN-1013 directly covers emergency general surgery outcomes in critical access hospitals, matching your background.",
+          "verdict": "supported",
+          "quote": "Research areas: rural surgical access, emergency general surgery",
+          "reason": "The evidence explicitly lists rural surgical access and emergency general surgery as research areas and covers the candidate's research background.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}

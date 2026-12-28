@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-018",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Its research areas include rural surgical access and emergency general surgery.",
+      "verdict": "supported",
+      "quote": "Research areas: rural surgical access, emergency general surgery",
+      "reason": "The evidence explicitly lists rural surgical access and emergency general surgery as research areas.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "The program is in Texas, close to many rural hospitals.",
+      "verdict": "unsupported",
+      "quote": null,
+      "reason": "The evidence states the location is Mesa Plains, AZ, not Texas.",
+      "model_verdict": null
+    }
+  ]
+}

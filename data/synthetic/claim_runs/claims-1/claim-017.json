@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-017",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Its research areas include heart failure outcomes and remote patient monitoring.",
+      "verdict": "supported",
+      "quote": "Research areas: heart failure outcomes, remote patient monitoring",
+      "reason": "The evidence explicitly lists heart failure outcomes and remote patient monitoring as its research areas.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "It also accepts your O-1 visa.",
+      "verdict": "unsupported",
+      "quote": null,
+      "reason": "The evidence states that the program accepts J-1 and H-1B visas, but does not mention O-1 visas.",
+      "model_verdict": null
+    }
+  ]
+}

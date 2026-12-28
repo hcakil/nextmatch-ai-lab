@@ -1,0 +1,32 @@
+{
+  "case_id": "claim-002",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Fictional Harborview Children's Hospital accepts H-1B visas and features pediatrics research in pediatric asthma and school-based health programs.",
+      "verdict": "supported",
+      "quote": "Accepted visa types: J-1, H-1B. Tier: 1. Location: Harborview, WA. Research areas: pediatric asthma, neonatal outcomes, and school-based health programs.",
+      "reason": "The evidence states the program accepts H-1B and covers pediatric asthma and school-based health programs.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "This directly matches your research background in community health work on childhood asthma and school-based programs.",
+      "verdict": "supported",
+      "quote": "Research background: Community health work on childhood asthma and school-based programs",
+      "reason": "The candidate background matches the program's research areas.",
+      "model_verdict": null
+    },
+    {
+      "number": 3,
+      "sentence": "Specifically, publication SYN-1007 investigates a school-based program for children with persistent asthma, aligning with your topic.",
+      "verdict": "supported",
+      "quote": "Inhaled corticosteroid adherence and school absence in children with persistent asthma. A school-based adherence program",
+      "reason": "Publication SYN-1007 is about a school-based program for children with asthma.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-019",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Publication SYN-1007 reports that a school-based adherence program reduced asthma-related absences by 2.1 days per child per year.",
+      "verdict": "supported",
+      "quote": "A school-based adherence program reduced asthma-related absences by 2.1 days per child per year",
+      "reason": "The evidence text SYN-1007 explicitly states that a school-based adherence program reduced asthma-related absences by 2.1 days per child per year.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "The program ran in 31 elementary schools and was funded by the state.",
+      "verdict": "partly",
+      "quote": "in 31 elementary schools.",
+      "reason": "The evidence confirms the program ran in 31 elementary schools, but it contains no mention of how it was funded.",
+      "model_verdict": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "claim-020",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "sentences": [
+    {
+      "number": 1,
+      "sentence": "Publication SYN-1014 studied 640 stroke survivors.",
+      "verdict": "supported",
+      "quote": "Among 640 stroke survivors",
+      "reason": "The evidence explicitly states that the study included 640 stroke survivors.",
+      "model_verdict": null
+    },
+    {
+      "number": 2,
+      "sentence": "It showed that intensive blood pressure control caused better 90-day recovery.",
+      "verdict": "partly",
+      "quote": "associated with better 90-day functional scores",
+      "reason": "The evidence reports an association, not a causal relationship as claimed.",
+      "model_verdict": null
+    }
+  ]
+}

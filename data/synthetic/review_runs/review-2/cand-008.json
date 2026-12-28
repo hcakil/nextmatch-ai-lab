@@ -1,0 +1,60 @@
+{
+  "candidate_id": "cand-008",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f0a0ecf6",
+  "code_version": "7951e694",
+  "result": {
+    "recommendations": [
+      {
+        "program_id": "PRG-005",
+        "rank": 1,
+        "rationale": "Harborview Children's Hospital accepts H-1B visas and features research in school-based health programs (PRG-005, SYN-1007). This represents an adjacent match to your background in developmental screening and early intervention research.",
+        "source_ids": [
+          "PRG-005",
+          "SYN-1007"
+        ]
+      }
+    ],
+    "rejected": [],
+    "reason": null,
+    "tool_calls": [
+      {
+        "name": "search_programs",
+        "args": {
+          "specialty": "Pediatrics",
+          "query": "pediatrics",
+          "visa": "H-1B"
+        }
+      },
+      {
+        "name": "get_program_publications",
+        "args": {
+          "program_id": "PRG-005"
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "program_id": "PRG-005",
+      "sentences": [
+        {
+          "number": 1,
+          "sentence": "Harborview Children's Hospital accepts H-1B visas and features research in school-based health programs (PRG-005, SYN-1007).",
+          "verdict": "supported",
+          "quote": "Accepted visa types: J-1, H-1B",
+          "reason": "The evidence explicitly states the program accepts H-1B visas and features research in school-based health programs.",
+          "model_verdict": null
+        },
+        {
+          "number": 2,
+          "sentence": "This represents an adjacent match to your background in developmental screening and early intervention research.",
+          "verdict": "partly",
+          "quote": "Developmental screening and early intervention research in primary care clinics.",
+          "reason": "While the candidate's research background is correctly identified, it is an overstatement to call school-based health and asthma research an adjacent match to developmental screening and early intervention.",
+          "model_verdict": null
+        }
+      ]
+    }
+  ]
+}
