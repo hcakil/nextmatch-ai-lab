@@ -1,4 +1,10 @@
-## ADDED Requirements
+# chat-packaging Specification
+
+## Purpose
+
+Defines how the chat service is packaged (a Docker image with no secret inside), what CI builds and tests, and that no credential is kept in the repository.
+
+## Requirements
 
 ### Requirement: Container image
 The repository SHALL contain a Dockerfile that builds an image running the service as a non-root user, from a locked install of the service and the agent code it imports, with the synthetic catalog inside the image. The image MUST NOT contain a `.env` file, a credential, the `learning/` folder or `docs/00-PLAN.md`; a `.dockerignore` SHALL keep them out of the build context. The model key SHALL be given when the container runs.
@@ -19,7 +25,7 @@ CI SHALL run the service tests with no network call to a model and no key, and S
 - **THEN** the `chat` job runs the tests and builds the image, and the job fails if either fails
 
 ### Requirement: No secret in the repository
-No file of the service, its tests, its transcripts or its image definition SHALL contain a credential, and the service MUST read the model key and any tracing key only from the environment.
+No file of the service, its tests, its transcripts or its image definition SHALL contain a credential, and the service MUST read the model key and any tracing key only from the environment. (Run locally, the agent's model loader also reads the git-ignored `agent/.env`; the image contains no such file.)
 
 #### Scenario: Key from the environment only
 - **WHEN** the service starts with the key set in the environment

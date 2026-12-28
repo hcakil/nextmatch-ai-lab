@@ -119,6 +119,26 @@ A case without a saved run also fails the run (exit 1). Exit code 2 means the to
 
 **What the CI step protects, and what it does not.** CI replays the committed `limit-1` run, the first one made after the search limit (so it reflects the current agent; `baseline` is the run from before it). That protects the scoring code, the case file and the saved run from edits that break them. It does not run the agent, so a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That is the price of keeping the API key and the cost out of CI. Each saved run records the model, a prompt version (a hash of the instruction text and the tool descriptions) and a code version (a hash of the parsed code of the graph, the tools, the catalog search, the validation, the prompt module and the answer models), so a recording made with different instructions or different code can be told apart. The 60 runs recorded before the code version existed have none. Results of repeated live runs are in `agent/README.md`.
 
+## Scoring the chat service
+
+`evals chat` scores saved conversations of the chat service (`chat/`) the same way: files only, no model, no key.
+
+```
+uv run python -m evals chat ../data/synthetic/chat_cases.jsonl ../data/synthetic/agent_cases.jsonl ../data/synthetic/chat_runs --output chat-results.json
+```
+
+Each conversation in `chat_cases.jsonl` names an `answer_key` (a case of `agent_cases.jsonl`, whose acceptable and forbidden programs apply to it) and, per turn, the user message and the status the service should return (`needs_info` with the missing field, `recommendations`, or `answer`). The transcripts are the JSON files written by `python -m chat.run_cases`.
+
+| Check | Passes when | Fails the build |
+|---|---|---|
+| `asks_for_missing` | on a turn that should ask, the service asks for exactly that field and recommends nothing | yes |
+| `expected_program` | the first choice of the last turn that recommended something is acceptable (or nothing is recommended when the key accepts none) | yes |
+| `forbidden_programs` | no turn recommends a forbidden program | yes |
+| `turn_statuses` | every turn has the status the case expects | no |
+| `follow_up_replies` | a follow-up reply is neither empty nor the fixed "could not be checked" reply | no |
+
+A conversation with no transcript fails the build (exit code 1). A transcript with the wrong number of turns, a transcript with no case or an unknown answer key is a usage error (exit code 2). CI replays the committed run in `data/synthetic/chat_runs`.
+
 ## Known limits
 
 - Grounding checks **citations only**. A draft that cites a real paper but misstates its findings still passes.

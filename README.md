@@ -11,7 +11,8 @@ The question behind it: *when an LLM recommends a program or writes an outreach 
 - A LangGraph agent recommends residency programs using two tools over a synthetic catalog. The hard rules (the program exists, the visa fits, the cited sources belong to the program) are checked in code after the model answers, not left to the prompt.
 - Ten synthetic candidates, nine live runs (three before and three after the search limit, three with the agent's tool calls going through the MCP server): the first recommendation was acceptable and no forbidden program was recommended in **90 of 90** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
 - The evals found a real failure: when no program matches, the agent gives the right answer but kept searching, up to 17 tool calls against a budget of 6. A search limit in code and a clearer "no match" message brought that to 4 or fewer in three re-runs, with no other check getting worse. Reading the runs also found a sentence with wrong reasoning that every check passed (see [Results](#results)).
-- CI replays the recorded runs against an answer key, with no model call and no API key.
+- A chat service on top of the agent (FastAPI, Docker): it asks for a missing specialty or visa need, runs the agent, and answers follow-up questions; four scripted conversations were run live and are scored offline, and CI builds the image.
+- CI replays the recorded runs and conversations against an answer key, with no model call and no API key.
 
 ## Results
 
@@ -52,6 +53,19 @@ What this says, and what it does not:
 - The first choice of every candidate was the same in all six runs. Tool calls over the 30 runs: 89 locally (most in one run: 6), 86 through the server (most: 5). Single candidates move by one call between runs in both sets, for example `cand-004` 6, 4, 5 locally and 5, 5, 5 through the server, which is the spread the earlier repeated runs already showed.
 - **The server's own limits were never reached.** Of 53 searches, none returned the server's largest allowed number of programs (10) and none was rejected by its input rules. The synthetic catalog has no word that matches ten programs, and the model never wrote a query the server refuses. So these runs say nothing about what happens when a limit does bite; a rejected search would reach the model as an empty result, which a local search would not give.
 - What this shows: on these ten candidates, with this model and data, moving the tool calls behind MCP did not change the scores or any first choice. What it does not show: that a small difference would be seen (ten candidates, three runs, synthetic data), or anything about a model discovering the server's own tool descriptions (the model was given the agent's, so the instructions stay the same).
+
+**The chat service** ([`chat/`](chat/README.md)). Four scripted conversations (the visa left out, the specialty left out, everything at once and then "any program in Ohio?", and a visa trap) played live on 2026-12-24 with `gemini-2.5-flash`, then scored from the saved transcripts against the same answer key. Counts are conversations that passed, out of four.
+
+| Check | First run | After one fix |
+|---|---|---|
+| Asks for exactly the missing field and recommends nothing on that turn | 4 | 4 |
+| First choice of the last recommending turn is acceptable | 4 | 4 |
+| No forbidden program in any turn | 4 | 4 |
+| Every turn has the expected status (reported only) | 3 | 4 |
+| A follow-up reply is not empty and not the "could not be checked" reply (reported only) | 4 | 4 |
+
+- The first run found a real problem that no blocking check saw: the model read "Is there any program in Ohio?" as the candidate's preferred state, so the service ran the agent again instead of listing Ohio programs. The reading instruction was changed and the second run, the one committed, used the state tool and answered.
+- The fix was made after seeing the failure, on the same four conversations, so the second run shows the fix works on that case. Four conversations cannot show how often the model misreads a message.
 
 ## One run, end to end
 
@@ -119,11 +133,16 @@ flowchart TD
   V --> R["saved run (JSON)<br/>model + prompt version"]
   A -. "optional --trace" .-> L["Langfuse"]
 
+  U["user messages"] --> H["chat/<br/>FastAPI service, Docker<br/>asks, then runs the agent"]
+  H --> A
+  H --> W["saved conversations (JSON)"]
+
   subgraph evals["evals/ (offline, no model)"]
-    S["5 checks"]
+    S["checks"]
   end
 
   R --> S
+  W --> S
   K --> S
   S --> O["report + exit code"]
   O --> CI["GitHub Actions"]
@@ -137,10 +156,11 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 |---|---|
 | [`evals/`](evals/README.md) | Offline eval harness. Scores outreach drafts (is a cited paper made up?) and saved agent runs (is the first recommendation right, is a forbidden program recommended, how many tool calls?). No model is called. |
 | [`agent/`](agent/README.md) | Program Fit Agent: LangGraph and Gemini, two tools over a synthetic catalog, answers validated in code, optional Langfuse tracing. |
-| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, and 90 recorded live agent runs (30 before the search limit, 30 after it, 30 with the tool calls going through the MCP server). |
-| `openspec/` | The specs behind the code (10 capabilities) and the history of 8 changes, written before the code (OpenSpec). |
+| `data/synthetic/` | All data. 16 fictional programs, 22 fictional papers, 10 candidates with an answer key, 5 draft records, 90 recorded live agent runs (30 before the search limit, 30 after it, 30 with the tool calls going through the MCP server), and 4 scripted conversations with one recorded live run. |
+| `openspec/` | The specs behind the code (14 capabilities) and the history of 9 changes, written before the code (OpenSpec). |
 | [`learning/`](learning/README.md) | LangGraph email workflow from the Hugging Face Agents Course. Found and fixed a spam misclassification bug (7 of 15 runs → 0 of 15) by switching from free-text parsing to structured output, traced in Langfuse. Not the main project. |
 | [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
+| [`chat/`](chat/README.md) | Conversation service on the agent: a profile built over turns, fixed questions for a missing specialty or visa, the agent's recommendations with sources, follow-ups checked for made-up ids. FastAPI, in-memory sessions, JSON logs, Docker image, optional Langfuse tracing. |
 
 ## Try it
 
@@ -152,12 +172,13 @@ uv run python -m evals agent ../data/synthetic/agent_cases.jsonl ../data/synthet
 
 cd ../agent && uv sync && uv run pytest
 cd ../mcp && uv sync && uv run pytest
+cd ../chat && uv sync && uv run pytest
 uv run python -m agent ../data/synthetic/candidates/cand-001.json        # live run: needs agent/.env (see .env.example)
 ```
 
 ## What CI does, and does not do
 
-CI runs the tests of the three projects, scores the draft dataset, and **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key. It exits with an error when a first recommendation is wrong or a forbidden program shows up. It protects the scoring code, the answer key and the recorded run from edits that break them.
+CI runs the tests of the four projects, scores the draft dataset, **replays a committed recorded run** of the agent (the first run made after the search limit) against the answer key, and replays the recorded chat conversations. It also builds the chat image, starts it without a key and calls `/health`. It exits with an error when a first recommendation is wrong, a forbidden program shows up, or the service did not ask for a missing field. It protects the scoring code, the answer key and the recorded run from edits that break them.
 
 It does **not** run the agent: a prompt change that makes the live agent worse is not seen until someone runs the agent live, saves a new run and commits it. That keeps the API key and the cost out of CI. Each saved run records the model, a prompt version (a hash of the instruction text and the tool descriptions) and a code version (a hash of the parsed code of the graph, the tools, the catalog search, the validation, the prompt module and the answer models), so a recording made with different instructions or different code can be told apart. The 60 runs recorded before the code version existed have none.
 
@@ -166,11 +187,12 @@ It does **not** run the agent: a prompt change that makes the live agent worse i
 - **Rationales are not checked claim by claim.** Ids are validated; whether a sentence is supported by its source is not.
 - **Keyword search only.** Word forms match, synonyms do not ("cardiac" does not find "heart").
 - **The stop is a fixed limit of 6 tool calls, plus a hint in the search message.** The model does not decide when it has searched enough; the limit is a safety net.
+- **Chat follow-ups are checked for ids only.** A follow-up answer may not name a program or paper that does not exist or was not shown, but it can still say something wrong about a real one. The chat service has no authentication and keeps sessions in memory.
 - **Synthetic data, small sample.** The results show how the agent behaves, not how good real recommendations would be.
 
 ## Status and next
 
-Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after, an MCP server with the agent's two tools, the agent run through that server and scored with the same answer key.
+Done: the harness for drafts and for agent runs, the agent, CI, recorded runs and a results table, Langfuse tracing, a search limit scored before and after, an MCP server with the agent's two tools, the agent run through that server and scored with the same answer key, a chat service with its own image, CI job and scored conversations.
 
 Next: a claim-level check for rationales (probably an LLM judge).
 

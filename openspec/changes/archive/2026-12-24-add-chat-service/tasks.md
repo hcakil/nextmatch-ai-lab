@@ -15,12 +15,12 @@
 
 ## 4. Evaluation
 
-- [ ] 4.1 `chat_cases.jsonl` (four cases), the conversation runner that saves transcripts, and tests of both
-- [ ] 4.2 The `evals` command and checks for transcripts (ask check, expected program, forbidden programs, follow-up report), tests, exit codes
-- [ ] 4.3 Save one live run of the four conversations (live Gemini, key never printed); score it; check the transcripts for keys and personal data
+- [x] 4.1 `chat_cases.jsonl` (four cases), the conversation runner that saves transcripts, and tests of both
+- [x] 4.2 The `evals` command and checks for transcripts (ask check, expected program, forbidden programs, follow-up report), tests, exit codes
+- [x] 4.3 Save one live run of the four conversations (live Gemini, key never printed); score it; check the transcripts for keys and personal data
 
 ## 5. Packaging and CI
 
-- [ ] 5.1 `chat/Dockerfile`, `.dockerignore`, run instructions; the `chat` CI job (tests, image build, health smoke test without a key) and the transcript replay in the `evals` job
-- [ ] 5.2 `chat/README.md` (what it does, the API with an example request, run locally and in Docker, security and limits, results of the live run), root README, `docs/PROGRESS.md`
-- [ ] 5.3 `openspec validate add-chat-service --strict`; sync the four specs and archive the change after review
+- [x] 5.1 `chat/Dockerfile`, `.dockerignore`, run instructions; the `chat` CI job (tests, image build, health smoke test without a key) and the transcript replay in the `evals` job
+- [x] 5.2 `chat/README.md` (what it does, the API with an example request, run locally and in Docker, security and limits, results of the live run), root README, `docs/PROGRESS.md`
+- [x] 5.3 `openspec validate add-chat-service --strict`; sync the four specs and archive the change after review
