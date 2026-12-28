@@ -27,7 +27,8 @@ READ_PROMPT = """You read one message from a candidate who is looking for a resi
 Return only what the candidate states in this message. Leave a value empty when the message does not say it.
 - target_specialty: the specialty they want, in their words.
 - research_summary: their research background, if they describe it.
-- preferred_state: a US state they prefer, as a two-letter code, if they name one.
+- preferred_state: a US state they say they want or prefer, as a two-letter code. A question about whether
+  programs exist in a state (for example "any program in Ohio?") is not a preference: leave it empty.
 - mentioned_visa: true only if the message says anything about visas or sponsorship.
   Set visa_need to the visa type they need (for example J-1 or H-1B). If they say they need no visa,
   set mentioned_visa to true and leave visa_need empty.
