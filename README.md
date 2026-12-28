@@ -6,13 +6,16 @@ An eval harness and a tool-using agent for matching international medical gradua
 
 The question behind it: *when an LLM recommends a program or writes an outreach email, how do you know it is right, and how do you notice when a change makes it worse?* This repository answers it with rule-based checks that run offline, a recorded set of agent runs, and a CI job that fails when the answer is wrong.
 
+**Try it:** the chat service runs as a public demo, [program-fit-chat.onrender.com](https://program-fit-chat.onrender.com) (placeholder until it is deployed; see [Try it live](#try-it-live)). Synthetic data only; the first reply after a pause can take about a minute.
+
 **In short**
 
 - A LangGraph agent recommends residency programs using two tools over a synthetic catalog. The hard rules (the program exists, the visa fits, the cited sources belong to the program) are checked in code after the model answers, not left to the prompt.
 - Ten synthetic candidates, nine live runs (three before and three after the search limit, three with the agent's tool calls going through the MCP server): the first recommendation was acceptable and no forbidden program was recommended in **90 of 90** runs. One traced run took about 3.6 s and 6k tokens, roughly $0.002.
 - The evals found a real failure: when no program matches, the agent gives the right answer but kept searching, up to 17 tool calls against a budget of 6. A search limit in code and a clearer "no match" message brought that to 4 or fewer in three re-runs, with no other check getting worse. Reading the runs also found a sentence with wrong reasoning that every check passed (see [Results](#results)).
-- A chat service on top of the agent (FastAPI, Docker): it asks for a missing specialty or visa need, runs the agent, and answers follow-up questions; four scripted conversations were run live and are scored offline, and CI builds the image.
-- A reviewer agent and a supervisor graph (`review/`): the reviewer checks each sentence of a recommendation's rationale against the evidence behind it. On a hand-labeled key of 50 sentences it flagged 12 of 14 bad ones in each of three live runs, including the `cand-009` visa sentence every time, and it also flagged about one in five true ones.
+- **Chat service and live demo** (`chat/`): FastAPI and Docker. It asks for a missing specialty or visa need, runs the agent and answers follow-ups; four scripted conversations were run live and are scored offline, and CI builds the image. The public demo (Render free plan) has a per-IP and a daily turn limit so it cannot use up the model key.
+- **MCP server** (`mcp/`): the agent's two tools and the catalog over stdio, run with a real client and scored: the agent through the server passed the same checks as the local one in 3 of 3 runs.
+- **Multi-agent review** (`review/`): a LangGraph supervisor runs the agent and then a reviewer that checks each sentence of a rationale against its evidence. On a hand-labeled key of 50 sentences it flagged 12 of 14 bad ones in each of three live runs, including the `cand-009` visa sentence every time, and it also flagged about one in five true ones (see [`review/`](review/README.md)).
 - CI replays the recorded runs and conversations against an answer key, with no model call and no API key.
 
 ## Results
