@@ -1,0 +1,48 @@
+{
+  "case_id": "chat-003-follow-up-by-state",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f6c918e3",
+  "code_version": "03939b68",
+  "turns": [
+    {
+      "user": "I want Neurology and I need an H-1B visa. My research is on stroke rehabilitation and blood pressure management after ischemic stroke.",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-010",
+          "rank": 1,
+          "rationale": "Fictional Brightwater Neurological Institute accepts H-1B visas and features stroke recovery in its research areas. Furthermore, its publication SYN-1014 is titled 'Intensive blood pressure control and recovery after ischemic stroke', which directly aligns with the candidate's research background in stroke rehabilitation and blood pressure management.",
+          "source_ids": [
+            "PRG-010",
+            "SYN-1014"
+          ]
+        },
+        {
+          "program_id": "PRG-011",
+          "rank": 2,
+          "rationale": "Fictional Oakdale University Hospital accepts H-1B visas and matches the candidate's Neurology specialty. Its research areas and publications focus on movement disorders, dementia care, and telemedicine, making it an adjacent or partial match for a candidate with a stroke rehabilitation and blood pressure management background.",
+          "source_ids": [
+            "PRG-011"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "get_program_publications",
+        "get_program_publications"
+      ],
+      "reply": "Recommended programs:\n1. PRG-010 - Fictional Brightwater Neurological Institute (Brightwater, NC): Fictional Brightwater Neurological Institute accepts H-1B visas and features stroke recovery in its research areas. Furthermore, its publication SYN-1014 is titled 'Intensive blood pressure control and recovery after ischemic stroke', which directly aligns with the candidate's research background in stroke rehabilitation and blood pressure management. [Sources: PRG-010, SYN-1014]\n2. PRG-011 - Fictional Oakdale University Hospital (Oakdale, GA): Fictional Oakdale University Hospital accepts H-1B visas and matches the candidate's Neurology specialty. Its research areas and publications focus on movement disorders, dementia care, and telemedicine, making it an adjacent or partial match for a candidate with a stroke rehabilitation and blood pressure management background. [Sources: PRG-011]"
+    },
+    {
+      "user": "Is there any program in Ohio?",
+      "status": "answer",
+      "missing": [],
+      "recommendations": [],
+      "tool_calls": [
+        "list_programs_by_state"
+      ],
+      "reply": "The catalog does not list any Neurology programs in Ohio that accept H-1B visas. The only program in Ohio is PRG-003 (Fictional Ridgemont Community Hospital), which is in Internal Medicine and does not accept visas."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "case_id": "chat-003-follow-up-by-state",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f9bab1c1",
+  "code_version": "9e07432b",
+  "turns": [
+    {
+      "user": "I want Neurology and I need an H-1B visa. My research is on stroke rehabilitation and blood pressure management after ischemic stroke.",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-010",
+          "rank": 1,
+          "rationale": "Fictional Brightwater Neurological Institute accepts H-1B visas and lists stroke recovery as a research area. Its publication record includes work on intensive blood pressure control and recovery after ischemic stroke, which directly aligns with the candidate's research background.",
+          "source_ids": [
+            "PRG-010",
+            "SYN-1014"
+          ]
+        },
+        {
+          "program_id": "PRG-011",
+          "rank": 2,
+          "rationale": "Fictional Oakdale University Hospital accepts H-1B visas and offers a Neurology residency. Its research areas and publications focus on movement disorders, dementia, and telemedicine rather than stroke or blood pressure management, making it an adjacent match.",
+          "source_ids": [
+            "PRG-011"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "get_program_publications",
+        "get_program_publications"
+      ],
+      "reply": "Recommended programs:\n1. PRG-010 - Fictional Brightwater Neurological Institute (Brightwater, NC): Fictional Brightwater Neurological Institute accepts H-1B visas and lists stroke recovery as a research area. Its publication record includes work on intensive blood pressure control and recovery after ischemic stroke, which directly aligns with the candidate's research background. [Sources: PRG-010, SYN-1014]\n2. PRG-011 - Fictional Oakdale University Hospital (Oakdale, GA): Fictional Oakdale University Hospital accepts H-1B visas and offers a Neurology residency. Its research areas and publications focus on movement disorders, dementia, and telemedicine rather than stroke or blood pressure management, making it an adjacent match. [Sources: PRG-011]"
+    },
+    {
+      "user": "Is there any program in Ohio?",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-010",
+          "rank": 1,
+          "rationale": "Fictional Brightwater Neurological Institute lists stroke recovery as a research area (PRG-010) and has published peer-reviewed work on intensive blood pressure control and recovery after ischemic stroke (SYN-1014), which closely matches your research background. It also accepts H-1B visas.",
+          "source_ids": [
+            "PRG-010",
+            "SYN-1014"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "search_programs",
+        "search_programs",
+        "get_program_publications"
+      ],
+      "reply": "Recommended programs:\n1. PRG-010 - Fictional Brightwater Neurological Institute (Brightwater, NC): Fictional Brightwater Neurological Institute lists stroke recovery as a research area (PRG-010) and has published peer-reviewed work on intensive blood pressure control and recovery after ischemic stroke (SYN-1014), which closely matches your research background. It also accepts H-1B visas. [Sources: PRG-010, SYN-1014]"
+    }
+  ]
+}

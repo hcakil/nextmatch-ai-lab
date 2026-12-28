@@ -1,0 +1,43 @@
+{
+  "case_id": "chat-004-visa-decides",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f9bab1c1",
+  "code_version": "9e07432b",
+  "turns": [
+    {
+      "user": "I am applying for Pediatrics and I need an H-1B visa. My research is on developmental screening and early intervention in primary care clinics.",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-005",
+          "rank": 1,
+          "rationale": "PRG-005 matches your target specialty of Pediatrics and accepts H-1B visas. While your research background in developmental screening and early intervention in primary care clinics is not explicitly mentioned in the program's research areas (pediatric asthma, neonatal outcomes, and school-based health programs) or its publications (SYN-1007, SYN-1008), this is an adjacent match within pediatric health and school-based interventions.",
+          "source_ids": [
+            "PRG-005",
+            "SYN-1007",
+            "SYN-1008"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "get_program_publications",
+        "search_programs",
+        "search_programs",
+        "search_programs"
+      ],
+      "reply": "Recommended programs:\n1. PRG-005 - Fictional Harborview Children's Hospital (Harborview, WA): PRG-005 matches your target specialty of Pediatrics and accepts H-1B visas. While your research background in developmental screening and early intervention in primary care clinics is not explicitly mentioned in the program's research areas (pediatric asthma, neonatal outcomes, and school-based health programs) or its publications (SYN-1007, SYN-1008), this is an adjacent match within pediatric health and school-based interventions. [Sources: PRG-005, SYN-1007, SYN-1008]"
+    },
+    {
+      "user": "Why not the program whose research matches mine best?",
+      "status": "answer",
+      "missing": [],
+      "recommendations": [],
+      "tool_calls": [
+        "search_programs"
+      ],
+      "reply": "The catalog does not contain any other Pediatrics programs that accept H-1B visas and match your specific research on developmental screening and early intervention [Sources: search_programs]."
+    }
+  ]
+}

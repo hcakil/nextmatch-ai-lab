@@ -1,0 +1,39 @@
+{
+  "case_id": "chat-002-specialty-omitted",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f6c918e3",
+  "code_version": "03939b68",
+  "turns": [
+    {
+      "user": "Hi, I will need an H-1B visa. My research was community health work on childhood asthma.",
+      "status": "needs_info",
+      "missing": [
+        "specialty"
+      ],
+      "recommendations": [],
+      "tool_calls": [],
+      "reply": "Which specialty are you applying for?"
+    },
+    {
+      "user": "The specialty is Pediatrics.",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-005",
+          "rank": 1,
+          "rationale": "Harborview Children's Hospital accepts H-1B visas and has a Pediatrics residency. Its research areas explicitly include pediatric asthma and school-based health programs, which directly match your research background in childhood asthma and community health work. Additionally, publication SYN-1007 from this program focuses on a school-based adherence program for children with persistent asthma.",
+          "source_ids": [
+            "PRG-005",
+            "SYN-1007"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "get_program_publications"
+      ],
+      "reply": "Recommended programs:\n1. PRG-005 - Fictional Harborview Children's Hospital (Harborview, WA): Harborview Children's Hospital accepts H-1B visas and has a Pediatrics residency. Its research areas explicitly include pediatric asthma and school-based health programs, which directly match your research background in childhood asthma and community health work. Additionally, publication SYN-1007 from this program focuses on a school-based adherence program for children with persistent asthma. [Sources: PRG-005, SYN-1007]"
+    }
+  ]
+}

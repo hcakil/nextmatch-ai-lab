@@ -1,0 +1,41 @@
+{
+  "case_id": "chat-001-visa-omitted",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "f9bab1c1",
+  "code_version": "9e07432b",
+  "turns": [
+    {
+      "user": "Hello, I am applying for Internal Medicine. I have two years of clinical research on heart failure outcomes and remote patient monitoring.",
+      "status": "needs_info",
+      "missing": [
+        "visa"
+      ],
+      "recommendations": [],
+      "tool_calls": [],
+      "reply": "Do you need visa sponsorship? If so, which visa type (for example J-1 or H-1B)?"
+    },
+    {
+      "user": "I will need a J-1 visa.",
+      "status": "recommendations",
+      "missing": [],
+      "recommendations": [
+        {
+          "program_id": "PRG-001",
+          "rank": 1,
+          "rationale": "Fictional Northvale Medical Center accepts J-1 visas and its research areas and publications directly match your two years of clinical research on heart failure outcomes and remote patient monitoring.",
+          "source_ids": [
+            "PRG-001",
+            "SYN-1001",
+            "SYN-1002"
+          ]
+        }
+      ],
+      "tool_calls": [
+        "search_programs",
+        "search_programs",
+        "get_program_publications"
+      ],
+      "reply": "Recommended programs:\n1. PRG-001 - Fictional Northvale Medical Center (Northvale, NV): Fictional Northvale Medical Center accepts J-1 visas and its research areas and publications directly match your two years of clinical research on heart failure outcomes and remote patient monitoring. [Sources: PRG-001, SYN-1001, SYN-1002]"
+    }
+  ]
+}
