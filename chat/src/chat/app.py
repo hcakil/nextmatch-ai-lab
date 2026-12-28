@@ -3,6 +3,7 @@
 import logging
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Annotated
 
 from agent.catalog import Catalog
@@ -11,18 +12,24 @@ from agent.llm import MissingCredentialsError, load_model
 from agent.models import Recommendation
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
 from google.genai import errors as genai_errors
 from langchain_core.language_models.chat_models import BaseChatModel
 from pydantic import AfterValidator, BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from chat.limits import DemoLimitReached, DemoLimits, client_ip
 from chat.logs import log_request
 from chat.store import SessionFull, SessionStore
 from chat.tracing import Tracer
 from chat.turn import run_turn
 
 logger = logging.getLogger("chat")
+
+PAGE_FILE = Path(__file__).parent / "static" / "index.html"
+# The page loads nothing from outside and talks only to its own origin.
+PAGE_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
 
 # A missing key, or a model service that cannot be reached or refuses the request.
 MODEL_UNAVAILABLE = (MissingCredentialsError, ConnectionError, TimeoutError, genai_errors.APIError)
@@ -77,8 +84,14 @@ def create_app(
     store: SessionStore | None = None,
     credentials_configured: Callable[[], bool] = model_configured,
     tracer: Tracer | None = None,
+    limits: DemoLimits | None = None,
+    trusted_proxy_hops: int = 1,
+    cors_origins: list[str] | None = None,
 ) -> FastAPI:
-    app = FastAPI(title="Program Fit chat", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Program Fit chat", redoc_url=None)
+    if cors_origins:
+        app.add_middleware(CORSMiddleware, allow_origins=cors_origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+    page = PAGE_FILE.read_text(encoding="utf-8")
     store = SessionStore() if store is None else store
     cached: list[BaseChatModel] = []
 
@@ -113,6 +126,9 @@ def create_app(
     def chat(body: ChatRequest, request: Request) -> ChatResponse:
         log = request.state.log
         log["session_id"] = body.session_id
+        if limits:
+            peer = request.client.host if request.client else None
+            limits.check(client_ip(request.headers.get("x-forwarded-for"), peer, trusted_proxy_hops))
         model = get_model()  # first, so a missing key does not create a session
         entry = store.get(body.session_id)
         log["turn"] = entry.turns
@@ -144,6 +160,10 @@ def create_app(
             turn=turn,
         )
 
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def home() -> HTMLResponse:
+        return HTMLResponse(page, headers={"Content-Security-Policy": PAGE_CSP})
+
     @app.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse(status="ok", model_configured=credentials_configured())
@@ -162,6 +182,15 @@ def create_app(
     @app.exception_handler(SessionFull)
     async def on_full(request: Request, error: SessionFull):
         return error_response(request, 429, "session_full", "This session has reached its turn limit. Start a new session.")
+
+    @app.exception_handler(DemoLimitReached)
+    async def on_demo_limit(request: Request, error: DemoLimitReached):
+        who = "You have" if error.scope == "ip" else "The demo has"
+        hours = max(1, round(error.retry_after / 3600))
+        message = f"Demo limit reached: {who} used all turns allowed for today. The count restarts at midnight UTC (in about {hours} h)."
+        response = error_response(request, 429, "demo_limit_reached", message)
+        response.headers["Retry-After"] = str(error.retry_after)
+        return response
 
     @app.exception_handler(InvalidModelOutputError)
     async def on_invalid_output(request: Request, error: InvalidModelOutputError):

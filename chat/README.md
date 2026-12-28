@@ -73,9 +73,25 @@ The image has no key and no `.env` file: `.dockerignore` lists what may go in (a
 
 Logs: one JSON line per request on stderr, with the session id, the number of completed turns, the outcome (the status or the error code), the latency, the names of the tools called, the number of rejected recommendations and any ids that failed the check. They never hold the text of a message or a reply. Tracing is off by default; `CHAT_TRACE=1` sends each turn of the agent and the follow-ups to Langfuse (keys as for `agent/`), with the session id as the Langfuse session. With it off, the Langfuse library is not loaded.
 
+## The public demo
+
+`GET /` serves a one-file chat page (plain HTML and JavaScript, no framework, no build step; replies are inserted as text, and the page carries a Content-Security-Policy). `/docs` is the API documentation. `render.yaml` is a Render blueprint that builds `chat/Dockerfile` on the free plan.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `GEMINI_API_KEY` | none | The model key. Enter it in the Render dashboard; it is never in the repository. |
+| `CHAT_LIMIT_PER_IP_DAY` | 20 | Turns per client IP per UTC day. `0` turns the limit off. |
+| `CHAT_LIMIT_PER_DAY` | 300 | Turns per UTC day for everyone. `0` turns the limit off. |
+| `CHAT_TRUSTED_PROXY_HOPS` | 1 | How many proxies in front of the service add an address to `X-Forwarded-For`. The client address is read that many entries from the right, so a caller cannot choose its own counted address. `0` ignores the header. |
+| `CHAT_CORS_ORIGINS` | none | Comma-separated origins allowed to call the API from another website. Unset: no CORS headers (the built-in page is same-origin). |
+
+To play the four scripted conversations against a running service (for example the public demo) instead of in process, add `--url https://...` to `python -m chat.run_cases`: no model key is needed on your side, and the saved transcripts name the service as the model. The four conversations use as many turns as the per-IP limit allows for a day if it is 20, so run them once a day at most.
+
+A turn counts when the request passed validation, before the model is called, so a failed model call still counts. When a limit is reached the answer is `429` with code `demo_limit_reached`, a message saying which limit and when it restarts, and a `Retry-After` header. IP addresses are counters in memory and are never logged. The counters restart when the service restarts or sleeps (Render's free plan sleeps after about 15 minutes idle), so the daily cap is a best effort: the key's own quota in Google AI Studio is the last line of defense.
+
 ## What was checked
 
-- **Tests** (`uv run pytest`, 143 tests, no network, no key, no model): the profile and its merge rules, every turn type with a scripted model and the real catalog, follow-ups and the id check, every status code and error shape, the limits of the session store with an injected clock, the logs (no message text in any line), tracing on and off. The scripted model means these tests check the code, not what Gemini does with a message.
+- **Tests** (`uv run pytest`, 168 tests, no network, no key, no model): the profile and its merge rules, every turn type with a scripted model and the real catalog, follow-ups and the id check, every status code and error shape, the limits of the session store with an injected clock, the logs (no message text in any line), tracing on and off. The scripted model means these tests check the code, not what Gemini does with a message.
 - **Four scripted conversations, one live run.** `data/synthetic/chat_cases.jsonl` holds four conversations, each tied to a candidate of the agent's answer key: the visa left out, the specialty left out, everything in the first message and then "any program in Ohio?", and a visa-sensitive candidate whose best research match takes no visa. `python -m chat.run_cases` plays them against the live model and saves a transcript each (`data/synthetic/chat_runs/`); `python -m evals chat` scores the transcripts with no model call, and CI replays them.
   - Scored checks, blocking: the service asks for exactly the missing field and recommends nothing on that turn; the first choice of the last recommending turn is acceptable; no turn names a forbidden program. Reported only: every turn has the expected status; a follow-up reply is not empty and not the "could not be checked" reply.
   - Result (2026-12-24, `gemini-2.5-flash`, 4 conversations, 13 tool calls): all five checks passed in all four conversations.
@@ -86,7 +102,7 @@ Logs: one JSON line per request on stderr, with the session id, the number of co
 
 ## Security and limits
 
-- **Not for production.** No authentication: a session id is chosen by the caller and is not a secret, so anyone who knows it can continue that session. Do not use personal data as a session id: it is written to the logs. One process, in-memory sessions, no rate limiting, no streaming.
+- **Not for production.** No authentication: a session id is chosen by the caller and is not a secret, so anyone who knows it can continue that session. Do not use personal data as a session id: it is written to the logs. One process, in-memory sessions, no streaming. Rate limits exist only as the demo limits above (in memory, per UTC day).
 - **User text goes to Gemini.** Every message is sent to the model provider. This repository uses synthetic text only; a real deployment would need a decision about that.
 - **The id check only checks ids.** A follow-up reply can still say something wrong about a real program, for example about a visa, and it passes. Recommendation turns carry the strong guarantees (the agent's validation); follow-ups carry the weak one.
 - **A missing research summary** is passed to the agent as "Not stated by the candidate." and does not block a recommendation. A new summary alone does not trigger a new recommendation; a changed specialty, visa need or preferred state does.

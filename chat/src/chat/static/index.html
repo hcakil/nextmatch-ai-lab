@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Fit chat (demo)</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1rem; color: #1b1f24; }
+  h1 { font-size: 1.3rem; margin: 0 0 .5rem; }
+  .note { background: #fff8e1; border: 1px solid #f0d98a; border-radius: 6px; padding: .6rem .8rem; font-size: .9rem; margin-bottom: 1rem; }
+  #log { min-height: 12rem; }
+  .msg { margin: .6rem 0; padding: .6rem .8rem; border-radius: 8px; white-space: pre-wrap; }
+  .user { background: #e8f0fe; margin-left: 2rem; }
+  .bot { background: #f3f4f6; margin-right: 2rem; }
+  .err { background: #fdecea; color: #7a1c14; }
+  .rec { margin-top: .5rem; font-size: .9rem; border-top: 1px solid #d0d4da; padding-top: .4rem; }
+  .rec code { background: #e5e7eb; padding: 0 .25rem; border-radius: 3px; }
+  form { display: flex; gap: .5rem; margin-top: 1rem; }
+  textarea { flex: 1; font: inherit; padding: .5rem; border: 1px solid #b6bcc6; border-radius: 6px; resize: vertical; }
+  button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: 6px; background: #1a56db; color: #fff; cursor: pointer; }
+  button:disabled { background: #8aa4d6; cursor: wait; }
+  button.link { background: none; color: #1a56db; padding: 0; text-decoration: underline; }
+  footer { margin-top: 1.5rem; font-size: .85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>Program Fit chat (demo)</h1>
+<div class="note">
+  All data here is <strong>synthetic</strong>: the programs, publications and sources are made up for this demo.
+  The service sleeps when idle, so the <strong>first reply can take about a minute</strong>.
+  The demo has daily limits on turns.
+</div>
+<div id="log" aria-live="polite"></div>
+<form id="form">
+  <textarea id="text" rows="2" maxlength="2000" required
+    placeholder="Describe yourself: for example, &quot;I am applying for internal medicine and I need a J-1 visa.&quot;"></textarea>
+  <button id="send" type="submit">Send</button>
+</form>
+<footer>
+  <button class="link" id="reset" type="button">New conversation</button> ·
+  <a href="/docs">API docs</a> ·
+  <a href="https://github.com/hcakil/nextmatch-ai-lab">Source</a>
+</footer>
+<script>
+"use strict";
+function newSessionId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+let sessionId = sessionStorage.getItem("sessionId");
+if (!sessionId) { sessionId = newSessionId(); sessionStorage.setItem("sessionId", sessionId); }
+
+const log = document.getElementById("log");
+const form = document.getElementById("form");
+const text = document.getElementById("text");
+const send = document.getElementById("send");
+
+function add(kind, content) {
+  const box = document.createElement("div");
+  box.className = "msg " + kind;
+  box.textContent = content;  // text, never markup
+  log.appendChild(box);
+  box.scrollIntoView({ block: "end" });
+  return box;
+}
+
+function addRecommendations(box, recommendations) {
+  for (const item of recommendations) {
+    const line = document.createElement("div");
+    line.className = "rec";
+    const id = document.createElement("code");
+    id.textContent = item.program_id;
+    line.append("#" + item.rank + " ", id, " — sources: ");
+    item.source_ids.forEach((source, index) => {
+      if (index) line.append(", ");
+      const code = document.createElement("code");
+      code.textContent = source;
+      line.append(code);
+    });
+    box.appendChild(line);
+  }
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const message = text.value.trim();
+  if (!message) return;
+  add("user", message);
+  text.value = "";
+  send.disabled = true;
+  const waiting = add("bot", "Thinking… (the first reply after a pause can take about a minute)");
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, message })
+    });
+    const body = await response.json();
+    waiting.remove();
+    if (!response.ok) {
+      add("bot err", (body.error && body.error.message) || "Something went wrong (" + response.status + ").");
+    } else {
+      const box = add("bot", body.reply);
+      addRecommendations(box, body.recommendations);
+    }
+  } catch (error) {
+    waiting.remove();
+    add("bot err", "The service could not be reached. Please try again in a moment.");
+  } finally {
+    send.disabled = false;
+    text.focus();
+  }
+});
+
+text.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); }
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  sessionId = newSessionId();
+  sessionStorage.setItem("sessionId", sessionId);
+  log.replaceChildren();
+});
+</script>
+</body>
+</html>

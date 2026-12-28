@@ -18,7 +18,7 @@ This file tells Claude Code how this repository is built. In every new chat, rea
 
 ## Repository and publishing
 - This folder is the working copy of the public repository `github.com/hcakil/nextmatch-ai-lab` (branch `main`). Every commit and push is visible to anyone.
-- Published: `evals/`, `agent/`, `mcp/`, `chat/`, `data/synthetic/`, `openspec/`, `docs/` (except `docs/00-PLAN.md`), `README.md`, `CLAUDE.md`, `LICENSE`, `.github/`, and the paths `.gitignore` re-includes under `learning/`.
+- Published: `evals/`, `agent/`, `mcp/`, `chat/`, `data/synthetic/`, `openspec/`, `docs/` (except `docs/00-PLAN.md`), `README.md`, `CLAUDE.md`, `LICENSE`, `render.yaml`, `.github/`, and the paths `.gitignore` re-includes under `learning/`.
 - Never pushed (git-ignored, local only): `.env` files, `docs/00-PLAN.md`, everything else under `learning/` (course exercises, course notes, certificates), run outputs such as `results.json` and `agent-results.json`.
 - Personal or career content (job search, interviews, pay, private plans) never goes into tracked files, commit messages or `docs/PROGRESS.md`.
 - Commits are authored by the owner. Do not add `Co-Authored-By` or other attribution trailers to commit messages.

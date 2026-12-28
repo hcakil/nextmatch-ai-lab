@@ -162,6 +162,14 @@ Rules such as "the program must exist" and "the visa must fit" are enforced in c
 | [`mcp/`](mcp/README.md) | Read-only MCP server (stdio) with the agent's two tools and the catalog as a resource, validated input and bounded output. Tested with an in-process client and run once with Claude Code. |
 | [`chat/`](chat/README.md) | Conversation service on the agent: a profile built over turns, fixed questions for a missing specialty or visa, the agent's recommendations with sources, follow-ups checked for made-up ids. FastAPI, in-memory sessions, JSON logs, Docker image, optional Langfuse tracing. |
 
+## Try it live
+
+A public demo of the chat service runs on Render's free plan: **<https://program-fit-chat.onrender.com>** (placeholder: the address is final once the service is deployed). Open it, describe yourself in a sentence, and the service asks for what is missing, recommends programs with their sources, and answers follow-ups. `/docs` has the API.
+
+- All data is synthetic. The service sleeps when idle, so the first reply can take about a minute.
+- The demo has limits so one visitor cannot use the whole model key: by default **20 turns per IP per day and 300 turns per day for everyone** (UTC days), answered with a `429` `demo_limit_reached`; the counters are in memory and restart when the service restarts or sleeps. Messages are limited to 2000 characters and sessions to 30 turns.
+- To deploy your own copy: in Render choose **New > Blueprint**, pick your fork, and enter `GEMINI_API_KEY` when asked. `render.yaml` holds no key. Variables: [`chat/README.md`](chat/README.md#the-public-demo).
+
 ## Try it
 
 Each project has its own environment (`uv`). Tests and CI never call a model and need no key.

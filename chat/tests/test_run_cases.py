@@ -144,3 +144,75 @@ def test_editing_a_chat_instruction_changes_the_prompt_version(catalog, monkeypa
     before = versions.prompt_version(catalog)
     monkeypatch.setattr(turn, "READ_PROMPT", turn.READ_PROMPT + " Extra rule.")
     assert versions.prompt_version(catalog) != before
+
+
+# --- against a running service ---
+
+
+def remote_post(catalog, model):
+    """A Post that calls the real app in process, as an HTTP client would."""
+    from chat.app import create_app
+    from fastapi.testclient import TestClient
+
+    client = TestClient(create_app(catalog, model_factory=lambda: model, credentials_configured=lambda: True))
+
+    def post(session_id, message):
+        reply = client.post("/chat", json={"session_id": session_id, "message": message})
+        if reply.status_code != 200:
+            raise run_cases.RemoteError(f"HTTP {reply.status_code}")
+        return reply.json()
+
+    return post
+
+
+def test_remote_run_records_the_same_turns_as_the_local_run(catalog):
+    case = ChatCase.model_validate(case_row("case-one"))
+    local = run_case(case, ScriptedChatModel(updates=[SPECIALTY, J1], final_answer=ANSWER), catalog)
+    remote = run_cases.run_case_remote(case, remote_post(catalog, ScriptedChatModel(updates=[SPECIALTY, J1], final_answer=ANSWER)))
+    assert [t.model_dump() for t in remote] == [t.model_dump() for t in local]
+
+
+def test_remote_run_uses_a_new_session_for_every_case(catalog):
+    case = ChatCase.model_validate(case_row("case-one"))
+    post = remote_post(catalog, ScriptedChatModel(updates=[SPECIALTY, J1, SPECIALTY, J1], final_answer=ANSWER))
+    first = run_cases.run_case_remote(case, post)
+    second = run_cases.run_case_remote(case, post)
+    assert second[0].status == "needs_info"  # not continued from the first run
+    assert first[0].status == "needs_info"
+
+
+def test_remote_run_stops_on_an_error_answer(catalog):
+    case = ChatCase.model_validate(case_row("case-one"))
+
+    def post(session_id, message):
+        raise run_cases.RemoteError("HTTP 429 demo_limit_reached")
+
+    with pytest.raises(run_cases.RemoteError):
+        run_cases.run_case_remote(case, post)
+
+
+def test_remote_run_rejects_an_answer_without_the_expected_fields():
+    case = ChatCase.model_validate(case_row("case-one"))
+    with pytest.raises(run_cases.RemoteError):
+        run_cases.run_case_remote(case, lambda session_id, message: {"reply": "hi"})
+
+
+def test_remote_main_saves_transcripts_without_a_model_or_key(cases_file, tmp_path, catalog, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    post = remote_post(catalog, ScriptedChatModel(updates=[SPECIALTY, J1, SPECIALTY, J1], final_answer=ANSWER))
+    monkeypatch.setattr(run_cases, "http_post", lambda url: post)
+    code = main([str(cases_file), "--save", str(tmp_path / "out"), "--data-dir", str(DATA_DIR), "--url", "https://demo.example"])
+    assert code == 0
+    saved = Transcript.model_validate_json((tmp_path / "out" / "case-one.json").read_text())
+    assert saved.model == "remote: https://demo.example"
+    assert [t.status for t in saved.turns] == ["needs_info", "recommendations"]
+
+
+def test_remote_main_counts_a_failed_case_and_continues(cases_file, tmp_path, monkeypatch):
+    def post(session_id, message):
+        raise run_cases.RemoteError("HTTP 503 model_unavailable")
+
+    monkeypatch.setattr(run_cases, "http_post", lambda url: post)
+    code = main([str(cases_file), "--save", str(tmp_path / "out"), "--data-dir", str(DATA_DIR), "--url", "https://demo.example"])
+    assert code == 1
+    assert list((tmp_path / "out").glob("*.json")) == []

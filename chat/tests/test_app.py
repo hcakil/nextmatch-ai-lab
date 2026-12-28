@@ -272,3 +272,110 @@ def test_a_missing_data_folder_stops_the_service_with_a_clear_error(tmp_path):
     )
     assert result.returncode == 2
     assert result.stderr.startswith("error:")
+
+
+# --- demo limits, CORS, page and docs ---
+
+
+def make_limited(catalog, limits, hops=1, origins=None):
+    app = create_app(
+        catalog,
+        model_factory=lambda: ScriptedChatModel(),
+        credentials_configured=lambda: True,
+        limits=limits,
+        trusted_proxy_hops=hops,
+        cors_origins=origins,
+    )
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def test_per_ip_limit_gives_429_in_the_error_format_with_retry_after(catalog):
+    from chat.limits import DemoLimits
+
+    client = make_limited(catalog, DemoLimits(per_ip=1, per_day=0))
+    headers = {"X-Forwarded-For": "5.5.5.5"}
+    first = client.post("/chat", json={"session_id": ID, "message": "hi"}, headers=headers)
+    assert first.status_code != 429
+    second = client.post("/chat", json={"session_id": ID, "message": "hi"}, headers=headers)
+    assert second.status_code == 429
+    body = second.json()
+    assert body["error"]["code"] == "demo_limit_reached"
+    assert "limit" in body["error"]["message"].lower()
+    assert int(second.headers["retry-after"]) > 0
+    # Another address still gets through.
+    other = client.post("/chat", json={"session_id": ID, "message": "hi"}, headers={"X-Forwarded-For": "6.6.6.6"})
+    assert other.status_code != 429
+
+
+def test_global_limit_applies_to_every_address(catalog):
+    from chat.limits import DemoLimits
+
+    client = make_limited(catalog, DemoLimits(per_ip=0, per_day=1))
+    client.post("/chat", json={"session_id": ID, "message": "hi"}, headers={"X-Forwarded-For": "5.5.5.5"})
+    blocked = client.post("/chat", json={"session_id": ID, "message": "hi"}, headers={"X-Forwarded-For": "6.6.6.6"})
+    assert blocked.status_code == 429
+    assert blocked.json()["error"]["code"] == "demo_limit_reached"
+
+
+def test_a_forged_forwarded_for_does_not_escape_the_limit(catalog):
+    from chat.limits import DemoLimits
+
+    client = make_limited(catalog, DemoLimits(per_ip=1, per_day=0))
+    # The proxy appends the real address (7.7.7.7); the caller changes only the first entry.
+    client.post("/chat", json={"session_id": ID, "message": "hi"}, headers={"X-Forwarded-For": "1.1.1.1, 7.7.7.7"})
+    again = client.post("/chat", json={"session_id": ID, "message": "hi"}, headers={"X-Forwarded-For": "2.2.2.2, 7.7.7.7"})
+    assert again.status_code == 429
+
+
+def test_an_invalid_request_is_not_counted(catalog):
+    from chat.limits import DemoLimits
+
+    client = make_limited(catalog, DemoLimits(per_ip=1, per_day=0))
+    bad = client.post("/chat", json={"session_id": "x", "message": "hi"})
+    assert bad.status_code == 422
+    good = client.post("/chat", json={"session_id": ID, "message": "hi"})
+    assert good.status_code != 429
+
+
+def test_no_limits_by_default(catalog):
+    client, _, _ = make(catalog)
+    for _ in range(5):
+        assert post(client).status_code != 429
+
+
+def test_cors_allows_only_listed_origins(catalog):
+    client = make_limited(catalog, None, origins=["https://demo.example"])
+    listed = client.get("/health", headers={"Origin": "https://demo.example"})
+    assert listed.headers["access-control-allow-origin"] == "https://demo.example"
+    other = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in other.headers
+
+
+def test_no_cors_headers_when_no_origin_is_configured(catalog):
+    client = make_limited(catalog, None)
+    reply = client.get("/health", headers={"Origin": "https://demo.example"})
+    assert "access-control-allow-origin" not in reply.headers
+
+
+def test_page_is_served_with_a_content_security_policy(catalog):
+    client, _, _ = make(catalog)
+    reply = client.get("/")
+    assert reply.status_code == 200
+    assert reply.headers["content-type"].startswith("text/html")
+    assert "default-src 'none'" in reply.headers["content-security-policy"]
+    page = reply.text
+    assert "synthetic" in page.lower()
+    assert "about a minute" in page
+    assert "/chat" in page
+
+
+def test_page_inserts_replies_as_text_not_markup(catalog):
+    page = make(catalog)[0].get("/").text
+    assert "innerHTML" not in page
+    assert "src=" not in page  # no external script or image
+
+
+def test_docs_page_is_served(catalog):
+    client, _, _ = make(catalog)
+    assert client.get("/docs").status_code == 200
+    assert client.get("/openapi.json").status_code == 200

@@ -7,6 +7,7 @@ from agent.loader import CatalogLoadError
 
 from chat.app import create_app
 from chat.data import DEFAULT_DATA_DIR, load_catalog
+from chat.limits import LimitConfigError, cors_origins_from_env, limits_from_env
 from chat.logs import setup_logging
 from chat.tracing import MissingTracingCredentialsError, build_tracer
 
@@ -36,9 +37,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 2
 
+    try:
+        limits, hops = limits_from_env()
+    except LimitConfigError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
     setup_logging()
+    app = create_app(catalog, tracer=tracer, limits=limits, trusted_proxy_hops=hops, cors_origins=cors_origins_from_env())
     # One worker: the sessions live in this process's memory.
-    uvicorn.run(create_app(catalog, tracer=tracer), host=args.host, port=args.port)
+    uvicorn.run(app, host=args.host, port=args.port, proxy_headers=False)
     return 0
 
 
