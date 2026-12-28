@@ -1,0 +1,16 @@
+# Allowlist: nothing goes into the image unless it is listed here, so a stray .env, the learning
+# folder or private notes can never be copied by accident. Used by chat/Dockerfile (context: repo root).
+**
+!agent/pyproject.toml
+!agent/src
+!chat/pyproject.toml
+!chat/uv.lock
+!chat/src
+!data/synthetic/programs.jsonl
+!data/synthetic/program_publications.jsonl
+
+# Never, even inside an allowed folder
+**/__pycache__
+**/.env
+**/.env.*
+**/.venv

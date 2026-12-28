@@ -38,6 +38,17 @@ jobs:
           ../data/synthetic/agent_runs/limit-1
           --output agent-results.json
 
+      # Replays the one committed live run of the scripted chat conversations; no model is called and no
+      # key is used. Exit code 1 (asked too late or not at all, a wrong or forbidden first choice, or a
+      # conversation without a transcript) fails the job; status and follow-up reply problems only report.
+      - name: Score the saved chat run
+        run: >
+          uv run python -m evals chat
+          ../data/synthetic/chat_cases.jsonl
+          ../data/synthetic/agent_cases.jsonl
+          ../data/synthetic/chat_runs
+          --output chat-results.json
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
@@ -46,6 +57,7 @@ jobs:
           path: |
             evals/results.json
             evals/agent-results.json
+            evals/chat-results.json
           if-no-files-found: ignore
 
   # The agent tests use a scripted model: no API key, no network, no cost.
@@ -84,3 +96,38 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+  # The chat tests use a scripted model: no API key, no network, no cost. The image is built and started
+  # without a key, and only /health is called (it makes no model call).
+  chat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+        working-directory: chat
+
+      - name: Run tests
+        run: uv run pytest
+        working-directory: chat
+
+      # The build context is the repository root: the image needs agent/ and data/synthetic/.
+      - name: Build the image
+        run: docker build -f chat/Dockerfile -t program-fit-chat .
+
+      - name: Start the image without a key and call /health
+        run: |
+          docker run -d --name chat -p 8000:8000 program-fit-chat
+          for attempt in $(seq 1 60); do
+            curl -fsS http://localhost:8000/health && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8000/health | grep '"model_configured":false'
+
+      - name: Show the container log
+        if: failure()
+        run: docker logs chat
