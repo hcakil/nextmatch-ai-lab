@@ -5,6 +5,7 @@ from pathlib import Path
 
 from evals.agent_cli import main as agent_main
 from evals.chat_cli import main as chat_main
+from evals.claim_cli import main as claim_main
 from evals.loader import RecordLoadError, load_records
 from evals.report import format_report, write_json
 from evals.runner import run_records
@@ -36,6 +37,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return agent_main(arguments[1:])
     if arguments and arguments[0] == "chat":
         return chat_main(arguments[1:])
+    if arguments and arguments[0] == "review":
+        return claim_main(arguments[1:])
 
     args = build_parser().parse_args(arguments)
 
