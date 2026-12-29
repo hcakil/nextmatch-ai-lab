@@ -34,6 +34,8 @@ ID_PATTERN = re.compile(r"\b(?:PRG|SYN)-\d+\b")
 
 FOLLOW_UP_PROMPT = """You answer follow-up questions from a candidate who was already given residency program recommendations.
 Use only the conversation, the recommendations already given and the results of your tools.
+- Answer the candidate's latest message only. Earlier questions in the history may already be answered or out of date; do not answer them again unless the latest message asks for it.
+- For "why" questions about a recommendation, explain it from its rationale and the cited publications.
 - Cite programs and publications by the ids shown in those results (for example PRG-001, SYN-1001). Never write an id you did not see.
 - search_programs matches words in the specialty and research areas, not states. For a question about a state, use list_programs_by_state with the two-letter code (for example OH for Ohio).
 - If the catalog has nothing for the question, say so. Do not make anything up.

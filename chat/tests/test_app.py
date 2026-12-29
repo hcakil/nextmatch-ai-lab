@@ -378,7 +378,7 @@ def test_page_inserts_replies_as_text_not_markup(catalog):
     for value in re.findall(r'src="([^"]+)"', page):
         assert value.startswith("/img/"), value
     for value in re.findall(r'href="([^"]+)"', page):
-        assert value.startswith(("/", "#", "https://github.com/hcakil/")), value
+        assert value.startswith(("/", "#", "https://github.com/hcakil/", "https://app.nextmatchai.com", "https://nextmatchai.com")), value
     assert "<script src" not in page and "<link" not in page
 
 
@@ -390,7 +390,7 @@ def _visible_text(page):
 
 def test_page_sections_in_order_and_wording(catalog):
     page = make(catalog)[0].get("/").text
-    order = [page.index(marker) for marker in ('id="hero-title"', 'id="assistant"', 'id="how"', "<footer>")]
+    order = [page.index(marker) for marker in ('id="hero-title"', 'id="assistant"', 'id="how"', 'id="nextmatch"', "<footer>")]
     assert order == sorted(order)
     visible = _visible_text(page).lower()
     assert "demo" not in visible and "synthetic" not in visible

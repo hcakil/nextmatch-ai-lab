@@ -70,6 +70,16 @@
   figure { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
   figure img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
   figcaption { color: var(--muted); font-size: .9rem; padding: 8px 4px 0; }
+  section.prod { margin: 40px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
+  section.prod h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
+  section.prod p { margin: 0; color: var(--muted); }
+  .prod-list { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+  .prod-list li { margin: 3px 0; }
+  .prod-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 10px; padding: 9px 16px; font-weight: 600; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.secondary { border: 1px solid var(--line); color: var(--text); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
   footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 20px 0 30px; color: var(--muted); font-size: .9rem; }
   footer .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
   footer a { color: var(--muted); }
@@ -90,6 +100,7 @@
     <nav aria-label="Main">
       <a href="#assistant">Assistant</a>
       <a href="#how">How it works</a>
+      <a href="#nextmatch">In production</a>
       <a href="/docs">API</a>
       <a class="gh" href="https://github.com/hcakil/nextmatch-ai-lab">GitHub</a>
     </nav>
@@ -166,6 +177,22 @@
         <img src="/img/process-b-mcp.svg" alt="Diagram: the agent calling its tools through the MCP server." loading="lazy">
         <figcaption>The same run through the MCP server.</figcaption>
       </figure>
+    </section>
+
+    <section class="prod" id="nextmatch" aria-labelledby="prod-title">
+      <span class="tag">In production</span>
+      <h2 id="prod-title">NextMatch AI: the same approach with real users and real data</h2>
+      <p>This assistant is the open, inspectable version of the AI layer behind NextMatch AI, a live SaaS product with paying subscribers that helps international medical graduates with US residency applications.</p>
+      <ul class="prod-list">
+        <li><strong>AI Assistant inside the app:</strong> signed-in users chat with an assistant that reads their own profile, their recommended programs from the full program database and their outreach history, through read-only tools.</li>
+        <li><strong>Personalized outreach:</strong> emails to faculty, grounded in the faculty member's PubMed publications.</li>
+        <li><strong>CV parsing and interview preparation</strong>, with model output checked against the applicant's own facts before it is shown.</li>
+        <li>Gemini models with retries and fallback, plan-based data access, daily usage limits and secrets kept out of code.</li>
+      </ul>
+      <div class="prod-links">
+        <a class="btn primary" href="https://app.nextmatchai.com">Open NextMatch AI</a>
+        <a class="btn secondary" href="https://nextmatchai.com">About the product</a>
+      </div>
     </section>
   </main>
 
