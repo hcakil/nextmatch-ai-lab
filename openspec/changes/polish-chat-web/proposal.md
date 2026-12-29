@@ -5,7 +5,7 @@ The page at `/` is a plain test form. It is the first thing a visitor sees, so i
 ## What Changes
 
 - Replace the page at `/` with a single-page product site for "Program Fit AI Assistant": short hero, chat panel as the main element with suggested example prompts, a "How it works" section with the two existing diagrams, and links to GitHub.
-- Remove the words "demo" and "synthetic" from everything a visitor sees; keep one small footer line "Example data for illustration".
+- Remove the words "demo" and "synthetic" from everything a visitor sees.
 - Show a friendly "waking up" state when the first reply is slow, instead of a fixed warning.
 - Serve the two existing diagrams (`docs/img/process-a-agent-run.svg`, `docs/img/process-b-mcp.svg`) from the service at `/img/<name>`; the Docker image copies them.
 - Keep: no framework, no build step, no external script, font, image or tracker; replies inserted as text; Content-Security-Policy header; `/docs`; the API and its limits do not change.

@@ -70,7 +70,7 @@
   figure { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
   figure img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
   figcaption { color: var(--muted); font-size: .9rem; padding: 8px 4px 0; }
-  section.prod { margin: 40px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
+  section.prod { margin: 16px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
   section.prod h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
   section.prod p { margin: 0; color: var(--muted); }
   .prod-list { margin: 0; padding-left: 1.1rem; color: var(--muted); }
@@ -98,15 +98,31 @@
   <header class="top">
     <div class="logo"><span class="mark" aria-hidden="true">PF</span>Program Fit AI Assistant</div>
     <nav aria-label="Main">
+      <a href="#nextmatch">In production</a>
       <a href="#assistant">Assistant</a>
       <a href="#how">How it works</a>
-      <a href="#nextmatch">In production</a>
       <a href="/docs">API</a>
       <a class="gh" href="https://github.com/hcakil/nextmatch-ai-lab">GitHub</a>
     </nav>
   </header>
 
   <main>
+    <section class="prod" id="nextmatch" aria-labelledby="prod-title">
+      <span class="tag">In production</span>
+      <h2 id="prod-title">NextMatch AI: the same approach with real users and real data</h2>
+      <p>This assistant is the open, inspectable version of the AI layer behind NextMatch AI, a live SaaS product with paying subscribers that helps international medical graduates with US residency applications.</p>
+      <ul class="prod-list">
+        <li><strong>AI Assistant inside the app:</strong> signed-in users chat with an assistant that reads their own profile, their recommended programs from the full program database and their outreach history, through read-only tools.</li>
+        <li><strong>Personalized outreach:</strong> emails to faculty, grounded in the faculty member's PubMed publications.</li>
+        <li><strong>CV parsing and interview preparation</strong>, with model output checked against the applicant's own facts before it is shown.</li>
+        <li>Gemini models with retries and fallback, plan-based data access, daily usage limits and secrets kept out of code.</li>
+      </ul>
+      <div class="prod-links">
+        <a class="btn primary" href="https://app.nextmatchai.com">Open NextMatch AI</a>
+        <a class="btn secondary" href="https://nextmatchai.com">About the product</a>
+      </div>
+    </section>
+
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <h1 id="hero-title">Find the residency programs that fit you, and see why.</h1>
@@ -179,21 +195,6 @@
       </figure>
     </section>
 
-    <section class="prod" id="nextmatch" aria-labelledby="prod-title">
-      <span class="tag">In production</span>
-      <h2 id="prod-title">NextMatch AI: the same approach with real users and real data</h2>
-      <p>This assistant is the open, inspectable version of the AI layer behind NextMatch AI, a live SaaS product with paying subscribers that helps international medical graduates with US residency applications.</p>
-      <ul class="prod-list">
-        <li><strong>AI Assistant inside the app:</strong> signed-in users chat with an assistant that reads their own profile, their recommended programs from the full program database and their outreach history, through read-only tools.</li>
-        <li><strong>Personalized outreach:</strong> emails to faculty, grounded in the faculty member's PubMed publications.</li>
-        <li><strong>CV parsing and interview preparation</strong>, with model output checked against the applicant's own facts before it is shown.</li>
-        <li>Gemini models with retries and fallback, plan-based data access, daily usage limits and secrets kept out of code.</li>
-      </ul>
-      <div class="prod-links">
-        <a class="btn primary" href="https://app.nextmatchai.com">Open NextMatch AI</a>
-        <a class="btn secondary" href="https://nextmatchai.com">About the product</a>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -201,7 +202,6 @@
       <span>Program Fit AI Assistant · built with LangGraph, Gemini, FastAPI and Docker</span>
       <span><a href="https://github.com/hcakil/nextmatch-ai-lab">GitHub</a> · <a href="/docs">API docs</a></span>
     </div>
-    <div class="fine">Example data for illustration.</div>
   </footer>
 </div>
 

@@ -12,11 +12,11 @@
 - **THEN** it has no `src` or `href` that points to another origin except the GitHub links, and no `innerHTML`
 
 ### Requirement: Visible wording
-The visible text of the page MUST NOT contain the words "demo" or "synthetic". The footer SHALL contain one small line, "Example data for illustration".
+The visible text of the page MUST NOT contain the words "demo" or "synthetic".
 
 #### Scenario: Words absent
 - **WHEN** the visible text of the page is searched case-insensitively for "demo" and "synthetic"
-- **THEN** neither is found, and the footer line is present
+- **THEN** neither is found
 
 ### Requirement: Chat panel
 The chat panel SHALL create a session id in the browser, send messages to `POST /chat`, insert reply text as text and never as markup, and show the program ids and cited source ids of each recommendation. The panel SHALL offer suggested example prompts; choosing one SHALL send it as a message. It SHALL offer a way to start a new conversation, and SHALL show service errors, including the daily limit, as the message the service returned.

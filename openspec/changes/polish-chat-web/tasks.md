@@ -5,7 +5,7 @@
 
 ## 2. Page
 
-- [ ] 2.1 Rewrite `index.html`: hero, chat panel with example prompts, "How it works" with both diagrams, footer with GitHub and `/docs` links and the "Example data for illustration" line
+- [ ] 2.1 Rewrite `index.html`: hero, chat panel with example prompts, "How it works" with both diagrams, footer with GitHub and `/docs` links
 - [ ] 2.2 Waking-up state after the threshold; limit and error messages shown as returned
 - [ ] 2.3 Responsive layout, readable in light and dark, keyboard and screen-reader friendly (labels, focus, `aria-live`)
 

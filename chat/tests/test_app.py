@@ -390,11 +390,10 @@ def _visible_text(page):
 
 def test_page_sections_in_order_and_wording(catalog):
     page = make(catalog)[0].get("/").text
-    order = [page.index(marker) for marker in ('id="hero-title"', 'id="assistant"', 'id="how"', 'id="nextmatch"', "<footer>")]
+    order = [page.index(marker) for marker in ('id="nextmatch"', 'id="hero-title"', 'id="assistant"', 'id="how"', "<footer>")]
     assert order == sorted(order)
     visible = _visible_text(page).lower()
     assert "demo" not in visible and "synthetic" not in visible
-    assert "Example data for illustration." in page
     assert page.count('class="example"') >= 3
     for topic in ("Agent with tools", "Checks in code", "Reviewer agent", "MCP server"):
         assert topic in page
