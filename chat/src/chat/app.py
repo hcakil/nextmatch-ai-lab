@@ -13,7 +13,7 @@ from agent.models import Recommendation
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from google.genai import errors as genai_errors
 from langchain_core.language_models.chat_models import BaseChatModel
 from pydantic import AfterValidator, BaseModel, Field
@@ -29,8 +29,11 @@ from chat.turn import run_turn
 logger = logging.getLogger("chat")
 
 PAGE_FILE = Path(__file__).parent / "static" / "index.html"
+# The two diagrams shown on the page. Same layout in the repository and in the image: <root>/docs/img.
+IMAGE_DIR = Path(__file__).resolve().parents[3] / "docs" / "img"
+PAGE_IMAGES = ("process-a-agent-run.svg", "process-b-mcp.svg")
 # The page loads nothing from outside and talks only to its own origin.
-PAGE_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+PAGE_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 
 # A missing key, or a model service that cannot be reached or refuses the request.
 MODEL_UNAVAILABLE = (MissingCredentialsError, ConnectionError, TimeoutError, genai_errors.APIError)
@@ -167,6 +170,16 @@ def create_app(
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def home() -> HTMLResponse:
         return HTMLResponse(page, headers={"Content-Security-Policy": PAGE_CSP})
+
+    @app.get("/img/{name}", include_in_schema=False)
+    def image(name: str) -> Response:
+        # Only the listed files: no other name, and no path, can reach the file system.
+        if name not in PAGE_IMAGES:
+            raise StarletteHTTPException(status_code=404)
+        path = IMAGE_DIR / name
+        if not path.is_file():
+            raise StarletteHTTPException(status_code=404)
+        return Response(path.read_bytes(), media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=3600"})
 
     @app.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:

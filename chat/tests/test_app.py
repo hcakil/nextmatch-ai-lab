@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 import threading
@@ -363,16 +364,56 @@ def test_page_is_served_with_a_content_security_policy(catalog):
     assert reply.status_code == 200
     assert reply.headers["content-type"].startswith("text/html")
     assert "default-src 'none'" in reply.headers["content-security-policy"]
+    assert "img-src 'self'" in reply.headers["content-security-policy"]
     page = reply.text
-    assert "synthetic" in page.lower()
-    assert "about a minute" in page
+    assert "<title>Program Fit AI Assistant</title>" in page
     assert "/chat" in page
+    assert "up to a minute" in page
 
 
 def test_page_inserts_replies_as_text_not_markup(catalog):
     page = make(catalog)[0].get("/").text
     assert "innerHTML" not in page
-    assert "src=" not in page  # no external script or image
+    # No script, font, style or image from another origin; only same-origin images.
+    for value in re.findall(r'src="([^"]+)"', page):
+        assert value.startswith("/img/"), value
+    for value in re.findall(r'href="([^"]+)"', page):
+        assert value.startswith(("/", "#", "https://github.com/hcakil/")), value
+    assert "<script src" not in page and "<link" not in page
+
+
+def _visible_text(page):
+    body = page.split("<body>", 1)[1]
+    body = re.sub(r"<script>.*?</script>", " ", body, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", body)
+
+
+def test_page_sections_in_order_and_wording(catalog):
+    page = make(catalog)[0].get("/").text
+    order = [page.index(marker) for marker in ('id="hero-title"', 'id="assistant"', 'id="how"', "<footer>")]
+    assert order == sorted(order)
+    visible = _visible_text(page).lower()
+    assert "demo" not in visible and "synthetic" not in visible
+    assert "Example data for illustration." in page
+    assert page.count('class="example"') >= 3
+    for topic in ("Agent with tools", "Checks in code", "Reviewer agent", "MCP server"):
+        assert topic in page
+    assert 'aria-live="polite"' in page
+
+
+def test_diagrams_are_served(catalog):
+    client = make(catalog)[0]
+    for name in ("process-a-agent-run.svg", "process-b-mcp.svg"):
+        reply = client.get("/img/" + name)
+        assert reply.status_code == 200
+        assert reply.headers["content-type"].startswith("image/svg+xml")
+        assert reply.content.lstrip().startswith(b"<svg")
+
+
+def test_other_image_names_are_not_served(catalog):
+    client = make(catalog)[0]
+    for name in ("langfuse-trace.png", "missing.svg", "..%2F..%2Fagent%2F.env", "../README.md"):
+        assert client.get("/img/" + name).status_code == 404
 
 
 def test_docs_page_is_served(catalog):

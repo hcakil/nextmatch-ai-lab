@@ -10,6 +10,8 @@
 !chat/src
 !data/synthetic/programs.jsonl
 !data/synthetic/program_publications.jsonl
+!docs/img/process-a-agent-run.svg
+!docs/img/process-b-mcp.svg
 
 # Never, even inside an allowed folder
 **/__pycache__

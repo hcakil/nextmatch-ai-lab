@@ -21,6 +21,7 @@ COPY --chown=app review/src review/src
 COPY --chown=app chat/pyproject.toml chat/uv.lock chat/
 COPY --chown=app chat/src chat/src
 COPY --chown=app data/synthetic data/synthetic
+COPY --chown=app docs/img/process-a-agent-run.svg docs/img/process-b-mcp.svg docs/img/
 
 # Locked install without test tools. The environment lives in /app/chat/.venv.
 WORKDIR /app/chat
